@@ -6,9 +6,20 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 use WP_Statistics\Components\DateRange;
 use WP_Statistics\Models\VisitorsModel;
+use WP_Statistics\Abstracts\BaseModel;
+use WP_Statistics\Traits\TransientCacheTrait;
 
 class Admin_User
 {
+    use TransientCacheTrait;
+
+    /**
+     * Views per user for the users on the current list page, loaded in one query.
+     *
+     * @var array<int, int>
+     */
+    private $viewsCache = [];
+
     /**
      * constructor.
      */
@@ -51,12 +62,98 @@ class Admin_User
     {
         switch ($column_name) {
             case 'visits' :
-                $visitorsModel  = new VisitorsModel();
-                $count          = $visitorsModel->getVisitorHits(['user_id' => $user_id, 'ignore_date' => true]);
+                $count = $this->getUserViews($user_id);
                 return '<a href="' . esc_url(Menus::admin_url('visitors', array_merge(['user_id' => $user_id], DateRange::get('total')))) . '" class="wps-text-muted" target="_blank">' . number_format_i18n($count) . '</a>';
             default:
         }
         return $val;
+    }
+
+    /**
+     * Returns a user's total views, loading every user on the current list page in one query.
+     *
+     * @param int $userId
+     * @return int
+     */
+    public function getUserViews($userId)
+    {
+        $userId = intval($userId);
+
+        if (!array_key_exists($userId, $this->viewsCache)) {
+            // The group of up to 500 listed users that holds this user, or the user on their own.
+            $group = [$userId];
+            foreach (array_chunk($this->getListTableUserIds(), BaseModel::BATCH_SIZE) as $chunk) {
+                if (in_array($userId, $chunk, true)) {
+                    $group = $chunk;
+                    break;
+                }
+            }
+
+            $this->primeUserViews($group);
+        }
+
+        return isset($this->viewsCache[$userId]) ? $this->viewsCache[$userId] : 0;
+    }
+
+    /**
+     * Loads the total views of a group of users: from one 12-hour transient for the whole group,
+     * or with one query that is then cached.
+     *
+     * One transient per group (not per user) keeps wp_options small and needs one cache read per page.
+     *
+     * @param int[] $userIds
+     * @return void
+     */
+    public function primeUserViews($userIds)
+    {
+        $userIds = BaseModel::sanitizeIds($userIds);
+
+        if (empty($userIds)) {
+            return;
+        }
+
+        foreach (array_chunk($userIds, BaseModel::BATCH_SIZE) as $chunk) {
+            $sorted = $chunk;
+            sort($sorted);
+            $cacheInput = 'user_views_' . md5(implode(',', $sorted));
+
+            $views = $this->getCachedResult($cacheInput);
+
+            if (!is_array($views)) {
+                $visitorsModel = new VisitorsModel();
+                $views         = $visitorsModel->getVisitorHitsByUsers($chunk);
+                $this->setCachedResult($cacheInput, $views, 12 * HOUR_IN_SECONDS);
+            }
+
+            foreach ($views as $id => $count) {
+                $this->viewsCache[intval($id)] = intval($count);
+            }
+        }
+    }
+
+    /**
+     * IDs of the users shown on the current Users screen page.
+     *
+     * @return int[]
+     */
+    private function getListTableUserIds()
+    {
+        global $wp_list_table;
+
+        if (!is_object($wp_list_table) || empty($wp_list_table->items) || !is_array($wp_list_table->items)) {
+            return [];
+        }
+
+        $ids = [];
+        foreach ($wp_list_table->items as $key => $item) {
+            if (is_object($item) && isset($item->ID)) {
+                $ids[] = intval($item->ID);
+            } elseif (is_numeric($key)) {
+                $ids[] = intval($key);
+            }
+        }
+
+        return $ids;
     }
 
     /**
