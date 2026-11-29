@@ -250,6 +250,79 @@ class HistoricalModel
     }
 
     /**
+     * Returns the historical views of several posts at once, the same numbers getViews() gives for each post.
+     *
+     * A post with a URI matches its `uri` row; a post without one falls back to its `visits` rows,
+     * exactly like getViews(). One query per 500 posts (plus one for posts without a URI, if any).
+     *
+     * @param int[] $postIds
+     * @param array $uris Optional map of post ID => relative URI. Missing entries use the post's own path.
+     * @return array<int, int> Map of post ID => historical views (only posts with views are listed).
+     */
+    public function getViewsByPosts($postIds, $uris = [])
+    {
+        $postIds = \WP_Statistics\Abstracts\BaseModel::sanitizeIds($postIds);
+        $totals  = [];
+
+        if (empty($postIds)) {
+            return $totals;
+        }
+
+        $byUri      = [];
+        $withoutUri = [];
+
+        foreach ($postIds as $postId) {
+            $args = ['post_id' => $postId, 'uri' => isset($uris[$postId]) ? $uris[$postId] : ''];
+
+            $this->getResourceId($args);
+            $uri = $this->getResourceUri($args);
+
+            if (empty($uri)) {
+                $withoutUri[] = $postId;
+            } else {
+                // The `uri` column compares without case, so match the same way.
+                $byUri[$postId] = $uri;
+            }
+        }
+
+        foreach (array_chunk($byUri, \WP_Statistics\Abstracts\BaseModel::BATCH_SIZE, true) as $chunk) {
+            $rows = Query::select(['page_id', 'uri', 'SUM(`value`) AS `views`'])
+                ->from('historical')
+                ->where('category', '=', 'uri')
+                ->where('page_id', 'IN', array_keys($chunk))
+                ->where('uri', 'IN', array_values($chunk))
+                ->groupBy(['page_id', 'uri'])
+                ->getAll();
+
+            $found = [];
+            foreach ((array)$rows as $row) {
+                $found[intval($row->page_id)][strtolower($row->uri)] = intval($row->views);
+            }
+
+            foreach ($chunk as $postId => $uri) {
+                if (isset($found[$postId][strtolower($uri)])) {
+                    $totals[$postId] = $found[$postId][strtolower($uri)];
+                }
+            }
+        }
+
+        foreach (array_chunk($withoutUri, \WP_Statistics\Abstracts\BaseModel::BATCH_SIZE) as $chunk) {
+            $rows = Query::select(['page_id', 'SUM(`value`) AS `views`'])
+                ->from('historical')
+                ->where('category', '=', 'visits')
+                ->where('page_id', 'IN', $chunk)
+                ->groupBy('page_id')
+                ->getAll();
+
+            foreach ((array)$rows as $row) {
+                $totals[intval($row->page_id)] = intval($row->views);
+            }
+        }
+
+        return $totals;
+    }
+
+    /**
      * Determines whether the given date range represents an "All Time" range for a specific post.
      *
      * @param array $args

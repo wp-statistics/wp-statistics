@@ -11,6 +11,7 @@ Unreleased
 - **Fix:** No duplicate or unrelated notices on the License and Add-ons screens.
 - **Fix:** Updating no longer turns on the "visits stopped" email alert.
 - **Fix:** No PHP 8.4 deprecation notices from bundled libraries.
+- **Fix:** The Posts list Views column no longer slows down big sites.
 
 14.17.1 - 2026-11-27
 - **Fix:** Updating no longer switches Consent Plugin Integration to WP Consent API by itself, which stopped counting visitors who do not accept the cookie banner. The one-time switch now only runs when updating from versions before 14.14.
