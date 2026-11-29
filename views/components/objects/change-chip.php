@@ -13,6 +13,8 @@
  *  - decimals  (int)        Default 1.
  *  - hint      (bool)       Print "Lower is better" under the chip (negative polarity only).
  *  - class     (string)     Extra classes (use for backwards-compatible aliases).
+ *  - unit      (string)     '%' (default, relative change) or 'pts' (percentage points, for rates
+ *                           such as bounce rate: 41.8% -> 44.5% is "2.7 pts", not "2.7%").
  *  - tag       (string)     Wrapper tag, 'span' (default) or 'div'.
  *
  * Example:
@@ -42,7 +44,13 @@ if ($direction === 'flat' || $polarity === 'neutral') {
 $classes = trim(sprintf('wps-change wps-change--%s wps-change--%s %s', $direction, $tone, $class ?? ''));
 // Same format as the other change chips (Traffic Summary): one decimal, no trailing ".0" ("50%", "12.5%").
 $rounded = round(abs($change), $decimals);
-$text    = number_format_i18n($rounded, (fmod($rounded, 1.0) == 0.0) ? 0 : $decimals) . '%';
+$number  = number_format_i18n($rounded, (fmod($rounded, 1.0) == 0.0) ? 0 : $decimals);
+if (isset($unit) && $unit === 'pts') {
+    /* translators: %s: change in percentage points, e.g. 2.7 */
+    $text = sprintf(__('%s pts', 'wp-statistics'), $number);
+} else {
+    $text = $number . '%';
+}
 
 if ($direction === 'up') {
     /* translators: %s: change value, e.g. 12.3% */

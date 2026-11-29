@@ -1,0 +1,38 @@
+// ---------------------------------------------------------------------------
+// Page list extras on Page Insights:
+//  - small grey line under a title ("published 2 days ago", product category)
+//  - lock icon on a locked item of the content type switch above the Top Pages table
+// PHP: views/pages/page-insights/overview.php, top.php, views/components/tables/top-report.php
+// ---------------------------------------------------------------------------
+
+.wps-page-meta {
+  display: block;
+  margin-top: 2px;
+  color: $wps-text-muted;
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  // Lines up with the title when a 27px thumbnail sits before it (Top Pages table)
+  &--under-thumb {
+    padding-left: 35px;
+  }
+}
+
+// Content type switch on Top Pages: reuses the segmented .wps-channel-switch (_referral-goals.scss).
+.wps-channel-switch__item--locked {
+  gap: 5px;
+
+  svg {
+    flex: none;
+    opacity: .7;
+  }
+}
+
+// Newly published: the age column ("1 week ago"), one line, quiet colour.
+#wpbody .wps-col-published {
+  white-space: nowrap;
+  color: $wps-text-subtle;
+}

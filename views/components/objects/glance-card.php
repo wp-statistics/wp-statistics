@@ -6,6 +6,10 @@
  *  - polarity: 'positive' (default) | 'negative' (lower is better) | 'neutral' (grey chip)
  *  - ring:     numeric percent; draws an 18px ring before the value (rate tiles)
  *  - hint:     true prints "Lower is better" under a negative-polarity metric
+ *  - change_unit: '%' (default) or 'pts' (percentage points, for rates)
+ *  - note:     short grey line under the value, e.g. "44% of visitors"
+ *
+ * Card args: title_meta (string) grey text next to the title, e.g. "790 words · 2 comments".
  */
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
@@ -14,7 +18,7 @@ use WP_Statistics\Components\View;
 ?>
 <div class="wps-card">
     <div class="wps-card__title">
-        <h2><?php esc_html_e('At a Glance', 'wp-statistics'); ?></h2>
+        <h2><?php esc_html_e('At a Glance', 'wp-statistics'); ?><?php if (!empty($title_meta)) : ?> <span class="wps-at-a-glance-title-meta"><?php echo esc_html($title_meta); ?></span><?php endif; ?></h2>
     </div>
     <div class="inside">
         <div class="wps-at-a-glance <?php echo isset($two_column) && $two_column ? 'wps-at-a-glance__two-col' : ''; ?>">
@@ -79,11 +83,15 @@ use WP_Statistics\Components\View;
                                 View::load('components/objects/change-chip', [
                                     'change'   => (float) $metric['change'],
                                     'polarity' => $polarity,
+                                    'unit'     => $metric['change_unit'] ?? '%',
                                     'class'    => trim('wps-at-a-glance-change ' . $arrow_class . ' ' . $color_class),
                                 ]);
                                 ?>
                             <?php endif; ?>
                         </span>
+                        <?php if (!empty($metric['note'])): ?>
+                            <span class="wps-at-a-glance-note"><?php echo esc_html($metric['note']); ?></span>
+                        <?php endif; ?>
                         <?php if (!empty($metric['hint']) && ($metric['polarity'] ?? '') === 'negative'): ?>
                             <span class="wps-change-hint"><?php esc_html_e('Lower is better', 'wp-statistics'); ?></span>
                         <?php endif; ?>

@@ -33,15 +33,36 @@ class TabsView extends BaseTabView
     {
         parent::__construct();
 
+        $sourceChannel = Request::get('source_channel');
+
+        // Search Engines starts on free search only, so paid ads do not look like SEO growth.
+        if ($this->isTab('search-engines')) {
+            $sourceChannel = self::getSearchChannel($sourceChannel);
+        }
+
         $args = [
             'referrer'       => Request::get('referrer'),
-            'source_channel' => Request::get('source_channel'),
+            'source_channel' => $sourceChannel,
             'order'          => Request::get('order', 'DESC'),
             'per_page'       => Admin_Template::$item_per_page,
             'page'           => Admin_Template::getCurrentPaged()
         ];
 
         $this->dataProvider = new ReferralsDataProvider($args);
+    }
+
+    /**
+     * Channel the Search Engines tab shows: free search by default, paid ads, or both ("all").
+     *
+     * @param string|null $requested The `source_channel` query value.
+     * @return string 'search', 'paid_search', or '' for both.
+     */
+    public static function getSearchChannel($requested)
+    {
+        if ($requested === 'paid_search') return 'paid_search';
+        if ($requested === 'all') return '';
+
+        return 'search';
     }
 
     public function getOverviewData()
@@ -65,7 +86,11 @@ class TabsView extends BaseTabView
     {
         wp_localize_script(Admin_Assets::$prefix, 'Wp_Statistics_Referrals_Object', $this->dataProvider->getSearchEnginesChartsData());
 
-        return $this->dataProvider->getSearchEngineReferrals();
+        $data = $this->dataProvider->getSearchEngineReferrals();
+
+        $data['channel'] = self::getSearchChannel(Request::get('source_channel'));
+
+        return $data;
     }
 
     public function getSourceCategoriesData()
@@ -214,9 +239,9 @@ class TabsView extends BaseTabView
                 $args['filters'] = array_values(array_diff($args['filters'], ['source-channels']));
             }
 
-            // Add search channels filter if tab is search engines
+            // Search engines: the Free search / Paid ads / All switch above the chart replaces the channel filter
             if ($this->isTab('search-engines')) {
-                $args['filters'] = ['search-channels'];
+                $args['filters'] = [];
             }
 
             // Add social channels filter if tab is it's social media tab

@@ -19,13 +19,13 @@ use WP_Statistics\Components\View;
                         <?php esc_html_e('Entry Page', 'wp-statistics') ?>
                     </th>
                     <th scope="col" class="wps-pd-l wps-col-num">
-                        <span class="wps-order"><?php esc_html_e('Unique Entrances', 'wp-statistics') ?></span>
+                        <span class="wps-order"><?php esc_html_e('Entrances', 'wp-statistics') ?></span>
                     </th>
                     <th scope="col" class="wps-pd-l wps-col-share">
                         <?php esc_html_e('Bounce Rate', 'wp-statistics') ?>
                     </th>
                     <th scope="col" class="wps-pd-l wps-col-date wps-col-low">
-                        <?php esc_html_e('Publish Date', 'wp-statistics') ?>
+                        <?php esc_html_e('Published', 'wp-statistics') ?>
                     </th>
                 </tr>
                 </thead>

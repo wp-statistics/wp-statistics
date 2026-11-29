@@ -1,0 +1,38 @@
+// Search Terms tab (Data Plus): "Opened next" and "Left after".
+// PHP: wp-statistics-data-plus/templates/visitor-insights/search-terms.php
+
+.wps-search-terms__hint {
+  margin: 0;
+  padding: 14px 24px 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: $wps-text-muted;
+}
+
+.wps-search-terms {
+  &__again {
+    color: $wps-text-muted;
+
+    strong {
+      color: $wps-text;
+      font-weight: 500;
+    }
+  }
+
+  &__none {
+    color: $wps-text-subtle;
+  }
+
+  &__high {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-size: 11px;
+    line-height: 16px;
+    font-weight: 600;
+    color: $wps-bad;
+    background: rgba($wps-bad, .1);
+    vertical-align: 1px;
+  }
+}

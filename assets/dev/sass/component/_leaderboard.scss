@@ -462,7 +462,7 @@ $wps-lb-min-width: 520px;
   }
 
   // Featured image (WordPress's own 150px "thumbnail" size, shown at 40px) or the
-  // colour tile with initials when the post has none. Same size and corners for both.
+  // shared default image when the post has none. Same size and corners for both.
   &__thumb {
     flex: none;
     box-sizing: border-box;
@@ -473,17 +473,6 @@ $wps-lb-min-width: 520px;
     border-radius: 6px;
     object-fit: cover;
     background: #F1F2F3;
-
-    &--tile {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .02em;
-      line-height: 1;
-    }
   }
 
   // Title cuts with an ellipsis; the ↗ icon stays right after the visible text.

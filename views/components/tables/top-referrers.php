@@ -15,11 +15,11 @@ use WP_Statistics\Decorators\ReferralDecorator;
                 <thead>
                 <tr>
                     <th scope="col" class="wps-pd-l">
-                        <?php esc_html_e('Domain Address', 'wp-statistics') ?>
+                        <?php esc_html_e('Website', 'wp-statistics') ?>
                     </th>
                     <th scope="col" class="wps-pd-l">
                             <span class="wps-order">
-                                <?php esc_html_e('Referrals', 'wp-statistics') ?>
+                                <?php esc_html_e('Visitors', 'wp-statistics') ?>
                             </span>
                     </th>
                 </tr>
