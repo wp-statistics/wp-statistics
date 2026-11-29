@@ -143,6 +143,56 @@ class VisitorsModel extends BaseModel
         return $total;
     }
 
+    /**
+     * Returns the unique visitors of several resources at once, the same numbers as
+     * countVisitors(['resource_type' => ..., 'resource_id' => ...]) gives for each one.
+     *
+     * One query per 500 resources instead of one per resource. Resources without visitors are returned with 0.
+     *
+     * @param array $args {
+     *     @type int[]        $resource_ids  Resource (post) IDs.
+     *     @type string|array $resource_type Resource type(s).
+     *     @type array        $date          Optional date range (on the visitor's `last_counter`).
+     * }
+     * @return array<int, int> Map of resource ID => visitors.
+     */
+    public function countVisitorsByResources($args = [])
+    {
+        $args = $this->parseArgs($args, [
+            'resource_ids'  => [],
+            'resource_type' => '',
+            'date'          => '',
+        ]);
+
+        $resourceIds = self::sanitizeIds($args['resource_ids']);
+
+        if (empty($resourceIds)) {
+            return [];
+        }
+
+        $totals = array_fill_keys($resourceIds, 0);
+
+        foreach (array_chunk($resourceIds, self::BATCH_SIZE) as $chunk) {
+            $rows = Query::select(['pages.id AS id', 'COUNT(DISTINCT visitor.ID) AS visitors'])
+                ->from('visitor')
+                ->join('visitor_relationships', ['visitor_relationships.visitor_id', 'visitor.ID'])
+                ->join('pages', ['visitor_relationships.page_id', 'pages.page_id'], [], 'LEFT')
+                ->where('pages.type', 'IN', $args['resource_type'])
+                ->where('pages.id', 'IN', $chunk)
+                ->whereDate('last_counter', $args['date'])
+                ->groupBy('pages.id')
+                ->getAll();
+
+            foreach ((array)$rows as $row) {
+                if (isset($totals[intval($row->id)])) {
+                    $totals[intval($row->id)] = intval($row->visitors);
+                }
+            }
+        }
+
+        return $totals;
+    }
+
     public function countHits($args = [])
     {
         $args = $this->parseArgs($args, [

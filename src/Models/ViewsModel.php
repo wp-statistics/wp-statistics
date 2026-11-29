@@ -96,6 +96,66 @@ class ViewsModel extends BaseModel
         return $total;
     }
 
+    /**
+     * Returns the views of several posts at once, the same numbers as countViewsFromPagesOnly() for each post.
+     *
+     * Runs one `pages` query (plus one `historical` query) per 500 posts instead of two queries per post.
+     * Posts without any rows are returned with 0, so every requested ID has a value.
+     *
+     * @param array $args {
+     *     @type int[]        $post_ids      Post IDs.
+     *     @type string|array $resource_type Resource type(s), as for countViewsFromPagesOnly().
+     *     @type array        $date          Optional date range.
+     *     @type array        $uris          Optional map of post ID => relative URI for the historical count.
+     *     @type bool         $ignore_date   Add historical views (same rule as countViewsFromPagesOnly()).
+     * }
+     * @return array<int, int> Map of post ID => views.
+     */
+    public function countViewsFromPagesOnlyByPosts($args = [])
+    {
+        $args = $this->parseArgs($args, [
+            'post_ids'      => [],
+            'resource_type' => '',
+            'date'          => '',
+            'uris'          => [],
+        ]);
+
+        $postIds = self::sanitizeIds($args['post_ids']);
+
+        if (empty($postIds)) {
+            return [];
+        }
+
+        $totals = array_fill_keys($postIds, 0);
+
+        foreach (array_chunk($postIds, self::BATCH_SIZE) as $chunk) {
+            $rows = Query::select(['pages.id AS id', 'SUM(pages.count) AS count'])
+                ->from('pages')
+                ->where('pages.id', 'IN', $chunk)
+                ->where('pages.type', 'IN', $args['resource_type'])
+                ->whereDate('date', $args['date'])
+                ->groupBy('pages.id')
+                ->getAll();
+
+            foreach ((array)$rows as $row) {
+                if (isset($totals[intval($row->id)])) {
+                    $totals[intval($row->id)] += intval($row->count);
+                }
+            }
+        }
+
+        // Same condition as HistoricalModel::getViews(): historical views only count without a date filter flag.
+        if (!empty($args['historical']) || !empty($args['ignore_date'])) {
+            $uris = is_array($args['uris']) ? $args['uris'] : [];
+
+            foreach ($this->historicalModel->getViewsByPosts($postIds, $uris) as $postId => $views) {
+                $totals[$postId] += intval($views);
+            }
+        }
+
+        return $totals;
+    }
+
     public function countDailyViews($args = [])
     {
         $args = $this->parseArgs($args, [
