@@ -25,6 +25,23 @@ class ReferralDecorator
     }
 
     /**
+     * Get the referrer to show in tables: the domain only. New visits store the domain, but rows
+     * saved by older versions can hold a full URL (for example "https://l.facebook.com/").
+     *
+     * @return string|null
+     */
+    public function getReferrerLabel()
+    {
+        $referrer = $this->getRawReferrer();
+
+        if (empty($referrer) || !in_array(Url::getProtocol($referrer), ['http', 'https'], true)) {
+            return $referrer;
+        }
+
+        return Url::getDomain($referrer) ?: $referrer;
+    }
+
+    /**
      * Get the referrer url.
      *
      * @return string|null

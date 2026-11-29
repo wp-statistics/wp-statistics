@@ -21,8 +21,8 @@ use WP_Statistics\Decorators\UserDecorator;
     <div class="wps-visitor__visitors-detail--row">
         <span><?php esc_html_e('Email address', 'wp-statistics'); ?></span>
         <div>
-            <a href="mailto:<?php echo esc_attr($user->getEmail()); ?>" title="<?php echo esc_attr($user->getEmail()); ?>">
-                <span class="wps-link-color"><?php echo esc_html($user->getEmail()); ?></span>
+            <a href="mailto:<?php echo esc_attr($user->getEmail()); ?>" title="<?php echo esc_attr($user->getEmail()); ?>" class="wps-visitor__email">
+                <span class="wps-link-color"><?php echo str_replace('@', '@<wbr>', esc_html($user->getEmail())); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above, <wbr> lets a long email wrap after the @ ?></span>
             </a>
         </div>
     </div>

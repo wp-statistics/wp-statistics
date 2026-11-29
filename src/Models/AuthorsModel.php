@@ -149,13 +149,14 @@ class AuthorsModel extends BaseModel
         $result = Query::select([
                 'DISTINCT posts.post_author AS id',
                 'display_name AS name',
-                'SUM(pages.count) AS total_views',
+                'COALESCE(SUM(pages.count), 0) AS total_views',
                 'COUNT(DISTINCT posts.ID) AS total_posts',
-                'SUM(pages.count) / COUNT(DISTINCT posts.ID) AS average_views'
+                'COALESCE(SUM(pages.count), 0) / COUNT(DISTINCT posts.ID) AS average_views'
             ])
             ->from('posts')
             ->join('users', ['posts.post_author', 'users.ID'])
-            ->join('pages', ['posts.ID', 'pages.id'], [['pages.type', 'IN', $this->getResourceTypes($args['post_type'], false)]])
+            // LEFT: posts with no views still count as published, the same count as At a Glance
+            ->join('pages', ['posts.ID', 'pages.id'], [['pages.type', 'IN', $this->getResourceTypes($args['post_type'], false)]], 'LEFT')
             ->where('post_status', '=', 'publish')
             ->where('post_type', 'IN', $args['post_type'])
             ->whereDate('post_date', $args['date'])
@@ -473,6 +474,25 @@ class AuthorsModel extends BaseModel
         $this->joinTermFilter($query, $args);
 
         return $this->pluckCounts($query->getAll());
+    }
+
+    /**
+     * Views of author archive pages in the dates (0 when no author page was viewed).
+     *
+     * @param array $args
+     * @return int
+     */
+    public function countAuthorPageViews($args = [])
+    {
+        $args = $this->parseArgs($args, [
+            'date' => '',
+        ]);
+
+        return intval(Query::select('SUM(count)')
+            ->from('pages')
+            ->where('type', '=', 'author')
+            ->whereDate('date', $args['date'])
+            ->getVar());
     }
 
     public function getAuthorsPagesData($args = [])

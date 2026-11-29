@@ -50,7 +50,7 @@ use WP_STATISTICS\Menus;
                                 View::load("components/objects/referrer-link", [
                                     'label' => $visitor->getReferral()->getSourceChannel(),
                                     'url'   => $visitor->getReferral()->getReferrer(),
-                                    'title' => $visitor->getReferral()->getRawReferrer(),
+                                    'title' => $visitor->getReferral()->getReferrerLabel(),
                                     'source_name' => $visitor->getReferral()->getSourceNameWithoutReferrer()
                                 ]);
                                 ?>

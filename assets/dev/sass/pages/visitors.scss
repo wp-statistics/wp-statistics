@@ -100,6 +100,22 @@ html[dir=rtl] {
       color: #2D37D6 !important;
     }
 
+    // A long email wraps onto a second line instead of being cut.
+    & > div:has(> a.wps-visitor__email) {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    & > div > a.wps-visitor__email {
+      max-width: 100%;
+
+      span {
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: anywhere;
+      }
+    }
+
     & > div {
       display: inline-flex;
       font-size: 13px;

@@ -196,6 +196,8 @@ class ViewsModel extends BaseModel
                 'COUNT(*)',
             ])
             ->from('visitor_relationships')
+            // Same join as getViewsData(): rows whose visitor was deleted are not listed, so not counted
+            ->join('visitor', ['visitor_relationships.visitor_id', 'visitor.ID'])
             ->whereDate('visitor_relationships.date', $args['date'])
             ->getVar();
 

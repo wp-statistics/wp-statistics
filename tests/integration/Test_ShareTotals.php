@@ -217,6 +217,23 @@ class Test_ShareTotals extends WP_UnitTestCase
         $this->assertSame(13, $data['countries_visitors']);
     }
 
+    public function test_overview_top_countries_has_one_not_set_row_like_the_countries_tab()
+    {
+        // NULL, empty and the unknown code: one "(not set)" row with 3 visitors on both screens
+        $this->addVisitor(['location' => 'DE'], 5);
+        $this->addVisitor(['location' => null]);
+        $this->addVisitor(['location' => '']);
+        $this->addVisitor(['location' => '000']);
+
+        $provider = new GeographicDataProvider(['date' => $this->range()]);
+        $overview = $provider->getOverviewData()['countries'];
+        $tab      = $provider->getCountriesData()['countries'];
+
+        $this->assertSame(['DE', '000'], array_column(array_map('get_object_vars', $overview), 'country'));
+        $this->assertSame(3, (int)$overview[1]->visitors);
+        $this->assertSame((int)$tab[1]->visitors, (int)$overview[1]->visitors);
+    }
+
     public function test_referrals_sum_visitors_counts_referrals_not_rows()
     {
         $this->addVisitor(['referred' => 'search.example', 'source_channel' => 'search'], 3);

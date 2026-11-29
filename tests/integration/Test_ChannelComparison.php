@@ -139,4 +139,100 @@ class Test_ChannelComparison extends WP_UnitTestCase
         $this->assertStringContainsString('No visitors from this channel in the previous period.', $html);
         $this->assertStringNotContainsString('last year', $html);
     }
+
+    public function test_direct_is_every_visitor_not_from_another_site()
+    {
+        // Referred: 2 search, 1 email without a referrer (it has a channel), 1 with a referrer but no channel
+        $this->addVisitor('search', 'Google', 1);
+        $this->addVisitor('search', 'Google', 1);
+        $this->addVisitor('email', 'newsletter', 1);
+        $this->insertRaw(['referred' => '', 'source_channel' => 'email', 'source_name' => 'newsletter']);
+        $this->insertRaw(['referred' => 'dev.to', 'source_channel' => null, 'source_name' => null]);
+        // Not referred: Direct, and no referrer and no channel
+        $this->addVisitor('direct', 'Direct', 1);
+        $this->insertRaw(['referred' => '', 'source_channel' => null, 'source_name' => null]);
+
+        $rows = (new ChannelComparisonModel())->getChannelComparison(['date' => $this->range]);
+        $by   = $this->byChannel($rows);
+
+        $this->assertSame(2, $by['direct']['visitors'], 'No referrer and no channel counts as Direct, not "Not known"');
+        $this->assertSame(1, $by['unassigned']['visitors'], 'A referrer without a channel is "Not known"');
+        $this->assertSame(2, $by['email']['visitors']);
+
+        $overview = ChannelComparisonModel::buildOverview($rows);
+        $model    = new \WP_Statistics\Models\VisitorsModel();
+
+        $this->assertSame(intval($model->countReferredVisitors(['date' => $this->range])), $overview['total'], 'Channels add up to "Visitors from other sites"');
+        $this->assertSame(5, $overview['total']);
+        $this->assertSame(2, $overview['direct']['visitors']);
+        $this->assertNotContains('direct', array_column($overview['rows'], 'channel'));
+    }
+
+    public function test_overview_groups_small_channels_and_not_known()
+    {
+        $row = function ($channel, $visitors, $prev, $source = null) {
+            return ['channel' => $channel, 'visitors' => $visitors, 'prev_visitors' => $prev, 'change' => $prev > 0 ? round(($visitors - $prev) / $prev * 100, 1) : null, 'top_source' => $source];
+        };
+
+        $rows = [
+            $row('search', 132, 115, 'Google'), $row('social', 61, 58, 'Facebook'), $row('ai_assistants', 23, 19, 'ChatGPT'),
+            $row('paid_search', 19, 29, 'Google Ads'), $row('email', 11, 15, 'newsletter'), $row('paid_social', 10, 10, 'Facebook Ads'),
+            $row('video', 4, 2, 'YouTube'), $row('paid_other', 2, 0, 'OpenAI Ads'), $row('direct', 100, 90), $row('unassigned', 20, 17),
+        ];
+
+        $overview = ChannelComparisonModel::buildOverview($rows);
+
+        $this->assertSame(['search', 'social', 'ai_assistants', 'paid_search', 'email', 'paid_social', 'other'], array_column($overview['rows'], 'channel'));
+        $other = end($overview['rows']);
+        $this->assertSame(['unassigned', 'video', 'paid_other'], $other['channels'], 'Biggest first');
+        $this->assertSame(26, $other['visitors']);
+        $this->assertSame(19, $other['prev_visitors']);
+        $this->assertSame(36.8, $other['change']);
+        $this->assertSame(['YouTube', 'OpenAI Ads'], $other['top_sources']);
+        $this->assertSame(282, $overview['total']);
+        $this->assertSame(100, $overview['direct']['visitors']);
+
+        // One small channel left over: listed on its own, not as a group of one
+        $few = ChannelComparisonModel::buildOverview([$row('search', 5, 1), $row('unassigned', 2, 0)]);
+        $this->assertSame(['search', 'unassigned'], array_column($few['rows'], 'channel'));
+        $this->assertNull($few['direct']);
+    }
+
+    public function test_channels_card_has_direct_line_and_no_engagement_columns()
+    {
+        $html = \WP_Statistics\Components\View::load('components/tables/channels-compared', ['data' => [
+            'rows'   => [
+                ['channel' => 'search', 'visitors' => 132, 'prev_visitors' => 115, 'change' => 14.8, 'top_source' => 'Google'],
+                ['channel' => 'other', 'channels' => ['unassigned', 'video'], 'top_sources' => ['YouTube'], 'visitors' => 24, 'prev_visitors' => 0, 'change' => null, 'top_source' => null],
+            ],
+            'total'  => 156,
+            'direct' => ['channel' => 'direct', 'visitors' => 100],
+        ]], true);
+
+        $this->assertMatchesRegularExpression('/>\\s*Channels\\s*</', $html);
+        $this->assertStringNotContainsString('Channels compared', $html);
+        $this->assertStringContainsString('Adds up to 156. Direct (typed or bookmarked): 100, not counted here.', $html);
+        $this->assertStringContainsString('Not known, Video', $html);
+        $this->assertStringNotContainsString('Views / visitor', $html);
+        $this->assertStringNotContainsString('One-page', $html);
+        $this->assertStringNotContainsString('no referrer', $html);
+    }
+
+    private function insertRaw($fields)
+    {
+        global $wpdb;
+        static $n = 500;
+        $n++;
+
+        $wpdb->insert(DB::table('visitor'), array_merge([
+            'last_counter' => '2026-05-10',
+            'agent'        => 'Chrome',
+            'platform'     => 'Mac',
+            'version'      => '1',
+            'ip'           => '10.2.0.' . $n,
+            'location'     => 'US',
+            'hits'         => 1,
+            'honeypot'     => 0,
+        ], $fields));
+    }
 }

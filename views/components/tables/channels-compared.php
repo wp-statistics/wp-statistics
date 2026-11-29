@@ -1,23 +1,35 @@
 <?php
 /**
- * "Channels compared" card on Referrals > Overview: one row per source channel with its visitors,
- * change against the previous period, views per visitor, share of one-page visits and top source.
+ * "Channels" card on Referrals > Overview: one row per source channel with its visitors, change
+ * against the previous period and top source. Direct is not a row: it is one line under the table,
+ * so the rows add up to "Visitors from other sites" at the top of the page. Small channels and
+ * "Not known" share one row.
  *
- * The Goals column comes from the Marketing add-on through two actions:
+ * The Goals column comes from the Marketing add-on through three actions:
  *  - wp_statistics_channels_compared_head          prints the header cell.
- *  - wp_statistics_channels_compared_cell          prints a row cell ($channel, $visitors).
+ *  - wp_statistics_channels_compared_cell          prints a row cell ($channel, $visitors). $channel is
+ *                                                  an array of channel keys for the grouped row.
  *  - wp_statistics_channels_compared_after_table   prints anything under the table (the "Add a goal" hint).
  *
  * Args:
- *  - rows (array) ChannelComparisonModel::getChannelComparison() output.
+ *  - data (array) ChannelComparisonModel::buildOverview() output.
+ *  - rows (array) Or ChannelComparisonModel::getChannelComparison() output, grouped here.
  */
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 use WP_Statistics\Components\View;
+use WP_Statistics\Models\ChannelComparisonModel;
 use WP_Statistics\Service\Analytics\Referrals\SourceChannels;
+use WP_STATISTICS\Menus;
 
-$rows = isset($rows) && is_array($rows) ? $rows : [];
+if (!isset($data) || !is_array($data)) {
+    $data = ChannelComparisonModel::buildOverview(isset($rows) && is_array($rows) ? $rows : []);
+}
+
+$rows   = $data['rows'] ?? [];
+$total  = intval($data['total'] ?? 0);
+$direct = intval($data['direct']['visitors'] ?? 0);
 
 // Plain names, sentence case. Channels not listed use the stored channel name.
 $labels = [
@@ -36,14 +48,20 @@ $labels = [
     'direct'              => __('Direct', 'wp-statistics'),
     'unassigned'          => __('Not known', 'wp-statistics'),
 ];
+$labelOf = function ($channel) use ($labels) {
+    return $labels[$channel] ?? SourceChannels::getName($channel);
+};
 
 $hasGoalsColumn = has_action('wp_statistics_channels_compared_head');
 $tools          = '<span class="wps-channels-compared__versus">' . esc_html__('vs previous period', 'wp-statistics') . '</span>';
+
+/* translators: 1: visitors from other sites, 2: Direct visitors */
+$footerText = sprintf(__('Adds up to %1$s. Direct (typed or bookmarked): %2$s, not counted here.', 'wp-statistics'), number_format_i18n($total), number_format_i18n($direct));
 ?>
 <div class="wps-card wps-channels-compared">
     <?php View::load('components/objects/card-header', [
-        'title'   => __('Channels compared', 'wp-statistics'),
-        'tooltip' => __('Each channel in the chosen dates, compared to the previous period.', 'wp-statistics'),
+        'title'   => __('Channels', 'wp-statistics'),
+        'tooltip' => __('Where visitors from other sites came from in the chosen dates, compared to the previous period. Direct visits are not counted.', 'wp-statistics'),
         'tools'   => $tools,
         'context' => 'card',
     ]); ?>
@@ -56,8 +74,6 @@ $tools          = '<span class="wps-channels-compared__versus">' . esc_html__('v
                         <th scope="col"><?php esc_html_e('Channel', 'wp-statistics'); ?></th>
                         <th scope="col" class="wps-compare-table__num"><?php esc_html_e('Visitors', 'wp-statistics'); ?></th>
                         <th scope="col" class="wps-compare-table__num"><?php esc_html_e('Change', 'wp-statistics'); ?></th>
-                        <th scope="col" class="wps-compare-table__num"><?php esc_html_e('Views / visitor', 'wp-statistics'); ?></th>
-                        <th scope="col" class="wps-compare-table__num" title="<?php esc_attr_e('Visitors who left after one page.', 'wp-statistics'); ?>"><?php esc_html_e('One-page', 'wp-statistics'); ?></th>
                         <?php if ($hasGoalsColumn) do_action('wp_statistics_channels_compared_head'); ?>
                         <th scope="col"><?php esc_html_e('Top source', 'wp-statistics'); ?></th>
                     </tr>
@@ -65,18 +81,23 @@ $tools          = '<span class="wps-channels-compared__versus">' . esc_html__('v
                     <tbody>
                     <?php foreach ($rows as $row) :
                         $channel = (string)$row['channel'];
-                        $style   = SourceChannels::getStyle($channel);
-                        $label   = $labels[$channel] ?? SourceChannels::getName($channel);
 
-                        if ($channel === 'direct') {
-                            $source = __('no referrer', 'wp-statistics');
+                        if ($channel === 'other') {
+                            $keys   = (array)($row['channels'] ?? []);
+                            $label  = implode(', ', array_map($labelOf, $keys));
+                            $style  = ['color' => '#A9AAAE'];
+                            $source = implode(', ', array_slice((array)($row['top_sources'] ?? []), 0, 2));
+                            $goalKey = $keys;
                         } else {
-                            $source = !empty($row['top_source']) ? $row['top_source'] : '';
+                            $label   = $labelOf($channel);
+                            $style   = SourceChannels::getStyle($channel);
+                            $source  = !empty($row['top_source']) ? $row['top_source'] : '';
+                            $goalKey = $channel;
                         }
                         ?>
                         <tr>
                             <td class="wps-compare-table__name">
-                                <i class="wps-compare-table__dot" style="background:<?php echo esc_attr($style['color']); ?>" aria-hidden="true"></i><?php echo esc_html($label); ?>
+                                <span class="wps-compare-table__ellipsis" title="<?php echo esc_attr($label); ?>"><i class="wps-compare-table__dot" style="background:<?php echo esc_attr($style['color']); ?>" aria-hidden="true"></i><?php echo esc_html($label); ?></span>
                             </td>
                             <td class="wps-compare-table__num"><?php echo esc_html(number_format_i18n($row['visitors'])); ?></td>
                             <td class="wps-compare-table__num">
@@ -86,9 +107,7 @@ $tools          = '<span class="wps-channels-compared__versus">' . esc_html__('v
                                     <?php View::load('components/objects/change-chip', ['change' => $row['change'], 'decimals' => 0]); ?>
                                 <?php endif; ?>
                             </td>
-                            <td class="wps-compare-table__num"><?php echo esc_html(number_format_i18n($row['views_per_visitor'], 2)); ?></td>
-                            <td class="wps-compare-table__num"><?php echo esc_html(number_format_i18n($row['one_page_rate'], 0)); ?>%</td>
-                            <?php if ($hasGoalsColumn) do_action('wp_statistics_channels_compared_cell', $channel, intval($row['visitors'])); ?>
+                            <?php if ($hasGoalsColumn) do_action('wp_statistics_channels_compared_cell', $goalKey, intval($row['visitors'])); ?>
                             <td class="wps-compare-table__source">
                                 <?php if ($source !== '') : ?>
                                     <span class="wps-compare-table__ellipsis" title="<?php echo esc_attr($source); ?>"><?php echo esc_html($source); ?></span>
@@ -106,4 +125,9 @@ $tools          = '<span class="wps-channels-compared__versus">' . esc_html__('v
             <?php View::load('components/objects/empty-state'); ?>
         <?php endif; ?>
     </div>
+    <?php View::load('components/objects/card-footer', [
+        'range' => $footerText,
+        'href'  => Menus::admin_url('referrals', ['tab' => 'source-categories']),
+        'title' => __('All channels', 'wp-statistics'),
+    ]); ?>
 </div>

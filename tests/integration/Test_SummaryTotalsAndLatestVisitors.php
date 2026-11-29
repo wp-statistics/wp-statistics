@@ -179,7 +179,8 @@ class Test_SummaryTotalsAndLatestVisitors extends WP_UnitTestCase
         $this->addVisitor(['last_counter' => $yesterday, 'referred' => 'https://example.net/', 'source_channel' => 'social', 'hits' => 4]);
         $this->addVisitor(['last_counter' => $yesterday, 'hits' => 9]);
 
-        $data = (new ReferralsDataProvider([]))->getReferralsOverview()['traffic_summary'];
+        // The summary of referred traffic (Today ... Total), the data behind the old Referred Traffic card
+        $data = \WP_Statistics\Service\Charts\ChartDataProviderFactory::summaryChart(['referred_visitors' => true, 'include_total' => true])->getData();
 
         $this->assertSame(2, intval($data['today']['data']['current']['visitors']));
         $this->assertSame(5, intval($data['today']['data']['current']['views']));
@@ -258,7 +259,7 @@ class Test_SummaryTotalsAndLatestVisitors extends WP_UnitTestCase
         $referred = (new ReferralsDataProvider(['date' => $range]))->getReferredVisitors();
         $this->assertSame([$first, $third, $second], $this->ids($referred['visitors']));
 
-        $latest = (new ReferralsDataProvider(['date' => $range]))->getReferralsOverview()['visitors'];
+        $latest = (new ReferralsDataProvider(['date' => $range, 'per_page' => 5, 'page' => 1]))->getReferredVisitors()['visitors'];
         $this->assertSame([$first, $third, $second], $this->ids($latest));
     }
 
@@ -362,6 +363,6 @@ class Test_SummaryTotalsAndLatestVisitors extends WP_UnitTestCase
 
         // A page past the end still returns nothing, and the provider list keeps working
         $this->assertSame([], $this->ids($model->getReferredVisitors(array_merge($args, ['page' => 4, 'per_page' => 4]))));
-        $this->assertSame(array_slice($expected, 0, 5), $this->ids((new ReferralsDataProvider(['date' => $range, 'source_name' => 'a.example']))->getReferralsOverview()['visitors']));
+        $this->assertSame(array_slice($expected, 0, 5), $this->ids((new ReferralsDataProvider(['date' => $range, 'source_name' => 'a.example', 'per_page' => 5, 'page' => 1]))->getReferredVisitors()['visitors']));
     }
 }

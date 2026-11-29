@@ -48,7 +48,7 @@ $dateFormat    = get_option('date_format', 'Y-m-d');
                     </th>
 
                     <th scope="col" class="wps-pd-l wps-col-share">
-                        <span title="<?php esc_attr_e('Share of views where the visitor left the site from this page.', 'wp-statistics'); ?>"><?php esc_html_e('Exit Rate', 'wp-statistics'); ?></span>
+                        <span title="<?php esc_attr_e('Share of visitors of this page whose visit ended here.', 'wp-statistics'); ?>"><?php esc_html_e('Exit Rate', 'wp-statistics'); ?></span>
                     </th>
 
                     <th scope="col" class="wps-pd-l">

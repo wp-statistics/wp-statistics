@@ -156,10 +156,12 @@ class TopSourceCategoriesDataProvider extends AbstractChartDataProvider
      */
     protected function getTopDomain($channel)
     {
+        // One row per site, so l.facebook.com and facebook.com add up (same as the Top sites card)
         $args = [
             'decorate'       => true,
             'per_page'       => 1,
             'source_channel' => $channel,
+            'group_sites'    => true,
         ];
 
         if (!empty($this->args['date'])) {
