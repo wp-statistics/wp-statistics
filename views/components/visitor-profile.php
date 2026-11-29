@@ -139,12 +139,14 @@ if ($user) {
         <?php
         // The campaign the visit arrived with: the UTM tags on its entry page, as one block.
         $wpsEntry = $visitor->getFirstPage();
-        $wpsCampaignHtml = !empty($wpsEntry['query']) ? trim((string)View::load('components/objects/campaign-label', ['query' => $wpsEntry['query'], 'variant' => 'block', 'surface' => 'visitor-profile'], true)) : '';
-        if ($wpsCampaignHtml !== '') : ?>
+        // Any tag with a value (UTM or other) gets the block; the view prints nothing without one.
+        parse_str(ltrim((string)($wpsEntry['query'] ?? ''), '?'), $wpsTags);
+        $wpsHasTags = (bool)array_filter($wpsTags, function ($value) { return is_scalar($value) && trim((string)$value) !== ''; });
+        if ($wpsHasTags) : ?>
             <div class="wps-visitor-profile__rule" role="presentation"></div>
             <div class="wps-visitor-profile__campaign">
                 <dt class="screen-reader-text"><?php esc_html_e('Campaign', 'wp-statistics'); ?></dt>
-                <dd><?php echo $wpsCampaignHtml; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the view ?></dd>
+                <dd><?php View::load('components/objects/campaign-label', ['query' => $wpsEntry['query'], 'variant' => 'block', 'surface' => 'visitor-profile']); ?></dd>
             </div>
         <?php endif; ?>
         <div class="wps-visitor-profile__rule" role="presentation"></div>
