@@ -1,6 +1,12 @@
 <?php
 /**
- * Campaign of a visit, from the UTM tags on its entry page address.
+ * Campaign of a visit, from the tags on its entry page address.
+ *
+ * Three cases, one look:
+ *  - utm_campaign set: purple pill with the campaign name, block titled "Campaign" with a report link.
+ *  - other UTM tags only: purple pill with "source / medium", same block without the report link.
+ *  - no UTM tags, other tags (gclid, ref...): grey pill "2 link tags", block titled "Link tags".
+ * Nothing is shown when the address has no tags.
  *
  * Two looks, one set of data:
  *  - "pill" (default): a small purple pill with the utm_campaign. Hover or focus shows a tooltip
@@ -48,9 +54,37 @@ foreach ([
     }
 }
 
-if (empty($wpsUtm['utm_campaign'])) return;
+// Tags that are not UTM (ads click IDs, ref, ...): shown only when there is no UTM tag.
+$wpsOther = [];
+if (empty($wpsUtm)) {
+    parse_str($query, $wpsParams);
+    foreach ($wpsParams as $wpsKey => $wpsValue) {
+        $wpsKey   = trim(Helper::plainText(sanitize_text_field((string)$wpsKey)));
+        $wpsValue = is_scalar($wpsValue) ? trim(Helper::plainText(sanitize_text_field((string)$wpsValue))) : '';
+        if ($wpsKey === '' || $wpsValue === '') continue;
+        if (function_exists('mb_strlen') && mb_strlen($wpsValue) > 40) {
+            $wpsValue = mb_substr($wpsValue, 0, 39) . '…';
+        }
+        $wpsOther[$wpsKey] = ['label' => $wpsKey, 'value' => $wpsValue];
+        if (count($wpsOther) >= 6) break;
+    }
+}
 
-$wpsCampaign = $wpsUtm['utm_campaign']['value'];
+if (empty($wpsUtm) && empty($wpsOther)) return;
+
+$wpsMode     = !empty($wpsUtm['utm_campaign']) ? 'campaign' : (!empty($wpsUtm) ? 'utm' : 'tags');
+$wpsRows     = $wpsMode === 'tags' ? $wpsOther : $wpsUtm;
+$wpsCampaign = $wpsMode === 'campaign' ? $wpsUtm['utm_campaign']['value'] : '';
+
+if ($wpsMode === 'campaign') {
+    $wpsPillText = $wpsCampaign;
+} elseif ($wpsMode === 'utm') {
+    $wpsParts    = array_filter([$wpsUtm['utm_source']['value'] ?? '', $wpsUtm['utm_medium']['value'] ?? '']);
+    $wpsPillText = $wpsParts ? implode(' / ', $wpsParts) : reset($wpsUtm)['value'];
+} else {
+    /* translators: %s: number of tags in the page address */
+    $wpsPillText = sprintf(_n('%s link tag', '%s link tags', count($wpsOther), 'wp-statistics'), number_format_i18n(count($wpsOther)));
+}
 $wpsVariant  = isset($variant) && $variant === 'block' ? 'block' : 'pill';
 $wpsSurface  = !empty($surface) ? (string)$surface : 'campaign-label';
 
@@ -60,12 +94,18 @@ $wpsUnlocked = is_plugin_active('wp-statistics-marketing/wp-statistics-marketing
 
 $wpsTag = '<svg class="wps-campaign__tag" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1.5 1.5h6l7 7-6 6-7-7z"/><circle cx="5" cy="5" r="1.1" fill="currentColor" stroke="none"/></svg>';
 
-$wpsBlock = function () use ($wpsUtm, $wpsCampaign, $wpsUnlocked, $wpsSurface, $wpsTag) {
+if ($wpsMode === 'tags') {
+    $wpsTag = '<svg class="wps-campaign__tag" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.8 2.8 0 0 1 4 4L11 8.5M9 11.5l-1.2 1.2a2.8 2.8 0 0 1-4-4L5 7.5"/></svg>';
+}
+
+$wpsBlock = function () use ($wpsUtm, $wpsRows, $wpsMode, $wpsCampaign, $wpsUnlocked, $wpsSurface, $wpsTag) {
     ?>
-    <span class="wps-campaign-block">
+    <span class="wps-campaign-block<?php echo $wpsMode === 'tags' ? ' wps-campaign-block--plain' : ''; ?>">
         <span class="wps-campaign-block__head">
-            <span class="wps-campaign-block__title"><?php echo $wpsTag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup ?><?php esc_html_e('Campaign', 'wp-statistics'); ?></span>
-            <?php if ($wpsUnlocked) :
+            <span class="wps-campaign-block__title"><?php echo $wpsTag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup ?><?php echo $wpsMode === 'tags' ? esc_html__('Link tags', 'wp-statistics') : esc_html__('Campaign', 'wp-statistics'); ?></span>
+            <?php if ($wpsMode !== 'campaign') :
+                // No campaign name, so no campaign report to open.
+            elseif ($wpsUnlocked) :
                 $report = Menus::admin_url('referrals', array_filter([
                     'type'         => 'single-campaign',
                     'utm_campaign' => rawurlencode($wpsCampaign),
@@ -81,7 +121,7 @@ $wpsBlock = function () use ($wpsUtm, $wpsCampaign, $wpsUnlocked, $wpsSurface, $
             <?php endif; ?>
         </span>
         <span class="wps-campaign-block__rows">
-            <?php foreach ($wpsUtm as $row) : ?>
+            <?php foreach ($wpsRows as $row) : ?>
                 <span class="wps-campaign-block__key"><?php echo esc_html($row['label']); ?></span>
                 <span class="wps-campaign-block__value" dir="auto"><?php echo esc_html($row['value']); ?></span>
             <?php endforeach; ?>
@@ -97,10 +137,10 @@ if ($wpsVariant === 'block') {
 
 $wpsTipId = function_exists('wp_unique_id') ? wp_unique_id('wps-campaign-tip-') : uniqid('wps-campaign-tip-');
 ?>
-<span class="wps-campaign-label wps-tooltip" tabindex="0" data-tooltip-content="#<?php echo esc_attr($wpsTipId); ?>" data-tooltip-interactive="1">
+<span class="wps-campaign-label<?php echo $wpsMode === 'tags' ? ' wps-campaign-label--plain' : ''; ?> wps-tooltip" tabindex="0" data-tooltip-content="#<?php echo esc_attr($wpsTipId); ?>" data-tooltip-interactive="1">
     <?php echo $wpsTag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static markup ?>
-    <span class="screen-reader-text"><?php esc_html_e('Campaign:', 'wp-statistics'); ?> </span>
-    <span class="wps-campaign-label__text" dir="auto"><?php echo esc_html($wpsCampaign); ?></span>
+    <?php if ($wpsMode !== 'tags') : ?><span class="screen-reader-text"><?php esc_html_e('Campaign:', 'wp-statistics'); ?> </span><?php endif; ?>
+    <span class="wps-campaign-label__text" dir="auto"><?php echo esc_html($wpsPillText); ?></span>
 </span>
 <span class="wps-campaign-tip__source" hidden>
     <span id="<?php echo esc_attr($wpsTipId); ?>" class="wps-campaign-tip"><?php $wpsBlock(); ?></span>

@@ -139,11 +139,12 @@ if ($user) {
         <?php
         // The campaign the visit arrived with: the UTM tags on its entry page, as one block.
         $wpsEntry = $visitor->getFirstPage();
-        if (!empty($wpsEntry['query']) && Url::getParam('?' . ltrim($wpsEntry['query'], '?'), 'utm_campaign')) : ?>
+        $wpsCampaignHtml = !empty($wpsEntry['query']) ? trim((string)View::load('components/objects/campaign-label', ['query' => $wpsEntry['query'], 'variant' => 'block', 'surface' => 'visitor-profile'], true)) : '';
+        if ($wpsCampaignHtml !== '') : ?>
             <div class="wps-visitor-profile__rule" role="presentation"></div>
             <div class="wps-visitor-profile__campaign">
                 <dt class="screen-reader-text"><?php esc_html_e('Campaign', 'wp-statistics'); ?></dt>
-                <dd><?php View::load('components/objects/campaign-label', ['query' => $wpsEntry['query'], 'variant' => 'block', 'surface' => 'visitor-profile']); ?></dd>
+                <dd><?php echo $wpsCampaignHtml; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the view ?></dd>
             </div>
         <?php endif; ?>
         <div class="wps-visitor-profile__rule" role="presentation"></div>
