@@ -1896,6 +1896,39 @@ class VisitorsModel extends BaseModel
     }
 
     /**
+     * Returns the total views (sum of hits) for several users in one query.
+     *
+     * Users without any visitor rows are returned with 0, so every requested ID has a value.
+     *
+     * @param int[] $userIds
+     * @return array<int, int> Map of user ID => total views.
+     */
+    public function getVisitorHitsByUsers($userIds)
+    {
+        $userIds = array_values(array_unique(array_filter(array_map('intval', (array)$userIds), function ($id) {
+            return $id > 0;
+        })));
+
+        if (empty($userIds)) {
+            return [];
+        }
+
+        $totals = array_fill_keys($userIds, 0);
+
+        $rows = Query::select(['visitor.user_id AS user_id', 'SUM(visitor.hits) AS hits'])
+            ->from('visitor')
+            ->where('visitor.user_id', 'IN', $userIds)
+            ->groupBy('visitor.user_id')
+            ->getAll();
+
+        foreach ((array)$rows as $row) {
+            $totals[intval($row->user_id)] = intval($row->hits);
+        }
+
+        return $totals;
+    }
+
+    /**
      * Returns the bounce rate as a percentage.
      *
      * A bounce is a visit that viewed only one page. WP Statistics stores one visitor row per

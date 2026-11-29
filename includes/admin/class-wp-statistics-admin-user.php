@@ -6,9 +6,19 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 use WP_Statistics\Components\DateRange;
 use WP_Statistics\Models\VisitorsModel;
+use WP_Statistics\Traits\TransientCacheTrait;
 
 class Admin_User
 {
+    use TransientCacheTrait;
+
+    /**
+     * Views per user for the users on the current list page, loaded in one query.
+     *
+     * @var array<int, int>
+     */
+    private $viewsCache = [];
+
     /**
      * constructor.
      */
@@ -51,12 +61,87 @@ class Admin_User
     {
         switch ($column_name) {
             case 'visits' :
-                $visitorsModel  = new VisitorsModel();
-                $count          = $visitorsModel->getVisitorHits(['user_id' => $user_id, 'ignore_date' => true]);
+                $count = $this->getUserViews($user_id);
                 return '<a href="' . esc_url(Menus::admin_url('visitors', array_merge(['user_id' => $user_id], DateRange::get('total')))) . '" class="wps-text-muted" target="_blank">' . number_format_i18n($count) . '</a>';
             default:
         }
         return $val;
+    }
+
+    /**
+     * Returns a user's total views, loading every user on the current list page in one query.
+     *
+     * @param int $userId
+     * @return int
+     */
+    public function getUserViews($userId)
+    {
+        $userId = intval($userId);
+
+        if (!array_key_exists($userId, $this->viewsCache)) {
+            $this->primeUserViews(array_merge([$userId], $this->getListTableUserIds()));
+        }
+
+        return isset($this->viewsCache[$userId]) ? $this->viewsCache[$userId] : 0;
+    }
+
+    /**
+     * Loads the total views of the given users: cached users come from a 12-hour transient,
+     * the rest are loaded in one query and then cached.
+     *
+     * @param int[] $userIds
+     * @return void
+     */
+    public function primeUserViews($userIds)
+    {
+        $userIds = array_diff(array_map('intval', (array)$userIds), array_keys($this->viewsCache));
+
+        // Read users cached in the last 12 hours first; only the rest go to the database.
+        $missing = [];
+        foreach (array_unique($userIds) as $userId) {
+            $cached = $this->getCachedResult('user_views_' . $userId);
+
+            if ($cached === false) {
+                $missing[] = $userId;
+            } else {
+                $this->viewsCache[$userId] = intval($cached);
+            }
+        }
+
+        if (empty($missing)) {
+            return;
+        }
+
+        $visitorsModel = new VisitorsModel();
+        foreach ($visitorsModel->getVisitorHitsByUsers($missing) as $userId => $views) {
+            $this->viewsCache[$userId] = $views;
+            $this->setCachedResult('user_views_' . $userId, $views, 12 * HOUR_IN_SECONDS);
+        }
+    }
+
+    /**
+     * IDs of the users shown on the current Users screen page.
+     *
+     * @return int[]
+     */
+    private function getListTableUserIds()
+    {
+        global $wp_list_table;
+
+        if (!is_object($wp_list_table) || empty($wp_list_table->items) || !is_array($wp_list_table->items)) {
+            return [];
+        }
+
+        $ids = [];
+        foreach ($wp_list_table->items as $key => $item) {
+            if (is_object($item) && isset($item->ID)) {
+                $ids[] = intval($item->ID);
+            } elseif (is_numeric($key)) {
+                $ids[] = intval($key);
+            }
+        }
+
+        return $ids;
     }
 
     /**
