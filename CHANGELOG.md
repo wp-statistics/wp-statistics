@@ -1,29 +1,16 @@
 Unreleased
-- **Enhancement:** Campaign label: one purple pill for the campaign a visitor came from, the same size as the Bounced pill. Hover shows every UTM tag (campaign, source, medium, content, term) and links to the campaign report with the Marketing add-on.
-- **Enhancement:** Visitor tables: the Visitor column comes first everywhere, the visitor card opens on the left when there is no room on the right, and long page titles use the full column.
-- **Enhancement:** Single visitor page: the header shows who it is and when they were last seen; the card shows location, browser, IP state, source, campaign and visits, so nothing shows twice.
-- **Enhancement:** Referrals overview is simpler: Visitors from other sites, Channels, Top sites (All / Search / Social), Campaigns and Pages they landed on. Every card follows the date picker and the totals agree. Direct visits are shown on their own line.
-- **Enhancement:** Search Engines and Social Media have a Free / Paid ads / All switch, so free totals match Organic search and Organic social.
-- **Enhancement:** facebook.com, l.facebook.com and m.facebook.com count as one site (same for other social sites).
-- **Enhancement:** Single content report: At a Glance has 5 numbers, a Channels card, "Where readers go next", and cards for campaigns (Marketing) and clicks and downloads (Data Plus), with a locked preview when the add-on is off.
-- **Enhancement:** Page Insights: "Newly published" card, 404 pages show where visitors came from, Top Pages shows Entrances, Exit Rate and Updated, and side-by-side cards have the same height.
-- **Enhancement:** Search Terms show the page people opened next and how many left after searching.
-- **Enhancement:** Changes compare with the previous period everywhere, the date picker has a "Last year" preset, and "View" links on overview widgets keep the widget's dates.
-- **Enhancement:** Posts without a featured image show one neutral default image instead of colored initials.
-- **Enhancement:** Plainer labels: Website, Source, Visitors, Entrances, Exits, Published, Device type.
-- **Fix:** Page headers line up with the cards on every page.
-- **Fix:** Top Pages exit rate now matches the Exit Pages tab and the post report.
-- **Fix:** Category Pages count posts published in the chosen dates, like Author Pages.
-- **Fix:** The author chart counts posts with no views.
-- **Fix:** Charts with a very long date range no longer freeze the page.
-- **Fix:** Rates show "-" instead of 0% when a page has no visits.
-- **Fix:** The License screen no longer shows the same notice twice, and the Add-ons screens no longer show tracking and settings notices that have nothing to do with licenses.
-- **Fix:** With every add-on installed, the License screen shows a plain "Your License" title instead of a step bar with a lone "1".
-- **Enhancement:** Visitor box: the hash or IP is easier to read (softer gray), sits next to the visitor icon in right-to-left languages, and the single visitor header has a little more space.
-- **Enhancement:** The REST API add-on is now called "API & MCP" in the plugin, since it also connects ChatGPT, Claude and other AI agents through MCP.
-- **Fix:** The "visits stopped" email alert is no longer switched on by updating. It stays on for new installs; sites that updated and never saved the setting now have it off (turn it on in Settings → Email Reports → Tracking Alerts).
-- **Fix:** No more PHP 8.4 "Implicitly marking parameter as nullable" deprecation notices from bundled libraries (Parsedown, GeoIP2 and MaxMind exceptions).
-- **Enhancement:** The add-on install step says which installed add-ons will be updated ("Installed · Update"), and the button reads "Install or Update Selected Add-ons".
+- **Enhancement:** Campaign label on visits, with all UTM tags on hover.
+- **Enhancement:** Simpler Referrals overview with matching totals, and a Free / Paid switch on Search Engines and Social Media.
+- **Enhancement:** Clearer single visitor page and visitor tables (Visitor column first, easier to read IP or hash).
+- **Enhancement:** New cards on the post report: channels, where readers go next, campaigns (Marketing), clicks and downloads (Data Plus).
+- **Enhancement:** Cleaner Page Insights: Newly published, 404 sources, Entrances and Exit Rate on Top Pages.
+- **Enhancement:** Changes compare with the previous period, and the date picker has "Last year".
+- **Enhancement:** The REST API add-on is now called "API & MCP".
+- **Enhancement:** The add-on install step shows which add-ons will be updated.
+- **Fix:** Matching numbers across reports, aligned page headers, and long date ranges no longer freeze charts.
+- **Fix:** No duplicate or unrelated notices on the License and Add-ons screens.
+- **Fix:** Updating no longer turns on the "visits stopped" email alert.
+- **Fix:** No PHP 8.4 deprecation notices from bundled libraries.
 
 14.17.1 - 2026-11-27
 - **Fix:** Updating no longer switches Consent Plugin Integration to WP Consent API by itself, which stopped counting visitors who do not accept the cookie banner. The one-time switch now only runs when updating from versions before 14.14.
