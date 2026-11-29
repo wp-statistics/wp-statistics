@@ -1,0 +1,47 @@
+// Single content report: "Goals after this page" card (Marketing).
+// PHP: wp-statistics-marketing/views/components/tables/post-goals.php
+
+.wps-post-goals {
+  &__funnel {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin: 0 0 14px;
+    flex-wrap: wrap;
+  }
+
+  &__step {
+    display: flex;
+    flex-direction: column;
+
+    b {
+      font-size: 22px;
+      line-height: 28px;
+      font-weight: 500;
+      color: $wps-text-strong;
+    }
+
+    small {
+      font-size: 12px;
+      line-height: 16px;
+      color: $wps-text-subtle;
+    }
+
+    &--rate b {
+      color: $wps-brand;
+    }
+  }
+
+  &__sign {
+    font-size: 18px;
+    line-height: 28px;
+    color: $wps-icon-muted;
+  }
+
+  &__note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    line-height: 18px;
+    color: $wps-text-subtle;
+  }
+}

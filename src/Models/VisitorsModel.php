@@ -1921,6 +1921,46 @@ class VisitorsModel extends BaseModel
         return $result ?? 0;
     }
 
+    /**
+     * Visitors whose visit started on the given content, per source channel (visitor.source_channel).
+     * Same join and filters as countEntryPageVisitors(), so the counts add up to the Entrances number.
+     *
+     * @param array $args resource_id, resource_type, query_param, date.
+     * @return array [channel key => visitors], biggest first. Rows without a channel use the key 'unassigned'.
+     */
+    public function countEntryPageVisitorsByChannel($args = [])
+    {
+        $args = $this->parseArgs($args, [
+            'date'          => '',
+            'resource_id'   => '',
+            'resource_type' => '',
+            'query_param'   => ''
+        ]);
+
+        $rows = Query::select(['visitor.source_channel AS channel', 'COUNT(visitor.ID) AS visitors'])
+            ->from('visitor')
+            ->join('pages', ['visitor.first_page', 'pages.page_id'])
+            ->where('pages.id', '=', $args['resource_id'])
+            ->where('pages.type', 'IN', $args['resource_type'])
+            ->where('pages.uri', '=', $args['query_param'])
+            ->whereDate('last_counter', $args['date'])
+            ->groupBy('visitor.source_channel')
+            ->getAll();
+
+        $channels = [];
+        foreach ((array)$rows as $row) {
+            $key            = !empty($row->channel) ? (string)$row->channel : 'unassigned';
+            $channels[$key] = ($channels[$key] ?? 0) + intval($row->visitors);
+        }
+
+        // Biggest first, ties by key, so the order is the same on every database
+        uksort($channels, function ($a, $b) use ($channels) {
+            return $channels[$b] <=> $channels[$a] ?: strcmp($a, $b);
+        });
+
+        return $channels;
+    }
+
     public function getEntryPages($args = [])
     {
         $args = $this->parseArgs($args, [
@@ -1998,10 +2038,11 @@ class VisitorsModel extends BaseModel
      *  @type array        $date          ['from' => 'Y-m-d', 'to' => 'Y-m-d'].
      *  @type array        $resources     Rows with `id`, `uri` and `type` (objects or arrays).
      *  @type array|string $id_types      Optional page types the id rows must have (e.g. post types only).
-     *  @type array        $fields        'visitors' and/or 'bounce_rate'. Both by default.
+     *  @type array        $fields        'visitors', 'bounce_rate' and/or 'exits'. Visitors and bounce rate by default.
      * }
      * @return array Keyed by pageEngagementKey(): ['visitors' => int, 'entrances' => int, 'bounces' => int, 'bounce_rate' => float|null].
-     *               bounce_rate is null when nobody landed on the page.
+     *               bounce_rate is null when nobody landed on the page. With 'exits' asked for, rows that people
+     *               left from also get 'exits' (visitors whose last page was this one).
      */
     public function getPagesEngagement($args = [])
     {
@@ -2118,6 +2159,37 @@ class VisitorsModel extends BaseModel
                 $result[$key]['entrances'] = $entrances;
                 $result[$key]['bounces']   = $bounces;
                 $result[$key]['bounce_rate'] = $entrances > 0 ? round($bounces / $entrances * 100, 1) : null;
+            }
+        }
+
+        if (in_array('exits', (array)$args['fields'], true)) {
+            // Same shape as the landings query, on visitor.last_page
+            $exitsQuery = Query::select([
+                'visitor.last_page',
+                'COUNT(visitor.ID) AS exits',
+            ])
+                ->from('visitor')
+                ->whereDate('visitor.last_counter', $args['date'])
+                ->groupBy('visitor.last_page')
+                ->getQuery();
+
+            $rows = Query::select([
+                'pages.id AS id',
+                "$uriExpr AS match_uri",
+                "$typeExpr AS match_type",
+                'SUM(leaving.exits) AS exits',
+            ])
+                ->fromQuery($exitsQuery, 'leaving')
+                ->join('pages', ['leaving.last_page', 'pages.page_id'])
+                ->whereRaw($condition, $values)
+                ->groupBy(['pages.id', $uriExpr, $typeExpr])
+                ->getAll();
+
+            foreach ((array)$rows as $row) {
+                $key = self::pageEngagementKey($row->id, $row->match_uri, $row->match_type);
+
+                $result[$key]          = $result[$key] ?? $blank();
+                $result[$key]['exits'] = intval($row->exits);
             }
         }
 

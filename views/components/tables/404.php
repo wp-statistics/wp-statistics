@@ -23,6 +23,9 @@ $order = Request::get('order', 'desc');
                                 <?php esc_html_e('Views', 'wp-statistics') ?>
                             </a>
                         </th>
+                        <th scope="col" class="wps-pd-l wps-col-came-from start">
+                            <span title="<?php esc_attr_e('The page visitors saw just before, or the site or campaign that sent them.', 'wp-statistics'); ?>"><?php esc_html_e('Came from', 'wp-statistics'); ?></span>
+                        </th>
                     </tr>
                     </thead>
 
@@ -33,7 +36,11 @@ $order = Request::get('order', 'desc');
                                 <a href="<?php echo esc_url(Menus::admin_url('content-analytics', ['type' => 'single-resource', 'uri' => urlencode($item->uri)])) ?>"><?php echo esc_html($item->uri) ?></a>
                             </td>
 
-                            <td class="wps-pd-l"><?php echo esc_html($item->views) ?></td>
+                            <td class="wps-pd-l"><?php echo esc_html(number_format_i18n($item->views)) ?></td>
+
+                            <td class="wps-pd-l wps-col-came-from start">
+                                <?php \WP_Statistics\Components\View::load('components/objects/came-from', ['source' => $item->came_from ?? null]); ?>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                     </tbody>

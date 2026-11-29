@@ -15,6 +15,7 @@ class ContentAnalyticsManager
     {
         add_filter('wp_statistics_admin_menu_list', [$this, 'addMenuItem']);
         add_action('wp_statistics_single_content_widgets', [$this, 'renderCampaignsLockedCard'], 10);
+        add_action('wp_statistics_single_content_widgets', [$this, 'renderGoalsLockedCard'], 15);
         add_action('wp_statistics_single_content_widgets', [$this, 'renderClicksLockedCard'], 20);
         add_action('wp_statistics_single_content_widgets', [$this, 'renderNextPagesCard'], 30);
     }
@@ -44,6 +45,24 @@ class ContentAnalyticsManager
             'text'    => __('See which campaign links (UTM) brought visitors to this post.', 'wp-statistics'),
             'addon'   => 'wp-statistics-marketing',
             'surface' => 'single-content-campaigns',
+            'label'   => __('Unlock with Marketing', 'wp-statistics'),
+        ]);
+    }
+
+    /**
+     * Locked "Goals after this page" card in place of the Marketing card, only while Marketing is not active.
+     *
+     * @return void
+     */
+    public function renderGoalsLockedCard()
+    {
+        if ($this->isPluginActive('wp-statistics-marketing/wp-statistics-marketing.php')) return;
+
+        View::load('components/lock-sections/locked-card', [
+            'title'   => __('Goals after this page', 'wp-statistics'),
+            'text'    => __('See how many readers of this post went on to buy, sign up or book.', 'wp-statistics'),
+            'addon'   => 'wp-statistics-marketing',
+            'surface' => 'single-content-goals',
             'label'   => __('Unlock with Marketing', 'wp-statistics'),
         ]);
     }

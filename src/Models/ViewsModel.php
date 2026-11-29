@@ -530,4 +530,141 @@ class ViewsModel extends BaseModel
             'pages'     => array_slice($list, 0, max(1, intval($args['per_page']))),
         ];
     }
+
+    /**
+     * What people did right after a site search, for the Search Terms tab.
+     *
+     * Same two cheap steps as getNextPages():
+     *  1. Views of the given search URIs in the date range (pages.uri index, then visitor_relationships.page_id).
+     *  2. All views of those visitors in the same range (visitor_relationships.visitor_id index).
+     * For each search view, the next view of the same visitor that is not the same search (a reload) is
+     * "opened next". A search view with nothing after it is "left after".
+     *
+     * @param array $args {
+     *     @type array        $uris      Search URIs (pages.uri, e.g. "?s=install"), usually one table page.
+     *     @type array|string $date      Date range, defaults to the page's range.
+     *     @type int          $max_views Cap on search views read in step 1. Default 5000.
+     * }
+     * @return array Keyed by lower-case URI: ['views' => int, 'left' => int, 'left_rate' => float,
+     *               'next' => object{page_id, type, uri, visitors}|null]
+     */
+    public function getSearchTermsJourney($args = [])
+    {
+        global $wpdb;
+
+        $args = $this->parseArgs($args, [
+            'uris'      => [],
+            'date'      => '',
+            'max_views' => 5000,
+        ]);
+
+        $uris = array_values(array_unique(array_filter(array_map('strval', (array)$args['uris']), 'strlen')));
+        if (empty($uris)) {
+            return [];
+        }
+
+        $date = is_string($args['date']) ? DateRange::get($args['date']) : $args['date'];
+        $from = !empty($date['from']) ? $date['from'] : '';
+        $to   = !empty($date['to']) ? $date['to'] : '';
+        if (strlen($from) === 10) $from .= ' 00:00:00';
+        if (strlen($to) === 10) $to .= ' 23:59:59';
+
+        if ($from === '' || $to === '') {
+            return [];
+        }
+
+        $relationships = \WP_STATISTICS\DB::table('visitor_relationships');
+        $pages         = \WP_STATISTICS\DB::table('pages');
+        $normalize     = function ($uri) {
+            return function_exists('mb_strtolower') ? mb_strtolower(trim($uri)) : strtolower(trim($uri));
+        };
+
+        // Step 1: the search views (pages.type + pages.uri, bounded by pages.date and vr.date)
+        $searchViews = $wpdb->get_results($wpdb->prepare( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            "SELECT vr.ID, vr.visitor_id, p.uri FROM {$relationships} vr INNER JOIN {$pages} p ON p.page_id = vr.page_id WHERE p.type = 'search' AND p.uri IN (" . implode(',', array_fill(0, count($uris), '%s')) . ") AND p.date BETWEEN %s AND %s AND vr.date BETWEEN %s AND %s ORDER BY vr.date DESC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            array_merge($uris, [substr($from, 0, 10), substr($to, 0, 10), $from, $to, max(1, intval($args['max_views']))])
+        ));
+
+        if (empty($searchViews)) {
+            return [];
+        }
+
+        $searchViewIds = [];
+        $visitorIds    = [];
+        foreach ($searchViews as $row) {
+            $searchViewIds[intval($row->ID)] = $normalize($row->uri);
+            $visitorIds[intval($row->visitor_id)] = true;
+        }
+        $visitorIds = array_keys($visitorIds);
+
+        // Step 2: every view of those visitors in the range
+        $views = $wpdb->get_results($wpdb->prepare( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            "SELECT vr.ID, vr.visitor_id, vr.page_id, p.id AS resource_id, p.type, p.uri FROM {$relationships} vr INNER JOIN {$pages} p ON p.page_id = vr.page_id WHERE vr.visitor_id IN (" . implode(',', array_fill(0, count($visitorIds), '%d')) . ") AND vr.date BETWEEN %s AND %s ORDER BY vr.visitor_id ASC, vr.date ASC, vr.ID ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            array_merge($visitorIds, [$from, $to])
+        ));
+
+        $byVisitor = [];
+        foreach ($views as $view) {
+            $byVisitor[intval($view->visitor_id)][] = $view;
+        }
+
+        $terms = [];
+        foreach ($byVisitor as $visitorId => $visitorViews) {
+            $count = count($visitorViews);
+
+            foreach ($visitorViews as $index => $view) {
+                $id = intval($view->ID);
+                if (!isset($searchViewIds[$id])) {
+                    continue;
+                }
+
+                $key = $searchViewIds[$id];
+                if (!isset($terms[$key])) {
+                    $terms[$key] = ['views' => 0, 'left' => 0, 'next' => []];
+                }
+                $terms[$key]['views']++;
+
+                // Skip reloads of the same search
+                $nextView = null;
+                for ($i = $index + 1; $i < $count; $i++) {
+                    if ($visitorViews[$i]->type === 'search' && $normalize($visitorViews[$i]->uri) === $key) {
+                        continue;
+                    }
+                    $nextView = $visitorViews[$i];
+                    break;
+                }
+
+                if (!$nextView) {
+                    $terms[$key]['left']++;
+                    continue;
+                }
+
+                $nextKey = intval($nextView->resource_id) > 0 ? $nextView->type . ':' . intval($nextView->resource_id) : $nextView->type . ':' . $normalize($nextView->uri);
+                if (!isset($terms[$key]['next'][$nextKey])) {
+                    $terms[$key]['next'][$nextKey] = ['page_id' => intval($nextView->page_id), 'type' => $nextView->type, 'uri' => $nextView->uri, 'visitors' => []];
+                }
+                $terms[$key]['next'][$nextKey]['visitors'][$visitorId] = true;
+            }
+        }
+
+        $result = [];
+        foreach ($terms as $key => $term) {
+            $top = null;
+            foreach ($term['next'] as $item) {
+                $item['visitors'] = count($item['visitors']);
+                if ($top === null || $item['visitors'] > $top['visitors'] || ($item['visitors'] === $top['visitors'] && $item['page_id'] < $top['page_id'])) {
+                    $top = $item;
+                }
+            }
+
+            $result[$key] = [
+                'views'     => $term['views'],
+                'left'      => $term['left'],
+                'left_rate' => $term['views'] ? round($term['left'] / $term['views'] * 100, 1) : 0.0,
+                'next'      => $top ? (object)$top : null,
+            ];
+        }
+
+        return $result;
+    }
 }

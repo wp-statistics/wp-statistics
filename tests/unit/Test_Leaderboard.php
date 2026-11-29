@@ -261,7 +261,7 @@ class Test_Leaderboard extends WP_UnitTestCase
         return $attachmentId;
     }
 
-    public function test_content_items_use_the_wordpress_thumbnail_size_and_fall_back_to_initials()
+    public function test_content_items_use_the_wordpress_thumbnail_size_and_fall_back_to_the_default_image()
     {
         $withImage = self::factory()->post->create(['post_title' => 'Quick Dinners']);
         $noImage   = self::factory()->post->create(['post_title' => 'Slow Evenings']);
@@ -277,7 +277,8 @@ class Test_Leaderboard extends WP_UnitTestCase
 
         $this->assertStringEndsWith('/2026/11/cover-150x150.jpg', $items[0]['thumb'], 'WordPress\'s own "thumbnail" size, no new size');
         $this->assertSame('', $items[1]['thumb']);
-        $this->assertSame('SE', $items[1]['initials']);
+        $this->assertArrayNotHasKey('initials', $items[1]);
+        $this->assertArrayNotHasKey('color', $items[1]);
 
         $html = \WP_Statistics\Components\View::load('components/content-rank-list', [
             'id'    => 'test-rank',
@@ -286,9 +287,10 @@ class Test_Leaderboard extends WP_UnitTestCase
         ], true);
 
         $this->assertMatchesRegularExpression('#<img class="wps-post-thumb wps-rank-list__thumb" src="[^"]+cover-150x150\.jpg" alt="" width="40" height="40" loading="lazy" decoding="async">#', $html);
-        $this->assertSame(1, substr_count($html, '<img'), 'only the post with a featured image gets one');
-        $this->assertStringContainsString('wps-post-thumb--tile', $html);
-        $this->assertStringContainsString('>SE</span>', $html, 'the other post keeps its initials tile');
+        $this->assertSame(2, substr_count($html, '<img'), 'the featured image and the default image');
+        $this->assertSame(1, substr_count($html, 'wps-post-thumb--placeholder'), 'the other post gets the shared default image');
+        $this->assertStringContainsString('assets/images/post-placeholder.svg', $html);
+        $this->assertStringNotContainsString('>SE</span>', $html, 'no initials');
     }
 
     public function test_content_items_fall_back_when_the_featured_image_is_gone()
@@ -302,7 +304,6 @@ class Test_Leaderboard extends WP_UnitTestCase
             return '';
         });
 
-        $this->assertSame('', $items[0]['thumb']);
-        $this->assertSame('GI', $items[0]['initials']);
+        $this->assertSame('', $items[0]['thumb'], 'the default image is drawn');
     }
 }

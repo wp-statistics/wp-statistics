@@ -63,7 +63,7 @@ use WP_STATISTICS\Menus;
         ]);
 
         View::load("components/charts/horizontal-bar", [
-            'title'     => esc_html__('Device Type', 'wp-statistics'),
+            'title'     => esc_html__('Device type', 'wp-statistics'),
             'unique_id' => 'referral-device-type'
         ]);
         ?>
@@ -74,6 +74,8 @@ use WP_STATISTICS\Menus;
             'title'     => esc_html__('Referred Visitors', 'wp-statistics'),
             'unique_id' => 'referralVisitorChart',
         ]);
+
+        View::load('components/tables/channels-compared', ['rows' => $data['channels'] ?? []]);
         ?>
 
         <?php do_action('wp_statistics_referrals_overview_source_categories_widget'); ?>

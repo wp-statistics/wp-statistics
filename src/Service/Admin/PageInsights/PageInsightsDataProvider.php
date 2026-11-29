@@ -30,7 +30,7 @@ class PageInsightsDataProvider
         $topData        = $this->postsModel->getPostsReportData(['order_by' => 'views', 'per_page' => 5]);
         $topData        = $this->attachBounceRates($topData);
         $recentData     = $this->postsModel->getPostsReportData(['order_by' => 'date', 'per_page' => 5]);
-        $notFoundData   = $this->postsModel->get404Data(['per_page' => 5]);
+        $notFoundData   = $this->attach404Sources($this->postsModel->get404Data(['per_page' => 5]));
         $authorsData    = $this->authorsModel->getAuthorsPagesData(['order_by' => 'page_views', 'per_page' => 5]);
 
         return [
@@ -43,8 +43,9 @@ class PageInsightsDataProvider
 
     public function getTopData()
     {
+        // Same sort as the Top Pages card on the Overview tab
         $args = wp_parse_args($this->args, [
-            'order_by'            => 'visitors',
+            'order_by'            => 'views',
             'order'               => 'DESC',
             'filter_by_view_date' => true
         ]);
@@ -60,7 +61,7 @@ class PageInsightsDataProvider
         }
 
         $posts  = $this->postsModel->getPostsReportData($args);
-        $posts  = $this->attachBounceRates($posts, $args);
+        $posts  = $this->attachBounceRates($posts, $args, ['bounce_rate', 'exits']);
         $total  = $this->postsModel->countPosts($args);
 
         return [
@@ -72,12 +73,15 @@ class PageInsightsDataProvider
     /**
      * Adds `bounce_rate` (float, or null when nobody landed on the page) to post rows
      * from PostsModel::getPostsReportData(). Only the rows on screen are queried.
+     * With 'exits' in $fields it also adds `entrances`, `exits` and `exit_rate`
+     * (exits / views, or null without views).
      *
      * @param array $posts
      * @param array $args
+     * @param array $fields
      * @return array
      */
-    protected function attachBounceRates($posts, $args = [])
+    protected function attachBounceRates($posts, $args = [], $fields = ['bounce_rate'])
     {
         if (empty($posts) || !is_array($posts)) {
             return $posts;
@@ -92,15 +96,45 @@ class PageInsightsDataProvider
             'date'      => $args['date'] ?? '',
             'resources' => $resources,
             'id_types'  => !empty($args['post_type']) ? $args['post_type'] : Helper::get_list_post_type(),
-            'fields'    => ['bounce_rate'],
+            'fields'    => $fields,
         ]);
+
+        $withExits = in_array('exits', $fields, true);
 
         foreach ($posts as $post) {
             $key               = VisitorsModel::pageEngagementKey($post->post_id);
             $post->bounce_rate = isset($engagement[$key]) ? $engagement[$key]['bounce_rate'] : null;
+
+            if ($withExits) {
+                $views           = intval($post->views);
+                $post->entrances = isset($engagement[$key]) ? $engagement[$key]['entrances'] : 0;
+                $post->exits     = $engagement[$key]['exits'] ?? 0;
+                $post->exit_rate = $views > 0 ? round(min($post->exits, $views) / $views * 100, 1) : null;
+            }
         }
 
         return $posts;
+    }
+
+    /**
+     * Adds `came_from` (see PostsModel::get404Sources(), or null) to 404 rows.
+     *
+     * @param array $rows
+     * @return array
+     */
+    protected function attach404Sources($rows)
+    {
+        if (empty($rows) || !is_array($rows)) {
+            return $rows;
+        }
+
+        $sources = $this->postsModel->get404Sources(wp_list_pluck($rows, 'uri'), ['date' => $this->args['date'] ?? '']);
+
+        foreach ($rows as $row) {
+            $row->came_from = $sources[$row->uri] ?? null;
+        }
+
+        return $rows;
     }
 
     public function getCategoryData()
@@ -137,7 +171,7 @@ class PageInsightsDataProvider
     public function get404Data()
     {
         return [
-            'data'  => $this->postsModel->get404Data($this->args),
+            'data'  => $this->attach404Sources($this->postsModel->get404Data($this->args)),
             'total' => $this->postsModel->count404Data($this->args)
         ];
     }

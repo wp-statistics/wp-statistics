@@ -17,7 +17,7 @@ use WP_STATISTICS\Visitor;
                         <?php esc_html_e('Entry Page', 'wp-statistics') ?>
                     </th>
                     <th class="wps-pd-l wps-col-num">
-                        <?php esc_html_e('Unique Entrances', 'wp-statistics') ?>
+                        <?php esc_html_e('Entrances', 'wp-statistics') ?>
                     </th>
                     <th class="wps-pd-l wps-col-share">
                         <?php esc_html_e('Bounce Rate', 'wp-statistics') ?>

@@ -7,7 +7,7 @@ use WP_STATISTICS\Menus;
 
 /**
  * Turns leaderboard data into what the views print: report links (following who may see
- * other authors' reports), avatar URLs, content items with thumbnails or initials, and the
+ * other authors' reports), avatar URLs, content items with thumbnails (or the default image), and the
  * "N posts published" line.
  */
 class LeaderboardPresenter
@@ -124,7 +124,7 @@ class LeaderboardPresenter
      * @param object[] $posts  Rows with ID, post_title and the metric field (views, comments, words, post_date).
      * @param string   $metric 'views', 'comments', 'words' or 'newest'.
      * @param callable $url    function (object $post): string report URL.
-     * @return array[] id, title, url, link, thumb, initials, color, metric.
+     * @return array[] id, title, url, link, thumb ('' for the default image), metric.
      */
     public static function contentItems($posts, $metric, $url)
     {
@@ -135,16 +135,12 @@ class LeaderboardPresenter
             $title = trim(wp_strip_all_tags((string) $post->post_title));
             $title = $title !== '' ? $title : __('(no title)', 'wp-statistics');
 
-            $thumb = self::thumb($id, $title);
-
             $items[] = [
                 'id'       => $id,
                 'title'    => $title,
                 'url'      => call_user_func($url, $post),
                 'link'     => get_permalink($id),
-                'thumb'    => $thumb['thumb'],
-                'initials' => $thumb['initials'],
-                'color'    => $thumb['color'],
+                'thumb'    => self::thumb($id)['thumb'],
                 'metric'   => self::metricText($post, $metric),
             ];
         }
@@ -154,28 +150,30 @@ class LeaderboardPresenter
 
     /**
      * One post's picture for components/objects/post-thumb: the featured image in WordPress's own
-     * 'thumbnail' size, or (no image, or its file is gone) a colour tile with two initials.
+     * 'thumbnail' size, or '' (no image, or its file is gone) for the shared default image.
      * Used by every content list and table, so a post looks the same everywhere.
      *
-     * @param int    $postId
-     * @param string $title  Shown title (initials come from it).
-     * @return array thumb (URL or ''), initials, color.
+     * @param int $postId
+     * @return array thumb (URL or '').
      */
-    public static function thumb($postId, $title = '')
+    public static function thumb($postId)
     {
         $postId = (int) $postId;
-        $title  = trim(wp_strip_all_tags((string) $title));
-        if ($title === '' && $postId) {
-            $title = trim(wp_strip_all_tags((string) get_the_title($postId)));
-        }
-
-        $url = ($postId && has_post_thumbnail($postId)) ? get_the_post_thumbnail_url($postId, 'thumbnail') : '';
+        $url    = ($postId && has_post_thumbnail($postId)) ? get_the_post_thumbnail_url($postId, 'thumbnail') : '';
 
         return [
-            'thumb'    => $url ? (string) $url : '', // empty when the file is gone
-            'initials' => Leaderboard::initials($title, 2),
-            'color'    => Leaderboard::color($postId),
+            'thumb' => $url ? (string) $url : '', // empty when the file is gone
         ];
+    }
+
+    /**
+     * The one default image for posts without a featured image: a light grey square with a page icon.
+     *
+     * @return string
+     */
+    public static function placeholderUrl()
+    {
+        return WP_STATISTICS_URL . 'assets/images/post-placeholder.svg';
     }
 
     /**

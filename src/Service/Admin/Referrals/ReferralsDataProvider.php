@@ -5,6 +5,7 @@ namespace WP_Statistics\Service\Admin\Referrals;
 use WP_Statistics\Components\DateRange;
 use WP_STATISTICS\Helper;
 use WP_Statistics\Models\VisitorsModel;
+use WP_Statistics\Models\ChannelComparisonModel;
 use WP_Statistics\Service\Charts\ChartDataProviderFactory;
 use WP_Statistics\Utils\Request;
 use WP_STATISTICS\Visitor;
@@ -75,6 +76,8 @@ class ReferralsDataProvider
             'traffic_summary' => ChartDataProviderFactory::summaryChart(['referred_visitors' => true, 'include_total' => true])->getData(),
             'visitors'      => $this->visitorsModel->getReferredVisitors(array_merge($this->args, ['per_page' => 5, 'page' => 1, 'order_by' => VisitorsModel::LATEST_ORDER_BY])),
             'referrers'     => $this->visitorsModel->getReferrers(array_merge($this->args, ['decorate' => true, 'group_by' => ['visitor.referred', 'visitor.source_channel'], 'per_page' => 5, 'page' => 1])),
+            // Channels compared: per channel, this range against the previous period
+            'channels'      => (new ChannelComparisonModel())->getChannelComparison(['date' => $this->args['date'] ?? '']),
         ];
     }
 

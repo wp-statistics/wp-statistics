@@ -428,3 +428,14 @@ body #wp-statistics-search-queries-widget
 .o-table-wrapper table.wps-new-table tbody tr td .wps-ellipsis-parent{
   max-width: 300px;
 }
+
+// Page Insights overview: cards side by side share one height (owner, 2026-11-29); the footer link
+// stays at the bottom, so the two "View …" links line up.
+.wps-postbox-two-col--equal {
+  align-items: stretch;
+
+  .postbox > .c-footer,
+  .postbox > .wps-card-footer {
+    margin-top: auto !important;
+  }
+}

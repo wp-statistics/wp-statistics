@@ -64,7 +64,7 @@ $isTrackLoggedInUsersEnabled = Option::get('visitors_log');
         }
 
         View::load("components/charts/horizontal-bar", [
-            'title'     => esc_html__('Device Categories', 'wp-statistics'),
+            'title'     => esc_html__('Device type', 'wp-statistics'),
             'unique_id' => 'visitors-device-categories'
         ]);
 

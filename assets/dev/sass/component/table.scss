@@ -381,7 +381,8 @@ td .wps-tooltip-icon.info {
   &--404{
     table-layout: fixed;
 
-    thead tr th:last-child{
+    // Views column (the second one; "Came from" is now the last)
+    thead tr th:nth-child(2){
       width: 100px;
       max-width: 100px;
       box-sizing: border-box;
@@ -397,7 +398,7 @@ td .wps-tooltip-icon.info {
           display: block;
         }
 
-        td:last-child{
+        td:nth-child(2){
           width: 100px;
           max-width: 100px;
           box-sizing: border-box;

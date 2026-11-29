@@ -38,13 +38,17 @@ class ContentAnalyticsDataProvider
         ]);
 
         $performanceDataProvider  = ChartDataProviderFactory::performanceChart($args);
-        $searchEngineDataProvider = ChartDataProviderFactory::searchEngineChart(array_merge($args, ['source_channel' => ['search', 'paid_search']]));
         $platformDataProvider     = ChartDataProviderFactory::platformCharts($args);
+
+        // The single post report shows search inside the Channels card, not as a chart
+        $searchEngineData = !empty($this->args['post_id'])
+            ? []
+            : ChartDataProviderFactory::searchEngineChart(array_merge($args, ['source_channel' => ['search', 'paid_search']]))->getData();
 
         return [
             'post_type'                 => Helper::getPostTypeName(Request::get('tab', 'post')),
             'performance_chart_data'    => $performanceDataProvider->getData(),
-            'search_engine_chart_data'  => $searchEngineDataProvider->getData(),
+            'search_engine_chart_data'  => $searchEngineData,
             'os_chart_data'             => $platformDataProvider->getOsData(),
             'browser_chart_data'        => $platformDataProvider->getBrowserData(),
             'device_chart_data'         => $platformDataProvider->getDeviceData(),
@@ -194,6 +198,7 @@ class ContentAnalyticsDataProvider
         $prevComments   = $this->postsModel->countComments(array_merge($this->args, ['date' => DateRange::getPrevPeriod()]));
 
         $referrersData = $this->visitorsModel->getReferrers($mappedArgs);
+        $entryChannels = $this->visitorsModel->countEntryPageVisitorsByChannel($mappedArgs);
 
         $summary = ChartDataProviderFactory::summaryChart(array_merge($mappedArgs, ['include_total' => true]))->getData();
 
@@ -201,6 +206,7 @@ class ContentAnalyticsDataProvider
             'visitors_country'  => $visitorsCountry,
             'summary'           => $summary,
             'referrers'         => $referrersData,
+            'entry_channels'    => $entryChannels,
             'glance'            => [
                 'views'     => [
                     'value'  => $views,
@@ -212,7 +218,8 @@ class ContentAnalyticsDataProvider
                 ],
                 'entry_page' => [
                     'value'  => $entryPages,
-                    'change' => Helper::calculatePercentageChange($prevEntryPages, $entryPages)
+                    'change' => Helper::calculatePercentageChange($prevEntryPages, $entryPages),
+                    'share'  => Helper::calculatePercentage($entryPages, $visitors)
                 ],
                 'exit_page' => [
                     'value'  => $exitPages,

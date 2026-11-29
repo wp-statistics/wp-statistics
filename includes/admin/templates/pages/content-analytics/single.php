@@ -16,6 +16,8 @@ $postType = get_post_type($postId);
     <div class="postbox-container" id="wps-postbox-container-1">
         <?php
 
+        $entryShare = isset($data['glance']['entry_page']['share']) ? (float)$data['glance']['entry_page']['share'] : 0;
+
         $metrics = [
             [
                 'label'  => esc_html__('Visitors', 'wp-statistics'),
@@ -28,59 +30,52 @@ $postType = get_post_type($postId);
                 'change' => $data['glance']['views']['change']
             ],
             [
-                'label'   => esc_html__('Entry Page', 'wp-statistics'),
+                'label'   => esc_html__('Entrances', 'wp-statistics'),
                 'value'   => Helper::formatNumberWithUnit($data['glance']['entry_page']['value']),
                 'change'  => $data['glance']['entry_page']['change'],
-                'tooltip' => esc_html__('Number of times this content was the first page visited in a session.', 'wp-statistics'),
+                /* translators: %s: share of visitors, e.g. "44%" */
+                'note'    => $data['glance']['entry_page']['value'] ? sprintf(__('%s of visitors', 'wp-statistics'), number_format_i18n($entryShare, (fmod($entryShare, 1.0) == 0.0) ? 0 : 1) . '%') : '',
+                'tooltip' => esc_html__('Visits that started on this page.', 'wp-statistics'),
             ],
             [
-                'label'    => esc_html__('Exit Page', 'wp-statistics'),
-                'value'    => Helper::formatNumberWithUnit($data['glance']['exit_page']['value']),
-                'change'   => $data['glance']['exit_page']['change'],
-                'polarity' => 'negative',
-                'tooltip'  => esc_html__('Number of times this content was the last page viewed before a session ended.', 'wp-statistics'),
+                'label'       => esc_html__('Bounce Rate', 'wp-statistics'),
+                'value'       => $data['glance']['bounce_rate']['value'],
+                'change'      => $data['glance']['bounce_rate']['change'],
+                'change_unit' => 'pts',
+                'polarity'    => 'negative',
+                'ring'        => floatval($data['glance']['bounce_rate']['value']),
+                'tooltip'     => esc_html__('Share of visits that started on this page and saw no other page. A visit is one visitor on one day. Lower is better.', 'wp-statistics'),
             ],
             [
-                'label'    => esc_html__('Bounce Rate', 'wp-statistics'),
-                'value'    => $data['glance']['bounce_rate']['value'],
-                'change'   => $data['glance']['bounce_rate']['change'],
-                'polarity' => 'negative',
-                'ring'     => floatval($data['glance']['bounce_rate']['value']),
-                'hint'     => true,
-                'tooltip'  => esc_html__('Share of visits that landed on this content and viewed no other page. A visit is one visitor on one day.', 'wp-statistics'),
-            ],
-            [
-                'label'    => esc_html__('Exit Rate', 'wp-statistics'),
-                'value'    => $data['glance']['exit_rate']['value'],
-                'change'   => $data['glance']['exit_rate']['change'],
-                'polarity' => 'negative',
-                'ring'     => floatval($data['glance']['exit_rate']['value']),
-                'tooltip'  => esc_html__('Percentage of total views that ended on this content.', 'wp-statistics'),
+                'label'       => esc_html__('Exit Rate', 'wp-statistics'),
+                'value'       => $data['glance']['exit_rate']['value'],
+                'change'      => $data['glance']['exit_rate']['change'],
+                'change_unit' => 'pts',
+                'polarity'    => 'negative',
+                'ring'        => floatval($data['glance']['exit_rate']['value']),
+                'tooltip'     => esc_html__('Share of visitors of this page whose visit ended here. Lower is better.', 'wp-statistics'),
             ]
         ];
 
-        if (WordCountService::isActive()) {
-            $metrics[] = [
-                'label'   => esc_html__('Words', 'wp-statistics'),
-                'value'   => Helper::formatNumberWithUnit($data['glance']['words']['value']),
-                /* translators: %s: string value */
-                'tooltip' => sprintf(esc_html__('Total number of words in this %s.', 'wp-statistics'), strtolower($postType)),
-            ];
-        }
+        // Words and comments describe the post, not its traffic: they go next to the card title (not for products)
+        $titleMeta = [];
+        if ($postType !== 'product') {
+            if (WordCountService::isActive() && isset($data['glance']['words']['value'])) {
+                $words       = intval($data['glance']['words']['value']);
+                /* translators: %s: number of words */
+                $titleMeta[] = sprintf(_n('%s word', '%s words', $words, 'wp-statistics'), number_format_i18n($words));
+            }
 
-        if (post_type_supports($postType, 'comments')) {
-            $metrics[] = [
-                'label'   => esc_html__('Comments', 'wp-statistics'),
-                'value'   => Helper::formatNumberWithUnit($data['glance']['comments']['value']),
-                'change'  => $data['glance']['comments']['change'],
-                /* translators: %s: string value */
-                'tooltip' => sprintf(esc_html__('Approved comments on this %s.', 'wp-statistics'), strtolower($postType)),
-            ];
+            if (post_type_supports($postType, 'comments')) {
+                $comments    = intval($data['glance']['comments']['value']);
+                /* translators: %s: number of comments */
+                $titleMeta[] = sprintf(_n('%s comment', '%s comments', $comments, 'wp-statistics'), number_format_i18n($comments));
+            }
         }
 
         $metrics = apply_filters('wp_statistics_single_content_analytics_glance_metrics', $metrics, $postId);
 
-        View::load("components/objects/glance-card", ['metrics' => $metrics, 'two_column' => true]);
+        View::load("components/objects/glance-card", ['metrics' => $metrics, 'two_column' => true, 'title_meta' => implode(' · ', $titleMeta)]);
 
         View::load("components/traffic-summary", ['data' => $data]);
 
@@ -130,15 +125,11 @@ $postType = get_post_type($postId);
 
         do_action('wp_statistics_single_content_search_console_widgets');
 
-        $engines = [
-            'title'     => esc_html__('Search Engines', 'wp-statistics'),
-            'tooltip'   => esc_html__('Search engine traffic over the selected period.', 'wp-statistics'),
-            'unique_id' => 'content-search-engines-chart'
-        ];
-        View::load("components/charts/search-engines", $engines);
+        View::load("components/tables/content-channels", ['data' => $data['entry_channels'] ?? []]);
 
         $topReferring = [
-            'tooltip' => esc_html__('Sites that sent the most visitors.', 'wp-statistics'),
+            'title'   => esc_html__('Sites that sent visitors here', 'wp-statistics'),
+            'tooltip' => esc_html__('Other websites whose links brought visitors to this page.', 'wp-statistics'),
             'data'    => $data['referrers']
         ];
         View::load("components/tables/top-referring", $topReferring);
