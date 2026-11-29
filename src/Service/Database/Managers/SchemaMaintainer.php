@@ -3,6 +3,7 @@
 namespace WP_Statistics\Service\Database\Managers;
 
 use WP_Statistics\Service\Database\DatabaseFactory;
+use WP_Statistics\Service\Database\Operations\TableUnreadableException;
 use WP_Statistics\Service\Database\Schema\Manager;
 use WP_Statistics;
 
@@ -99,6 +100,15 @@ class SchemaMaintainer
                         ];
                     }
 
+                } catch (TableUnreadableException $e) {
+                    // The table exists but cannot be read (for example "marked as crashed").
+                    // Report the damage itself, never its columns as missing.
+                    $results['issues'][] = [
+                        'type'    => TableHealth::isCrashError($e->getDbError()) ? 'table_crashed' : 'table_unreadable',
+                        'table'   => $tableName,
+                        'message' => $e->getDbError(),
+                    ];
+                    WP_Statistics::log($e->getMessage());
                 } catch (\RuntimeException $e) {
                     if (strpos($e->getMessage(), 'does not exist') !== false) {
                         $results['errors'][] = [
@@ -137,10 +147,16 @@ class SchemaMaintainer
     /**
      * Repairs any identified schema issues in the database tables.
      *
+     * Damaged (crashed) tables are repaired with REPAIR TABLE only when
+     * $repairDamagedTables is true, which the admin "Repair Schema Issues"
+     * button passes. Plugin activation and updates leave them for the admin,
+     * so a slow REPAIR TABLE never runs inside an update request.
+     *
      * @param bool $forceRecheck Clear the cached schema-check transient before repairing.
+     * @param bool $repairDamagedTables Run REPAIR TABLE on crashed tables.
      * @return array Repair operation results.
      */
-    public static function repair($forceRecheck = false)
+    public static function repair($forceRecheck = false, $repairDamagedTables = false)
     {
         self::clearCache($forceRecheck);
 
@@ -159,6 +175,21 @@ class SchemaMaintainer
 
             foreach ($checkResults['issues'] as $issue) {
                 try {
+                    if (in_array($issue['type'], ['table_crashed', 'table_unreadable'], true)) {
+                        // Damaged tables are repaired only from the admin button, never on update.
+                        if (!$repairDamagedTables) {
+                            continue;
+                        }
+
+                        $repair = $issue['type'] === 'table_crashed'
+                            ? TableHealth::repair($issue['table'])
+                            : ['success' => false, 'message' => $issue['message']];
+
+                        if (!$repair['success']) {
+                            throw new \RuntimeException($repair['message']);
+                        }
+                    }
+
                     if ($issue['type'] === 'missing_column') {
                         DatabaseFactory::table('repair')
                             ->setName($issue['table'])

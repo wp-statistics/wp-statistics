@@ -1,4 +1,5 @@
 Unreleased
+- **Fix:** The schema repair tool now detects a damaged (crashed) table and repairs it, instead of listing its columns as missing (#1276).
 - **Enhancement:** Campaign label on visits, with all UTM tags on hover.
 - **Enhancement:** Simpler Referrals overview with matching totals, and a Free / Paid switch on Search Engines and Social Media.
 - **Enhancement:** Clearer single visitor page and visitor tables (Visitor column first, easier to read IP or hash).
