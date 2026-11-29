@@ -7,8 +7,8 @@ Unreleased
 - **Enhancement:** Changes compare with the previous period, and the date picker has "Last year".
 - **Enhancement:** The REST API add-on is now called "API & MCP".
 - **Enhancement:** The add-on install step shows which add-ons will be updated.
-- **Fix:** The Users and Posts list Views columns no longer slow down big sites (#1275).
-- **Fix:** The schema repair tool repairs a damaged (crashed) table instead of listing its columns as missing (#1276).
+- **Fix:** The Users and Posts list Views columns no longer slow down big sites, and a user's Views number opens that user's visits (#1275).
+- **Fix:** The schema repair tool repairs a damaged (crashed) table instead of listing its columns as missing, and clears the issue list once done (#1276).
 - **Fix:** Matching numbers across reports, aligned page headers, and long date ranges no longer freeze charts.
 - **Fix:** No duplicate or unrelated notices on the License and Add-ons screens.
 - **Fix:** Updating no longer turns on the "visits stopped" email alert.
