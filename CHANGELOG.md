@@ -1,5 +1,4 @@
 Unreleased
-- **Fix:** The schema repair tool now detects a damaged (crashed) table and repairs it, instead of listing its columns as missing (#1276).
 - **Enhancement:** Campaign label on visits, with all UTM tags on hover.
 - **Enhancement:** Simpler Referrals overview with matching totals, and a Free / Paid switch on Search Engines and Social Media.
 - **Enhancement:** Clearer single visitor page and visitor tables (Visitor column first, easier to read IP or hash).
@@ -8,12 +7,12 @@ Unreleased
 - **Enhancement:** Changes compare with the previous period, and the date picker has "Last year".
 - **Enhancement:** The REST API add-on is now called "API & MCP".
 - **Enhancement:** The add-on install step shows which add-ons will be updated.
-- **Fix:** The Users screen Views column no longer slows down big sites (#1275).
+- **Fix:** The Users and Posts list Views columns no longer slow down big sites (#1275).
+- **Fix:** The schema repair tool repairs a damaged (crashed) table instead of listing its columns as missing (#1276).
 - **Fix:** Matching numbers across reports, aligned page headers, and long date ranges no longer freeze charts.
 - **Fix:** No duplicate or unrelated notices on the License and Add-ons screens.
 - **Fix:** Updating no longer turns on the "visits stopped" email alert.
 - **Fix:** No PHP 8.4 deprecation notices from bundled libraries.
-- **Fix:** The Posts list Views column no longer slows down big sites.
 
 14.17.1 - 2026-11-27
 - **Fix:** Updating no longer switches Consent Plugin Integration to WP Consent API by itself, which stopped counting visitors who do not accept the cookie banner. The one-time switch now only runs when updating from versions before 14.14.
