@@ -225,13 +225,15 @@ class ContentAnalyticsDataProvider
                     'value'  => $exitPages,
                     'change' => Helper::calculatePercentageChange($prevExitPages, $exitPages)
                 ],
+                // No visits means no rate: '-' with no change badge, like the counts next to it.
+                // No visits in the previous period means nothing to compare with, so no badge either.
                 'bounce_rate' => [
-                    'value'  => $bounceRate . '%',
-                    'change' => round($bounceRate - $prevBounceRate, 1)
+                    'value'  => $entryPages > 0 ? $bounceRate . '%' : '',
+                    'change' => ($entryPages > 0 && $prevEntryPages > 0) ? round($bounceRate - $prevBounceRate, 1) : null
                 ],
                 'exit_rate' => [
-                    'value'  => $exitRate . '%',
-                    'change' => round($exitRate - $prevExitRate, 1)
+                    'value'  => $visitors > 0 ? $exitRate . '%' : '',
+                    'change' => ($visitors > 0 && $prevVisitors > 0) ? round($exitRate - $prevExitRate, 1) : null
                 ],
                 'comments'  => [
                     'value'  => $comments,

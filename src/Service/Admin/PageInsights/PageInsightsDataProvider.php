@@ -31,7 +31,8 @@ class PageInsightsDataProvider
         $topData        = $this->attachBounceRates($topData);
         $recentData     = $this->postsModel->getPostsReportData(['order_by' => 'date', 'per_page' => 5]);
         $notFoundData   = $this->attach404Sources($this->postsModel->get404Data(['per_page' => 5]));
-        $authorsData    = $this->authorsModel->getAuthorsPagesData(['order_by' => 'page_views', 'per_page' => 5]);
+        // No author page viewed in the dates: empty card (no list of authors with 0 views)
+        $authorsData    = $this->authorsModel->countAuthorPageViews() > 0 ? $this->authorsModel->getAuthorsPagesData(['order_by' => 'page_views', 'per_page' => 5]) : [];
 
         return [
             'top'       => $topData,
@@ -74,7 +75,7 @@ class PageInsightsDataProvider
      * Adds `bounce_rate` (float, or null when nobody landed on the page) to post rows
      * from PostsModel::getPostsReportData(). Only the rows on screen are queried.
      * With 'exits' in $fields it also adds `entrances`, `exits` and `exit_rate`
-     * (exits / views, or null without views).
+     * (exits / visitors, or null without visitors: the same rate as the Exit Pages tab and the single report).
      *
      * @param array $posts
      * @param array $args
@@ -106,10 +107,10 @@ class PageInsightsDataProvider
             $post->bounce_rate = isset($engagement[$key]) ? $engagement[$key]['bounce_rate'] : null;
 
             if ($withExits) {
-                $views           = intval($post->views);
+                $visitors        = intval($post->visitors ?? 0);
                 $post->entrances = isset($engagement[$key]) ? $engagement[$key]['entrances'] : 0;
                 $post->exits     = $engagement[$key]['exits'] ?? 0;
-                $post->exit_rate = $views > 0 ? round(min($post->exits, $views) / $views * 100, 1) : null;
+                $post->exit_rate = $visitors > 0 ? round(min($post->exits, $visitors) / $visitors * 100, 1) : null;
             }
         }
 
@@ -143,7 +144,8 @@ class PageInsightsDataProvider
             'taxonomy'          => 'category',
             'order_by'          => 'views',
             'order'             => 'DESC',
-            'count_total_posts' => true
+            // "Published" counts posts published in the chosen dates, like the Author Pages tab
+            'posts_in_range'    => true
         ]);
 
         return [
@@ -158,6 +160,14 @@ class PageInsightsDataProvider
             'order_by' => 'page_views',
             'order'    => 'DESC'
         ]);
+
+        // No author page viewed in the dates: the empty message, like the other tabs
+        if ($this->authorsModel->countAuthorPageViews($this->args) === 0) {
+            return [
+                'authors' => [],
+                'total'   => 0
+            ];
+        }
 
         $authors = $this->authorsModel->getAuthorsPagesData($args);
         $total   = $this->authorsModel->countAuthors(array_merge($this->args, ['ignore_date' => true]));

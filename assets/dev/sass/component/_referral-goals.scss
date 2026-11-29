@@ -27,26 +27,38 @@ $wps-quick-win-bg: #fff7ed;
   box-sizing: border-box;
 
   a#{&}__item,
+  button#{&}__item,
   &__item {
     display: inline-flex;
     align-items: center;
+    margin: 0;
     padding: 5px 12px;
+    border: 0;
     border-radius: 6px;
+    background: none;
     color: $wps-text-muted;
+    font-family: inherit;
     font-size: 13px;
     line-height: 18px;
     text-decoration: none;
     white-space: nowrap;
+    cursor: pointer;
 
     &:hover,
     &:focus {
       color: $wps-text-strong;
+      text-decoration: none;
     }
 
+    // Keyboard focus only: no blue box on click
     &:focus {
+      outline: 0;
+      box-shadow: none;
+    }
+
+    &:focus-visible {
       outline: 2px solid $wps-brand;
       outline-offset: 1px;
-      box-shadow: none;
     }
 
     &.is-current {

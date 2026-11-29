@@ -242,6 +242,46 @@ class Test_PagesEngagement extends WP_UnitTestCase
         $this->assertNull($rows[1]->bounce_rate);
     }
 
+    public function test_top_pages_exit_rate_divides_exits_by_visitors_like_the_exit_pages_tab()
+    {
+        $post  = $this->addPage(70, '/post-70/', 'post', 6);
+        $other = $this->addPage(71, '/post-71/', 'post', 1);
+
+        $this->addVisitor([$post]);           // leaves from /post-70/
+        $this->addVisitor([$post]);           // leaves from /post-70/
+        $this->addVisitor([$post, $other]);   // goes on to /post-71/
+        $this->addVisitor([$other, $post]);   // leaves from /post-70/
+
+        // 4 visitors, 3 exits; 6 views would give 50% (the old Top Pages rate)
+        $rows   = [(object)['post_id' => 70, 'views' => 6, 'visitors' => 4]];
+        $method = new ReflectionMethod(\WP_Statistics\Service\Admin\PageInsights\PageInsightsDataProvider::class, 'attachBounceRates');
+        $rows = $method->invoke(new \WP_Statistics\Service\Admin\PageInsights\PageInsightsDataProvider([]), $rows, ['date' => $this->range(), 'post_type' => ['post']], ['bounce_rate', 'exits']);
+
+        $this->assertSame(3, intval($rows[0]->exits));
+        $this->assertSame(75.0, $rows[0]->exit_rate);
+
+        $exitTab = (new VisitorsModel())->getExitPages(['date' => $this->range(), 'resource_type' => ['post']]);
+        $this->assertEquals(75.0, round(floatval($exitTab[0]->exit_rate), 1));
+    }
+
+    public function test_latest_views_count_matches_the_listed_rows()
+    {
+        global $wpdb;
+
+        $post = $this->addPage(80, '/post-80/', 'post', 2);
+        $this->addVisitor([$post]);
+        $gone = $this->addVisitor([$post]);
+
+        // A deleted visitor leaves its page row behind: not listed, so not counted
+        $wpdb->delete(DB::table('visitor'), ['ID' => $gone]);
+
+        $model = new \WP_Statistics\Models\ViewsModel();
+        $rows  = $model->getViewsData(['date' => $this->range(), 'per_page' => 50]);
+
+        $this->assertCount(1, $rows);
+        $this->assertSame(1, intval($model->countViewRecords(['date' => $this->range()])));
+    }
+
     public function test_empty_resources_run_no_query()
     {
         $this->assertSame([], (new VisitorsModel())->getPagesEngagement(['resources' => []]));

@@ -185,7 +185,8 @@ class Test_PaidAdSourcesReports extends WP_UnitTestCase
             $rows[$referrer->getRawReferrer() . '|' . $referrer->getSourceName()] = $referrer->getTotalReferrals(true);
         }
 
-        $this->assertEquals(['|Facebook' => 1, '|Instagram' => 1, 'l.facebook.com|Facebook Ads' => 2], $rows);
+        // l.facebook.com is listed as its site, facebook.com (one row per site)
+        $this->assertEquals(['|Facebook' => 1, '|Instagram' => 1, 'facebook.com|Facebook Ads' => 2], $rows);
         $this->assertSame(3, (int)$data['total'], 'the page count matches the rows');
     }
 

@@ -40,6 +40,11 @@ class TabsView extends BaseTabView
             $sourceChannel = self::getSearchChannel($sourceChannel);
         }
 
+        // Social Media too: free social first, so its total matches "Organic social" on the Overview.
+        if ($this->isTab('social-media')) {
+            $sourceChannel = self::getSocialChannel($sourceChannel);
+        }
+
         $args = [
             'referrer'       => Request::get('referrer'),
             'source_channel' => $sourceChannel,
@@ -63,6 +68,20 @@ class TabsView extends BaseTabView
         if ($requested === 'all') return '';
 
         return 'search';
+    }
+
+    /**
+     * Channel the Social Media tab shows: free social by default, paid ads, or both ("all").
+     *
+     * @param string|null $requested The `source_channel` query value.
+     * @return string 'social', 'paid_social', or '' for both.
+     */
+    public static function getSocialChannel($requested)
+    {
+        if ($requested === 'paid_social') return 'paid_social';
+        if ($requested === 'all') return '';
+
+        return 'social';
     }
 
     public function getOverviewData()
@@ -104,7 +123,11 @@ class TabsView extends BaseTabView
     {
         wp_localize_script(Admin_Assets::$prefix, 'Wp_Statistics_Referrals_Object', $this->dataProvider->getSocialMediaChartsData());
 
-        return $this->dataProvider->getSocialMediaReferrals();
+        $data = $this->dataProvider->getSocialMediaReferrals();
+
+        $data['channel'] = self::getSocialChannel(Request::get('source_channel'));
+
+        return $data;
     }
 
     public function render()
@@ -244,9 +267,9 @@ class TabsView extends BaseTabView
                 $args['filters'] = [];
             }
 
-            // Add social channels filter if tab is it's social media tab
+            // Social media: the Free social / Paid ads / All switch above the chart replaces the channel filter
             if ($this->isTab('social-media')) {
-                $args['filters'] = ['social-channels'];
+                $args['filters'] = [];
             }
 
             Admin_Template::get_template(['layout/header', 'layout/tabbed-page-header'], $args);

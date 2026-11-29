@@ -101,8 +101,9 @@
   }
 
   // "Oct 28, 10:55 pm" in bold; an older-year date cuts with the full date on hover.
+  // 180px fits the widest same-year form ("Nov 20, 12:20 pm") in bold, with the cell padding.
   > thead > tr > th.wps-visitor-table__last {
-    width: 160px;
+    width: 180px;
   }
 
   .wps-visitor-table__views,
@@ -486,6 +487,23 @@
 
     .wps-visitor-table__ref-inline {
       max-width: 100%;
+    }
+  }
+
+  // Narrow Journey column (WP Dashboard): the page name keeps the first line and the
+  // Bounced / campaign pill moves under it, lined up with the text after the dot.
+  #wpbody .wps-visitor-pages__line--entry:has(> .wps-visitor-pages__bounced, > .wps-campaign-label) {
+    flex-wrap: wrap;
+    row-gap: 3px;
+
+    // Title fills the rest of the first line (dot 7px + 1px margin + 6px gap = 14px)
+    > .wps-ellipsis-parent {
+      flex: 1 1 calc(100% - 14px);
+    }
+
+    > .wps-visitor-pages__bounced,
+    > .wps-campaign-label {
+      margin-inline-start: 14px;
     }
   }
 }

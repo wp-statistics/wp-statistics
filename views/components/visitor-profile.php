@@ -129,7 +129,7 @@ if ($user) {
                 <span><?php echo $referral->getSourceChannel() ? esc_html($referral->getSourceChannel()) : esc_html__('Direct', 'wp-statistics'); ?></span>
                 <?php if (!empty($referral->getReferrer())) : ?>
                     <span class="wps-visitor-profile__none" aria-hidden="true">·</span>
-                    <?php View::load('components/objects/external-link', ['url' => $referral->getReferrer(), 'title' => $referral->getRawReferrer()]); ?>
+                    <?php View::load('components/objects/external-link', ['url' => $referral->getReferrer(), 'title' => $referral->getReferrerLabel()]); ?>
                 <?php elseif (!empty($referral->getSourceName()) && $referral->getRawSourceChannel() !== 'direct' && $referral->getSourceName() !== $referral->getSourceChannel()) : ?>
                     <span class="wps-visitor-profile__none" aria-hidden="true">·</span>
                     <span title="<?php echo esc_attr($referral->getSourceName()); ?>"><?php echo esc_html($referral->getSourceName()); ?></span>

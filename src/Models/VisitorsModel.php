@@ -943,7 +943,6 @@ class VisitorsModel extends BaseModel
             ->from('visitor')
             ->join('users', ['visitor.user_id', 'users.ID'], [], 'LEFT')
             ->where('source_name', '=', $args['source_name'])
-            ->where('referred', '=', $args['referrer'])
             ->where('visitor.last_counter', '>=', $args['since'])
             ->whereRaw("
                 AND (
@@ -956,6 +955,8 @@ class VisitorsModel extends BaseModel
             ->perPage($args['page'], $args['per_page'])
             ->orderBy($args['order_by'], $args['order'])
             ->groupBy($args['group_by']);
+
+        $this->applySiteFilter($query, $args['referrer']);
 
         if ($args['decorate'] == true) {
             $query->decorate(VisitorDecorator::class);
@@ -997,7 +998,6 @@ class VisitorsModel extends BaseModel
         $query = Query::select('COUNT(*)')
             ->from('visitor')
             ->where('source_name', '=', $args['source_name'])
-            ->where('referred', '=', $args['referrer'])
             ->whereDate('visitor.last_counter', $args['date'])
             ->whereRaw("
                 AND (
@@ -1016,7 +1016,87 @@ class VisitorsModel extends BaseModel
                 ->where('source_channel', 'IN', $args['source_channel']);
         }
 
+        $this->applySiteFilter($query, $args['referrer']);
+
         return $query->getVar() ?? 0;
+    }
+
+    /**
+     * SQL of the site a referrer belongs to: no scheme, no "www.", no trailing slash, lower case, and
+     * the link and mobile hosts of a site (l., m., lm.) folded into the site, so facebook.com,
+     * l.facebook.com and https://m.facebook.com/ are one site. Same result as siteKey().
+     *
+     * No "%" in it, so it can go through $wpdb->prepare().
+     *
+     * @param string $column
+     * @return string
+     */
+    public static function siteKeySql($column = 'visitor.referred')
+    {
+        $host = "LOWER(TRIM(TRAILING '/' FROM REPLACE(REPLACE(REPLACE({$column}, 'https://', ''), 'http://', ''), 'www.', '')))";
+
+        return "(CASE"
+            . " WHEN LEFT({$host}, 3) = 'lm.' AND LOCATE('.', {$host}, 4) > 0 THEN SUBSTRING({$host}, 4)"
+            . " WHEN LEFT({$host}, 2) IN ('l.', 'm.') AND LOCATE('.', {$host}, 3) > 0 THEN SUBSTRING({$host}, 3)"
+            . " ELSE {$host} END)";
+    }
+
+    /**
+     * The site a referrer belongs to, the PHP twin of siteKeySql().
+     *
+     * @param string|null $referrer e.g. "https://l.facebook.com/"
+     * @return string e.g. "facebook.com"
+     */
+    public static function siteKey($referrer)
+    {
+        $host = strtolower(trim((string)$referrer));
+        $host = rtrim(str_replace(['https://', 'http://', 'www.'], '', $host), '/');
+
+        if (strpos($host, 'lm.') === 0 && strpos($host, '.', 3) !== false) {
+            return substr($host, 3);
+        }
+
+        if ((strpos($host, 'l.') === 0 || strpos($host, 'm.') === 0) && strpos($host, '.', 2) !== false) {
+            return substr($host, 2);
+        }
+
+        return $host;
+    }
+
+    /**
+     * A group_by of getReferrers() with visitor.referred swapped for its site.
+     *
+     * @param array|string $groupBy
+     * @return array|string
+     */
+    private static function groupBySites($groupBy)
+    {
+        $siteKey = self::siteKeySql();
+
+        if (is_array($groupBy)) {
+            return array_map(function ($field) use ($siteKey) {
+                return $field === 'visitor.referred' ? $siteKey : $field;
+            }, $groupBy);
+        }
+
+        return $groupBy === 'visitor.referred' ? $siteKey : $groupBy;
+    }
+
+    /**
+     * Visitors from one site: the referrer filter matches every host of the site
+     * (facebook.com also matches l.facebook.com), the same rows the Top sites list counts.
+     *
+     * @param Query $query
+     * @param string $referrer
+     * @return void
+     */
+    private function applySiteFilter($query, $referrer)
+    {
+        if (!is_string($referrer) || $referrer === '') {
+            return;
+        }
+
+        $query->whereRaw('AND ' . self::siteKeySql() . ' = %s', [self::siteKey($referrer)]);
     }
 
     public function searchVisitors($args = [])
@@ -1527,7 +1607,8 @@ class VisitorsModel extends BaseModel
             'utm_medium'    => '',
             'utm_campaign'  => '',
             'resource_id'   => '',
-            'resource_type' => ''
+            'resource_type' => '',
+            'group_sites'   => false
         ]);
 
         $filteredArgs = array_filter($args);
@@ -1539,6 +1620,12 @@ class VisitorsModel extends BaseModel
             'source_name'    => 'visitor.source_name',
             'last_counter'   => 'visitor.last_counter'
         ];
+
+        // One row per site: facebook.com, l.facebook.com and https://m.facebook.com/ are one site
+        if (!empty($args['group_sites'])) {
+            $fields['referred'] = self::siteKeySql() . ' AS referred';
+            $args['group_by']   = self::groupBySites($args['group_by']);
+        }
 
         // If joined to other tables, add DISTINCT to count unique visitors
         if (array_intersect(['post_type', 'post_id', 'taxonomy', 'term'], array_keys($filteredArgs))) {
@@ -1620,9 +1707,15 @@ class VisitorsModel extends BaseModel
             'resource_id'    => '',
             'resource_type'  => '',
             'sum_visitors'   => false,
+            'group_sites'    => false,
         ]);
 
         $filteredArgs = array_filter($args);
+
+        // Same rows as getReferrers() with `group_sites`
+        if (!empty($args['group_sites'])) {
+            $args['group_by'] = self::groupBySites($args['group_by']);
+        }
 
         // `sum_visitors` counts the visitors (referrals) behind all rows instead of the rows,
         // the base of the "Share" column: same filters, so the column adds up to 100%.
@@ -1631,7 +1724,9 @@ class VisitorsModel extends BaseModel
                 ? 'COUNT(DISTINCT visitor.ID)'
                 : 'COUNT(visitor.ID)';
         } else {
-            $select = empty($args['group_by']) ? 'COUNT(DISTINCT visitor.referred)' : 'visitor.referred';
+            $select = empty($args['group_by'])
+                ? (!empty($args['group_sites']) ? 'COUNT(DISTINCT ' . self::siteKeySql() . ')' : 'COUNT(DISTINCT visitor.referred)')
+                : 'visitor.referred';
         }
 
         // Use the same filters as getReferrers() so the total matches the list

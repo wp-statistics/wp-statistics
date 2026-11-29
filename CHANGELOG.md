@@ -1,4 +1,22 @@
 Unreleased
+- **Enhancement:** Campaign label: one purple pill for the campaign a visitor came from, the same size as the Bounced pill. Hover shows every UTM tag (campaign, source, medium, content, term) and links to the campaign report with the Marketing add-on.
+- **Enhancement:** Visitor tables: the Visitor column comes first everywhere, the visitor card opens on the left when there is no room on the right, and long page titles use the full column.
+- **Enhancement:** Single visitor page: the header shows who it is and when they were last seen; the card shows location, browser, IP state, source, campaign and visits, so nothing shows twice.
+- **Enhancement:** Referrals overview is simpler: Visitors from other sites, Channels, Top sites (All / Search / Social), Campaigns and Pages they landed on. Every card follows the date picker and the totals agree. Direct visits are shown on their own line.
+- **Enhancement:** Search Engines and Social Media have a Free / Paid ads / All switch, so free totals match Organic search and Organic social.
+- **Enhancement:** facebook.com, l.facebook.com and m.facebook.com count as one site (same for other social sites).
+- **Enhancement:** Single content report: At a Glance has 5 numbers, a Channels card, "Where readers go next", and cards for campaigns (Marketing) and clicks and downloads (Data Plus), with a locked preview when the add-on is off.
+- **Enhancement:** Page Insights: "Newly published" card, 404 pages show where visitors came from, Top Pages shows Entrances, Exit Rate and Updated, and side-by-side cards have the same height.
+- **Enhancement:** Search Terms show the page people opened next and how many left after searching.
+- **Enhancement:** Changes compare with the previous period everywhere, the date picker has a "Last year" preset, and "View" links on overview widgets keep the widget's dates.
+- **Enhancement:** Posts without a featured image show one neutral default image instead of colored initials.
+- **Enhancement:** Plainer labels: Website, Source, Visitors, Entrances, Exits, Published, Device type.
+- **Fix:** Page headers line up with the cards on every page.
+- **Fix:** Top Pages exit rate now matches the Exit Pages tab and the post report.
+- **Fix:** Category Pages count posts published in the chosen dates, like Author Pages.
+- **Fix:** The author chart counts posts with no views.
+- **Fix:** Charts with a very long date range no longer freeze the page.
+- **Fix:** Rates show "-" instead of 0% when a page has no visits.
 - **Fix:** The License screen no longer shows the same notice twice, and the Add-ons screens no longer show tracking and settings notices that have nothing to do with licenses.
 - **Fix:** With every add-on installed, the License screen shows a plain "Your License" title instead of a step bar with a lone "1".
 - **Enhancement:** Visitor box: the hash or IP is easier to read (softer gray), sits next to the visitor icon in right-to-left languages, and the single visitor header has a little more space.

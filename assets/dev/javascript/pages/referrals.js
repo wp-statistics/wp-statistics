@@ -1,6 +1,4 @@
 if (wps_js.isset(wps_js.global, 'request_params', 'page') && wps_js.global.request_params.page === "referrals") {
-    const placeholder = wps_js.rectangle_placeholder();
-
     function renderChart(chartId, searchData) {
         const chartElement = document.getElementById(chartId);
         if (chartElement) {
@@ -15,22 +13,26 @@ if (wps_js.isset(wps_js.global, 'request_params', 'page') && wps_js.global.reque
         }
     }
 
-    const renderHorizontalChart = (id, data) => {
-        const chartElement = document.getElementById(id);
-        if (chartElement) {
-            const parentElement = jQuery(`#${id}`).parent();
-            parentElement.find('.wps-ph-item').remove();
-            parentElement.append(placeholder);
-            if (!data.data || data.data.length === 0) {
-                parentElement.html(wps_js.no_results());
-            } else {
-                jQuery('.wps-ph-item').remove();
-                // Pass the real total so a top-5 list shows each row's share of everything, not of the five.
-                wps_js.horizontal_bar(id, data.labels, data.data, data.icons, data.percentages || [], {total: data.total});
-            }
-        }
-    }
+    // Overview > Top sites: All / Search / Social switch, no reload (the three lists are on the page)
+    document.querySelectorAll('.wps-top-sites').forEach(function (card) {
+        const footerLink = card.querySelector('.wps-card-footer__link');
+        const footerLabel = card.querySelector('.wps-card-footer__label');
 
+        card.querySelectorAll('.wps-top-sites__switch [role="tab"]').forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                card.querySelectorAll('.wps-top-sites__switch [role="tab"]').forEach(function (other) {
+                    const isCurrent = other === tab;
+                    other.classList.toggle('is-current', isCurrent);
+                    other.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+                    const panel = document.getElementById(other.getAttribute('aria-controls'));
+                    if (panel) panel.hidden = !isCurrent;
+                });
+
+                if (footerLink && tab.dataset.href) footerLink.setAttribute('href', tab.dataset.href);
+                if (footerLabel && tab.dataset.link) footerLabel.textContent = tab.dataset.link;
+            });
+        });
+    });
 
     if (typeof Wp_Statistics_Referrals_Object !== 'undefined') {
         const sourceCategoriesData = Wp_Statistics_Referrals_Object.source_category_chart_data;
@@ -42,22 +44,7 @@ if (wps_js.isset(wps_js.global, 'request_params', 'page') && wps_js.global.reque
         const incomeVisitorData = Wp_Statistics_Referrals_Object.search_engine_chart_data;
         renderChart('incomeVisitorChart', incomeVisitorData);
 
-        const topCountries = Wp_Statistics_Referrals_Object.countries_chart_data;
-        renderHorizontalChart('referral-top-countries', topCountries);
-
-        const topBrowsers = Wp_Statistics_Referrals_Object.browser_chart_data;
-        renderHorizontalChart('referral-top-browser', topBrowsers);
-
-        const deviceType = Wp_Statistics_Referrals_Object.device_chart_data;
-        renderHorizontalChart('referral-device-type', deviceType);
-
         const visitorChart = Wp_Statistics_Referrals_Object.traffic_chart_data;
         renderChart('referralVisitorChart', visitorChart);
-
-        const topSocialMedia = Wp_Statistics_Referrals_Object.social_media_chart_data;
-        renderChart('referral-social-media-chart', topSocialMedia);
-
-        const topSearchEngine = Wp_Statistics_Referrals_Object.search_engine_chart_data;
-        renderChart('referral-search-engines-chart', topSearchEngine);
     }
 }

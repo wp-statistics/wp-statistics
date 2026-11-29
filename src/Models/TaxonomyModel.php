@@ -39,8 +39,21 @@ class TaxonomyModel extends BaseModel
             'date'              => '',
             'author_id'         => '',
             'order'             => '',
-            'count_total_posts' => false
+            'count_total_posts' => false,
+            // Count only posts published in the dates, but keep terms that have none (0 published),
+            // so a term with views and no new posts still shows. Same rule as the Author Pages tab.
+            'posts_in_range'    => false
         ]);
+
+        $postsJoin = [['posts.post_type', 'IN', $args['post_type']], ['posts.post_status', '=', 'publish']];
+
+        if (!empty($args['posts_in_range']) && !empty($args['date'])) {
+            $range = DateRange::resolveDate($args['date']);
+
+            if (!empty($range['from']) && !empty($range['to'])) {
+                $postsJoin[] = ['DATE(posts.post_date)', 'BETWEEN', [substr($range['from'], 0, 10), substr($range['to'], 0, 10)]];
+            }
+        }
 
         $categoryViewsQuery = Query::select(['id', 'date', 'SUM(count) AS views'])
             ->from('pages')
@@ -59,7 +72,7 @@ class TaxonomyModel extends BaseModel
             ->from('term_taxonomy')
             ->join('terms', ['term_taxonomy.term_id', 'terms.term_id'])
             ->join('term_relationships', ['term_relationships.term_taxonomy_id', 'term_taxonomy.term_taxonomy_id'], [], 'LEFT')
-            ->join('posts', ['posts.ID', 'term_relationships.object_id'], [['posts.post_type', 'IN', $args['post_type']], ['posts.post_status', '=', 'publish']], 'LEFT')
+            ->join('posts', ['posts.ID', 'term_relationships.object_id'], $postsJoin, 'LEFT')
             ->joinQuery($categoryViewsQuery, ['category.id', 'term_taxonomy.term_id'], 'category', 'LEFT')
             ->where('term_taxonomy.taxonomy', 'IN', $args['taxonomy'])
             ->where('posts.post_author', '=', $args['author_id'])
@@ -68,7 +81,7 @@ class TaxonomyModel extends BaseModel
             ->perPage($args['page'], $args['per_page']);
 
         // If total posts is not requested, filter by date
-        if ($args['count_total_posts'] == false) {
+        if ($args['count_total_posts'] == false && empty($args['posts_in_range'])) {
             $query->whereDate('posts.post_date', $args['date']);
         }
 

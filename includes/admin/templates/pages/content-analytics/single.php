@@ -43,7 +43,7 @@ $postType = get_post_type($postId);
                 'change'      => $data['glance']['bounce_rate']['change'],
                 'change_unit' => 'pts',
                 'polarity'    => 'negative',
-                'ring'        => floatval($data['glance']['bounce_rate']['value']),
+                'ring'        => $data['glance']['bounce_rate']['value'] !== '' ? floatval($data['glance']['bounce_rate']['value']) : null,
                 'tooltip'     => esc_html__('Share of visits that started on this page and saw no other page. A visit is one visitor on one day. Lower is better.', 'wp-statistics'),
             ],
             [
@@ -52,7 +52,7 @@ $postType = get_post_type($postId);
                 'change'      => $data['glance']['exit_rate']['change'],
                 'change_unit' => 'pts',
                 'polarity'    => 'negative',
-                'ring'        => floatval($data['glance']['exit_rate']['value']),
+                'ring'        => $data['glance']['exit_rate']['value'] !== '' ? floatval($data['glance']['exit_rate']['value']) : null,
                 'tooltip'     => esc_html__('Share of visitors of this page whose visit ended here. Lower is better.', 'wp-statistics'),
             ]
         ];

@@ -626,11 +626,34 @@ if (wps_js.global.page.file === "index.php" || wps_js.is_active('overview_page')
         }
     };
 
+    // "View ..." links open the full report on the widget's own date range, so the numbers match.
+    function withWidgetRange(buttonHtml, range) {
+        if (!range || !range.from || !range.to) return buttonHtml;
+
+        const $wrap = jQuery('<div>').html(buttonHtml);
+        $wrap.find('a[href]').each(function () {
+            try {
+                const url = new URL(this.getAttribute('href'), window.location.href);
+                const page = url.searchParams.get('page') || '';
+                if (!url.pathname.endsWith('/admin.php') || page.indexOf('wps_') !== 0) return;
+
+                url.searchParams.set('from', range.from);
+                url.searchParams.set('to', range.to);
+                this.setAttribute('href', url.toString());
+            } catch (e) {
+                // Keep the link as it is
+            }
+        });
+
+        return $wrap.html();
+    }
+
     wps_js.handelMetaBoxFooter = function (key, response) {
         let html = '<div class="c-footer"><div class="c-footer__filter js-widget-filters">';
         if (response.options && response.options.datepicker) {
             let startDateResponse;
             let endDateResponse;
+            let rangeText = '';
             let dateFilterTitle = wps_js._(`str_30days`);
             let dateFilterType = wps_js._(`str_30days`);
             if (response?.filters && response.filters.date && response.filters.date.filter) {
@@ -645,7 +668,9 @@ if (wps_js.global.page.file === "index.php" || wps_js.is_active('overview_page')
                     startDateResponse = fromDate.format(momentDateFormat);
                 }
                 endDateResponse = toDate.format(momentDateFormat);
-                dateFilterType = response.filters.date.type === 'custom' ? startDateResponse + ' _ ' + endDateResponse : wps_js._(`str_${response.filters.date.filter}`);
+                // A one-day range shows that day once ("Apr 6, 2025"), a longer one "Jan 1 - Jan 31, 2020".
+                rangeText = fromDate.isSame(toDate, 'day') ? endDateResponse : startDateResponse + ' - ' + endDateResponse;
+                dateFilterType = response.filters.date.type === 'custom' ? rangeText : wps_js._(`str_${response.filters.date.filter}`);
                 dateFilterTitle = response.filters.date.type === 'custom' ? wps_js._('str_custom') : wps_js._(`str_${response.filters.date.filter}`)
             }
 
@@ -654,7 +679,7 @@ if (wps_js.global.page.file === "index.php" || wps_js.is_active('overview_page')
                 <div class="c-footer__filters">
                     <div class="c-footer__filters__current-filter">
                         <span class="c-footer__current-filter__title js-filter-title">` + dateFilterTitle + `</span>
-                         <span class="c-footer__current-filter__date-range hs-filter-range">` + startDateResponse + ' - ' + endDateResponse + `</span>
+                         <span class="c-footer__current-filter__date-range hs-filter-range">` + rangeText + `</span>
                     </div>
                     <div class="c-footer__filters__list">
                         <button data-metabox-key="${key}" data-filter="today" class="c-footer__filters__list-item">` + wps_js._('str_today') + `</button>
@@ -681,7 +706,7 @@ if (wps_js.global.page.file === "index.php" || wps_js.is_active('overview_page')
         }
         html += `</div>`;
         if (response.options && response.options.button) {
-            html += response.options.button;
+            html += withWidgetRange(response.options.button, response.options.datepicker ? response?.filters?.date : null);
         }
         html += `</div></div>`;
         let selector = jQuery("#" + key + " h2.hndle");

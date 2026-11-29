@@ -35,6 +35,17 @@ const wpsBuildTicks = (scale) => {
     }
 }
 
+// x-axis label callback: up to maxTicksLimit labels at an even step, counted back from the last
+// label, so the last point always has its label (no line runs past the last label).
+function wpsSpreadTicks(value, index, ticks) {
+    const label = this.getLabelForValue(value);
+    const count = ticks.length;
+    const limit = Math.max(2, this.options.ticks.maxTicksLimit || count);
+    if (count <= limit) return label;
+    const step = Math.ceil((count - 1) / (limit - 1));
+    return (count - 1 - index) % step === 0 ? label : null;
+}
+
 const chartColors = {
     'total': '#27A765', 'views': '#7362BF', 'visitors': '#3288D7', 'user-visitors': '#3288D7', 'anonymous-visitors': '#7362BF', 'published': '#8AC3D0','published-contents': '#8AC3D0', 'published-products': '#8AC3D0',
     'published-pages': '#8AC3D0', 'published-posts': '#8AC3D0', 'posts': '#8AC3D0' , downloads: '#3288D7', 'clicks': '#3288D7', 'impressions': '#7362BF', 'Other1': '#3288D7', 'Other2': '#7362BF', 'Other3': '#8AC3D0'
@@ -512,6 +523,18 @@ const aggregateData = (labels, datasets, unit, momentDateFormat, isInsideDashboa
     const aggregatedLabels = [];
     const aggregatedData = datasets.map(() => []);
     const monthTooltipTitle = [];
+    // Label index by date: one pass, so long ranges (years of daily labels) do not search the
+    // whole list for every week or month and block the page.
+    const indexByDate = {};
+    labels.forEach((label, i) => {
+        if (!label || !label.date) return;
+        const key = /^\d{4}-\d{2}-\d{2}$/.test(label.date) ? label.date : ymd(label.date);
+        if (indexByDate[key] === undefined) indexByDate[key] = i;
+    });
+    const labelOn = (date) => {
+        const i = indexByDate[ymd(date)];
+        return i === undefined ? undefined : labels[i];
+    };
 
 
     if (unit === 'day') {
@@ -569,24 +592,26 @@ const aggregateData = (labels, datasets, unit, momentDateFormat, isInsideDashboa
             currentWeekStart = nextWeekStart;
         }
 
+        // Weeks are in order and labels are sorted by date: walk both once.
+        let weekIndex = 0;
         labels.forEach((label, i) => {
             if (label.date) { // Check if label.date is valid
                 const date = moment(label.date);
-                for (let week of weeks) {
-                    if (date.isBetween(week.start, week.end, 'day', '[]')) {
-                        datasets.forEach((dataset, datasetIndex) => {
-                            week.data[datasetIndex] += dataset.data[i] || 0;
-                        });
-                        break;
-                    }
+                while (weekIndex > 0 && weekIndex < weeks.length && date.isBefore(weeks[weekIndex].start, 'day')) weekIndex--;
+                while (weekIndex < weeks.length && date.isAfter(weeks[weekIndex].end, 'day')) weekIndex++;
+                const week = weeks[weekIndex];
+                if (week && !date.isBefore(week.start, 'day')) {
+                    datasets.forEach((dataset, datasetIndex) => {
+                        week.data[datasetIndex] += dataset.data[i] || 0;
+                    });
                 }
             }
         });
 
         // Build the output arrays
         weeks.forEach(week => {
-            const startLabel = labels.find((label, j) => moment(label.date).isSame(week.start, 'day'));
-            const endLabel = labels.find((label, j) => moment(label.date).isSame(week.end, 'day'));
+            const startLabel = labelOn(week.start);
+            const endLabel = labelOn(week.end);
             let label, tooltipLabel;
 
             if (startLabel && endLabel) {
@@ -649,8 +674,8 @@ const aggregateData = (labels, datasets, unit, momentDateFormat, isInsideDashboa
                 return;
             }
             if (indices.length > 0) {
-                const startLabel = labels.find(label => moment(label.date).isSame(actualStartDate, 'day'));
-                const endLabel = labels.find(label => moment(label.date).isSame(actualEndDate, 'day'));
+                const startLabel = labelOn(actualStartDate);
+                const endLabel = labelOn(actualEndDate);
                 let label, tooltipLabel;
                 if (startLabel && endLabel) {
                     label = startLabel.month_i18n || formatDateRange(actualStartDate, actualEndDate, unit, momentDateFormat, isInsideDashboardWidgets);
@@ -770,6 +795,19 @@ const updateLegend = (lineChart, datasets, tag_id, data) => {
                     ${previousData.toLocaleString()}
                 </div>` : '';
 
+                // Cards with data-legend-change also show the change against the previous period
+                let changeHTML = '';
+                if (previousData !== null && chartElement.closest('[data-legend-change]')) {
+                    const change = wpsChangePercent(currentData, previousData);
+                    if (change === 'new') {
+                        changeHTML = `<span class="wps-change wps-change--flat wps-legend-change">${wps_js.escapeHtml(wpsTooltipStrings().newValue)}</span>`;
+                    } else if (change !== null) {
+                        const dir = change > 0 ? 'up' : (change < 0 ? 'down' : 'flat');
+                        const tone = change > 0 ? 'good' : (change < 0 ? 'bad' : 'flat');
+                        changeHTML = `<span class="wps-change wps-change--${dir} wps-change--${tone} wps-legend-change">${Math.abs(change).toLocaleString()}%</span>`;
+                    }
+                }
+
                 legendItem.innerHTML = `
                 <span>${wps_js.escapeHtml(dataset.label)}</span>
                 <div>
@@ -777,6 +815,7 @@ const updateLegend = (lineChart, datasets, tag_id, data) => {
                         <span class="wps-postbox-chart--item--color" style="border-color: ${dataset.borderColor}"></span>
                         ${currentData.toLocaleString()}
                     </div>
+                    ${changeHTML}
                     ${previousDataHTML}
                 </div>`;
 
@@ -1263,10 +1302,12 @@ wps_js.new_line_chart = function (data, tag_id, newOptions = null, type = 'line'
                 grid: {display: false, drawBorder: false, tickLength: 0, drawTicks: false},
                 border: {color: 'transparent', width: 0},
                 ticks: {
-                    // No align:'inner' (it pushes the first/last label inwards onto its neighbour);
-                    // autoSkip keeps a gap between labels, wpsCompactAxes lowers the count on narrow cards.
-                    autoSkip: true,
-                    autoSkipPadding: 16,
+                    // No align:'inner' (it pushes the first/last label inwards onto its neighbour).
+                    // wpsSpreadTicks shows at most maxTicksLimit labels at an even step that always
+                    // ends on the last one (Chart.js autoSkip can drop it, so a line ran past the
+                    // last label). wpsCompactAxes lowers the count on narrow cards.
+                    autoSkip: false,
+                    callback: wpsSpreadTicks,
                     maxRotation: 0,
                     maxTicksLimit: isInsideDashboardWidgets ? (unitTime === 'week' ? 2 : 4) : (unitTime === 'week' ? 3 : unitTime === 'month' ? 7 : 9),
                     font: {
