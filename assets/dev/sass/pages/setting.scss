@@ -2568,6 +2568,11 @@
       font-size: 11px;
     }
 
+    // A one-line result message: match the icon's line so the tick sits level with the text
+    > p {
+      line-height: 22px;
+    }
+
     p a {
       display: inline !important;
     }
