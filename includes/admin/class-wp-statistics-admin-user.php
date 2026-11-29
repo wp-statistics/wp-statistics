@@ -63,7 +63,7 @@ class Admin_User
         switch ($column_name) {
             case 'visits' :
                 $count = $this->getUserViews($user_id);
-                return '<a href="' . esc_url(Menus::admin_url('visitors', array_merge(['user_id' => $user_id], DateRange::get('total')))) . '" class="wps-text-muted" target="_blank">' . number_format_i18n($count) . '</a>';
+                return '<a href="' . esc_url(Menus::admin_url('visitors', array_merge(['tab' => 'visitors', 'user_id' => $user_id], DateRange::get('total')))) . '" class="wps-text-muted" target="_blank">' . number_format_i18n($count) . '</a>';
             default:
         }
         return $val;
