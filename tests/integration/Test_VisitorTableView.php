@@ -131,9 +131,23 @@ class Test_VisitorTableView extends WP_UnitTestCase
             $this->assertStringContainsString('dir="auto">' . $value . '</span>', $html);
         }
 
-        // Without a utm_campaign there is no pill, even when other tags are set.
-        $this->assertSame('', trim(View::load('components/objects/campaign-label', ['query' => 'utm_source=news'], true)));
+        // Without a utm_campaign the pill shows source / medium, and the box has no report link.
+        $utm = View::load('components/objects/campaign-label', ['query' => 'utm_source=news&utm_medium=email'], true);
+        $this->assertStringContainsString('class="wps-campaign-label wps-tooltip"', $utm);
+        $this->assertStringContainsString('dir="auto">news / email</span>', $utm);
+        $this->assertStringNotContainsString('wps-campaign-block__link', $utm);
+
+        // No UTM tags: a grey "link tags" pill with every other tag in the box.
+        $tags = View::load('components/objects/campaign-label', ['query' => 'gclid=abc123&ref=newsletter'], true);
+        $this->assertStringContainsString('wps-campaign-label--plain', $tags);
+        $this->assertStringContainsString('2 link tags', $tags);
+        $this->assertStringContainsString('Link tags', $tags);
+        $this->assertStringContainsString('dir="auto">newsletter</span>', $tags);
+        $this->assertStringNotContainsString('wps-campaign-block__link', $tags);
+
+        // No tags at all: nothing.
         $this->assertSame('', trim(View::load('components/objects/campaign-label', ['query' => ''], true)));
+        $this->assertSame('', trim(View::load('components/objects/campaign-label', ['query' => 'a[]=1'], true)));
 
         // Tags are shown as plain text.
         $unsafe = View::load('components/objects/campaign-label', ['query' => 'utm_campaign=%3Cscript%3Ex%3C%2Fscript%3E'], true);

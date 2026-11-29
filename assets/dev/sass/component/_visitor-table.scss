@@ -260,6 +260,21 @@
   }
 }
 
+// Tags that are not UTM (ads click IDs, ref, ...): same pill in grey.
+.wps-campaign-label.wps-campaign-label--plain {
+  border-color: #E3E5E8;
+  background: #F1F2F4;
+  color: #4A4D52;
+
+  &:focus-visible {
+    outline-color: #4A4D52;
+  }
+}
+
+.wps-campaign-block--plain .wps-campaign-block__title .wps-campaign__tag {
+  color: #4A4D52;
+}
+
 // Hover keeps the "?" pointer: tooltip and link rules elsewhere set their own cursor on :hover.
 .wps-campaign-label:hover,
 #wpbody .wps-campaign-label:hover,

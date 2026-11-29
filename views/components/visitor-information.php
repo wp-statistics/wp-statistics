@@ -305,9 +305,10 @@ $statusIcon = function ($type, $width = 14) {
     <?php
     // The campaign the visit arrived with: the UTM tags on its entry page.
     $wpsEntry = $visitor->getFirstPage();
-    if (!empty($wpsEntry['query']) && \WP_Statistics\Utils\Url::getParam('?' . ltrim($wpsEntry['query'], '?'), 'utm_campaign')) : ?>
+    $wpsCampaignHtml = !empty($wpsEntry['query']) ? trim((string)\WP_Statistics\Components\View::load('components/objects/campaign-label', ['query' => $wpsEntry['query'], 'variant' => 'block', 'surface' => 'visitor-card'], true)) : '';
+    if ($wpsCampaignHtml !== '') : ?>
         <div class="wps-visitor-card__campaign">
-            <?php \WP_Statistics\Components\View::load('components/objects/campaign-label', ['query' => $wpsEntry['query'], 'variant' => 'block', 'surface' => 'visitor-card']); ?>
+            <?php echo $wpsCampaignHtml; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the view ?>
         </div>
     <?php endif; ?>
 

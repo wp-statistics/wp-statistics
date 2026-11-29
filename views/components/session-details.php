@@ -112,10 +112,12 @@ use WP_Statistics\Components\View;
 
             if (!empty($page)) :
                 View::load("components/objects/internal-link", [
-                    'url'     => $page['report'],
-                    'title'   => $page['title'],
-                    'tooltip' => $page['query'] ? "?{$page['query']}" : ''
-                ]) ;
+                    'url'   => $page['report'],
+                    'title' => $page['title'],
+                ]);
+                if (!empty($page['query'])) :
+                    View::load('components/objects/campaign-label', ['query' => $page['query'], 'surface' => 'session-details']);
+                endif;
             else :
                 echo Admin_Template::UnknownColumn(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             endif;

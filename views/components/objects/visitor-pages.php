@@ -71,15 +71,13 @@ $srText = function ($label) {
     return '<span class="screen-reader-text">' . esc_html($label) . ': </span>';
 };
 
-$link = function ($page, $withQuery = false) {
+$link = function ($page) {
     View::load('components/objects/internal-link', [
-        'url'     => $page['report'] ?? '',
-        'title'   => $page['title'] ?? '',
-        'tooltip' => $withQuery && !empty($page['query']) ? "?{$page['query']}" : '',
+        'url'   => $page['report'] ?? '',
+        'title' => $page['title'] ?? '',
     ]);
 };
 
-$hasCampaign = !empty($entryPage['query']) && \WP_Statistics\Utils\Url::getParam('?' . ltrim($entryPage['query'], '?'), 'utm_campaign');
 $notSet   = '<span class="wps-visitor-pages__none">' . esc_html__('Not recorded', 'wp-statistics') . '</span>';
 ?>
 <div class="wps-visitor-pages <?php echo $onePage ? 'wps-visitor-pages--single' : 'wps-visitor-pages--multi'; ?>">
@@ -89,8 +87,8 @@ $notSet   = '<span class="wps-visitor-pages__none">' . esc_html__('Not recorded'
         echo $srText($entryLabel); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
         if (!empty($entryPage)) {
-            // The campaign pill's tooltip shows the UTM tags, so the ⓘ with the raw query string goes.
-            $link($entryPage, !$hasCampaign);
+            // The label after the title shows the address tags, so there is no ⓘ with the raw query string.
+            $link($entryPage);
         } else {
             echo $notSet; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         }
