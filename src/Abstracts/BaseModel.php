@@ -11,6 +11,24 @@ use WP_STATISTICS\Option;
 abstract class BaseModel
 {
     /**
+     * Most IDs sent in one `IN (...)` list by the batch methods; bigger lists are split.
+     */
+    const BATCH_SIZE = 500;
+
+    /**
+     * Returns the unique positive integer IDs from the given list, in their original order.
+     *
+     * @param mixed $ids
+     * @return int[]
+     */
+    public static function sanitizeIds($ids)
+    {
+        return array_values(array_unique(array_filter(array_map('intval', (array)$ids), function ($id) {
+            return $id > 0;
+        })));
+    }
+
+    /**
      * Instance of HistoricalModel for historical page view data
      *
      * @var HistoricalModel

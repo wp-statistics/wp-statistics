@@ -6,6 +6,7 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 use WP_Statistics\Components\DateRange;
 use WP_Statistics\Models\VisitorsModel;
+use WP_Statistics\Abstracts\BaseModel;
 use WP_Statistics\Traits\TransientCacheTrait;
 
 class Admin_User
@@ -79,43 +80,54 @@ class Admin_User
         $userId = intval($userId);
 
         if (!array_key_exists($userId, $this->viewsCache)) {
-            $this->primeUserViews(array_merge([$userId], $this->getListTableUserIds()));
+            // The group of up to 500 listed users that holds this user, or the user on their own.
+            $group = [$userId];
+            foreach (array_chunk($this->getListTableUserIds(), BaseModel::BATCH_SIZE) as $chunk) {
+                if (in_array($userId, $chunk, true)) {
+                    $group = $chunk;
+                    break;
+                }
+            }
+
+            $this->primeUserViews($group);
         }
 
         return isset($this->viewsCache[$userId]) ? $this->viewsCache[$userId] : 0;
     }
 
     /**
-     * Loads the total views of the given users: cached users come from a 12-hour transient,
-     * the rest are loaded in one query and then cached.
+     * Loads the total views of a group of users: from one 12-hour transient for the whole group,
+     * or with one query that is then cached.
+     *
+     * One transient per group (not per user) keeps wp_options small and needs one cache read per page.
      *
      * @param int[] $userIds
      * @return void
      */
     public function primeUserViews($userIds)
     {
-        $userIds = array_diff(array_map('intval', (array)$userIds), array_keys($this->viewsCache));
+        $userIds = BaseModel::sanitizeIds($userIds);
 
-        // Read users cached in the last 12 hours first; only the rest go to the database.
-        $missing = [];
-        foreach (array_unique($userIds) as $userId) {
-            $cached = $this->getCachedResult('user_views_' . $userId);
-
-            if ($cached === false) {
-                $missing[] = $userId;
-            } else {
-                $this->viewsCache[$userId] = intval($cached);
-            }
-        }
-
-        if (empty($missing)) {
+        if (empty($userIds)) {
             return;
         }
 
-        $visitorsModel = new VisitorsModel();
-        foreach ($visitorsModel->getVisitorHitsByUsers($missing) as $userId => $views) {
-            $this->viewsCache[$userId] = $views;
-            $this->setCachedResult('user_views_' . $userId, $views, 12 * HOUR_IN_SECONDS);
+        foreach (array_chunk($userIds, BaseModel::BATCH_SIZE) as $chunk) {
+            $sorted = $chunk;
+            sort($sorted);
+            $cacheInput = 'user_views_' . md5(implode(',', $sorted));
+
+            $views = $this->getCachedResult($cacheInput);
+
+            if (!is_array($views)) {
+                $visitorsModel = new VisitorsModel();
+                $views         = $visitorsModel->getVisitorHitsByUsers($chunk);
+                $this->setCachedResult($cacheInput, $views, 12 * HOUR_IN_SECONDS);
+            }
+
+            foreach ($views as $id => $count) {
+                $this->viewsCache[intval($id)] = intval($count);
+            }
         }
     }
 

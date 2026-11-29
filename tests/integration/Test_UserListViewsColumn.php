@@ -52,20 +52,17 @@ class Test_UserListViewsColumn extends WP_UnitTestCase
         parent::tearDown();
     }
 
-    /** Same key the column uses: TransientCacheTrait, input "user_views_<id>". */
-    private function viewsKey($userId)
+    /** Same key the column uses: TransientCacheTrait, input "user_views_" + md5 of the sorted group IDs. */
+    private function groupKey($userIds)
     {
-        return 'wp_statistics_cache_' . substr(md5('user_views_' . $userId), 0, 10);
-    }
-
-    private function cachedViews($userId)
-    {
-        return get_transient($this->viewsKey($userId));
+        sort($userIds);
+        return 'wp_statistics_cache_' . substr(md5('user_views_' . md5(implode(',', $userIds))), 0, 10);
     }
 
     private function forgetViews($userId)
     {
-        delete_transient($this->viewsKey($userId));
+        delete_transient($this->groupKey([$userId]));
+        delete_transient($this->groupKey($this->userIds));
     }
 
     private function emptyTable()
@@ -178,20 +175,22 @@ class Test_UserListViewsColumn extends WP_UnitTestCase
         }
     }
 
-    public function test_second_render_uses_cache_and_only_uncached_users_are_batched()
+    public function test_second_render_uses_one_cached_group()
     {
         $this->fakeListTable();
 
-        // First page load fills the cache.
+        // First page load fills one transient for the whole page.
         $first = new Admin_User();
         foreach ($this->userIds as $id) {
             $first->modify_user_table_row('', 'visits', $id);
         }
 
-        $this->assertSame(7, $this->cachedViews($this->userIds[0]));
-        $this->assertSame(0, $this->cachedViews($this->userIds[4]));
+        $cached = get_transient($this->groupKey($this->userIds));
+        $this->assertIsArray($cached);
+        $this->assertSame(7, $cached[$this->userIds[0]]);
+        $this->assertSame(0, $cached[$this->userIds[4]], 'A user without views is cached as 0.');
 
-        // Second page load (new request object): every user is cached, so no query.
+        // Second page load (new request object): the page is cached, so no query.
         $second  = new Admin_User();
         $queries = $this->captureHitQueries(function () use ($second) {
             foreach ($this->userIds as $id) {
@@ -201,9 +200,8 @@ class Test_UserListViewsColumn extends WP_UnitTestCase
         $this->assertCount(0, $queries, 'A cached page must not query the visitor table.');
         $this->assertSame(10, $second->getUserViews($this->userIds[1]));
 
-        // Two users drop out of the cache: they are loaded together in one query.
-        $this->forgetViews($this->userIds[1]);
-        $this->forgetViews($this->userIds[3]);
+        // The cache expires: the whole page is loaded again in one query.
+        delete_transient($this->groupKey($this->userIds));
 
         $third   = new Admin_User();
         $views   = [];
@@ -213,10 +211,48 @@ class Test_UserListViewsColumn extends WP_UnitTestCase
             }
         });
         $this->assertCount(1, $queries);
-        $this->assertStringContainsString((string)$this->userIds[1], $queries[0]);
-        $this->assertStringContainsString((string)$this->userIds[3], $queries[0]);
-        $this->assertStringNotContainsString("'" . $this->userIds[0] . "'", $queries[0]);
         $this->assertSame([7, 10, 1, 0, 0], $views);
+    }
+
+    public function test_one_transient_per_page_not_per_user()
+    {
+        global $wpdb;
+
+        // Warm up unrelated plugin transients with a single user first.
+        (new Admin_User())->modify_user_table_row('', 'visits', $this->userIds[0]);
+
+        $this->fakeListTable();
+        $count  = function () use ($wpdb) {
+            return intval($wpdb->get_var("SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_wp\\_statistics\\_cache\\_%'"));
+        };
+        $before = $count();
+
+        $adminUser = new Admin_User();
+        foreach ($this->userIds as $id) {
+            $adminUser->modify_user_table_row('', 'visits', $id);
+        }
+
+        $this->assertSame(wp_using_ext_object_cache() ? $before : $before + 1, $count());
+    }
+
+    public function test_big_page_is_split_into_groups_of_500()
+    {
+        // 1,200 IDs (five real users plus deleted ones): three queries.
+        $ids = $this->userIds;
+        for ($i = 1; count($ids) < 1200; $i++) {
+            $ids[] = 900000 + $i;
+        }
+
+        $model   = new VisitorsModel();
+        $totals  = null;
+        $queries = $this->captureHitQueries(function () use ($model, $ids, &$totals) {
+            $totals = $model->getVisitorHitsByUsers($ids);
+        });
+
+        $this->assertCount(3, $queries);
+        $this->assertCount(1200, $totals);
+        $this->assertSame(10, $totals[$this->userIds[1]]);
+        $this->assertSame(0, $totals[900001], 'A deleted user shows 0.');
     }
 
     public function test_column_without_list_table_still_shows_correct_number()
