@@ -255,6 +255,7 @@ class Test_PagesEngagement extends WP_UnitTestCase
         // 4 visitors, 3 exits; 6 views would give 50% (the old Top Pages rate)
         $rows   = [(object)['post_id' => 70, 'views' => 6, 'visitors' => 4]];
         $method = new ReflectionMethod(\WP_Statistics\Service\Admin\PageInsights\PageInsightsDataProvider::class, 'attachBounceRates');
+        $method->setAccessible(true); // needed on PHP before 8.1
         $rows = $method->invoke(new \WP_Statistics\Service\Admin\PageInsights\PageInsightsDataProvider([]), $rows, ['date' => $this->range(), 'post_type' => ['post']], ['bounce_rate', 'exits']);
 
         $this->assertSame(3, intval($rows[0]->exits));
