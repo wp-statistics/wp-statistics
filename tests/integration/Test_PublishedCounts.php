@@ -50,6 +50,15 @@ class Test_PublishedCounts extends WP_UnitTestCase
         return ['from' => DateTime::get('-7 days'), 'to' => DateTime::get()];
     }
 
+    /**
+     * A minute ago, in the site time zone. A fixed time like 09:00 is in the future when the tests
+     * run earlier in the day, and WordPress then saves the post as scheduled, not published.
+     */
+    private function justNow()
+    {
+        return wp_date('Y-m-d H:i:s', time() - MINUTE_IN_SECONDS);
+    }
+
     private function addViews($id, $count, $type = 'post', $date = null)
     {
         global $wpdb;
@@ -75,7 +84,7 @@ class Test_PublishedCounts extends WP_UnitTestCase
     public function test_views_per_published_chart_counts_posts_without_views()
     {
         $anna  = self::factory()->user->create(['role' => 'author', 'display_name' => 'Anna']);
-        $today = DateTime::get() . ' 09:00:00';
+        $today = $this->justNow();
 
         $viewed = $this->post($anna, $today);
         $this->post($anna, $today); // no views
@@ -95,7 +104,7 @@ class Test_PublishedCounts extends WP_UnitTestCase
         $news = self::factory()->category->create(['name' => 'News']);
         $old  = self::factory()->category->create(['name' => 'Old']);
 
-        $this->post($anna, DateTime::get() . ' 09:00:00', ['post_category' => [$news]]);
+        $this->post($anna, $this->justNow(), ['post_category' => [$news]]);
         $this->post($anna, '2020-01-15 10:00:00', ['post_category' => [$news]]);
         $this->post($anna, '2020-01-15 10:00:00', ['post_category' => [$old]]);
         $this->addViews($old, 4, 'category');
@@ -113,7 +122,7 @@ class Test_PublishedCounts extends WP_UnitTestCase
     public function test_author_lists_are_empty_without_author_page_views()
     {
         $anna = self::factory()->user->create(['role' => 'author']);
-        $this->post($anna, DateTime::get() . ' 09:00:00');
+        $this->post($anna, $this->justNow());
 
         $provider = new PageInsightsDataProvider(['date' => $this->range()]);
         $this->assertSame([], $provider->getAuthorsData()['authors']);
