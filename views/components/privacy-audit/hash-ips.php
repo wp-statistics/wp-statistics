@@ -11,7 +11,7 @@
                     array('b' => array())
                 ); ?></li>
             <li><?php echo wp_kses(
-                    __('<b>Privacy Enhancement:</b> Through this process, WP Statistics supports privacy compliance by anonymizing visitor data, thus aligning with stringent privacy regulations.', 'wp-statistics'),
+                    __('<b>Privacy Enhancement:</b> Through this process, WP Statistics protects visitor privacy by pseudonymizing IP addresses with a salt that changes every day.', 'wp-statistics'),
                     array('b' => array())
                 ); ?></li>
         </ol>

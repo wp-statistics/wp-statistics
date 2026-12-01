@@ -115,7 +115,7 @@ $databaseStatus    = $schemaCheckResult['status'] ?? null;
                         <div class="wps-alert wps-alert__danger">
                             <div class="wps-g-0">
                                 <b><?php esc_html_e('Detected Schema Issues', 'wp-statistics'); ?></b>
-                                <p class="description"><?php echo wp_kses(__('We’ve found the following inconsistencies. Click <b>Repair Schema Issues</b> to fix them automatically.', 'wp-statistics'), ['b' => []]); ?></p>
+                                <p class="description"><?php echo wp_kses(__('WP Statistics found the following inconsistencies. Click <b>Repair Schema Issues</b> to fix them automatically.', 'wp-statistics'), ['b' => []]); ?></p>
                                 <ul class="wps-alert-list">
                                     <?php
                                     if (!empty($schemaCheckResult['issues']) && is_array($schemaCheckResult['issues'])) {

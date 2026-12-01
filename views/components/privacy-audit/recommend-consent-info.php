@@ -7,7 +7,7 @@ use WP_Statistics\Service\Integrations\IntegrationHelper;
 $notices = IntegrationHelper::getDetectionNotice();
 ?>
 
-<div class="wps-mb-16"><?php echo esc_html__('With your current settings, WP Statistics does not record personal data, so it counts every visitor without a consent plugin.', 'wp-statistics') ?></div>
+<div class="wps-mb-16"><?php echo esc_html__('With your current settings, WP Statistics does not record full IP addresses, user agents or user IDs, so it counts every visitor without a consent plugin.', 'wp-statistics') ?></div>
 <div class="wps-audit-card__suggestion wps-mb-16">
     <div class="wps-audit-card__suggestion-head"><?php echo esc_html__('Do I Need One?', 'wp-statistics') ?></div>
     <div class="wps-audit-card__suggestion-text">
