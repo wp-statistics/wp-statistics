@@ -202,9 +202,9 @@ class QueueManager extends BaseMigrationManager
         $redirectUrl = '';
 
         if (isset($_POST['current_page'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
-            $redirectUrl = sanitize_text_field(wp_unslash($_POST['current_page'])); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $redirectUrl = wp_unslash($_POST['current_page']); // phpcs:ignore WordPress.Security.NonceVerification.Missing
         } elseif (isset($_GET['current_page'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-            $redirectUrl = sanitize_text_field(wp_unslash($_GET['current_page'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $redirectUrl = wp_unslash($_GET['current_page']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
         }
 
         if (empty($redirectUrl)) {
