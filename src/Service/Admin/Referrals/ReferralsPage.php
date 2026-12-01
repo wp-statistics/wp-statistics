@@ -69,6 +69,7 @@ class ReferralsPage extends MultiViewPage
                 $this->filters
                     ->select('referrer', [
                         'name'          => 'referrer',
+                        'label'         => esc_html__('Referrer', 'wp-statistics'),
                         'classes'       => 'wps-width-100 wps-select2',
                         'attributes'    => [
                             'data-type'       => 'getReferrer',
@@ -138,6 +139,7 @@ class ReferralsPage extends MultiViewPage
             ])
             ->select('referrers', [
                 'name' => 'referrer',
+                'label' => esc_html__('Referrers', 'wp-statistics'),
                 'placeholder' => $referrerPlaceholder,
                 'classes' => 'wps-width-100 wps-select2',
                 'attributes'  => [
