@@ -1,11 +1,9 @@
-Unreleased
-- **Enhancement:** The visitor card glides from row to row instead of fading out and in.
-
 14.17.2 - 2026-12-01
 - **New:** See which campaign brought each visit. Visits with UTM tags get a campaign label.
 - **New:** Redesigned Referrals overview with clear cards, matching totals and a Free / Paid switch.
 - **New:** The post report shows channels, where readers go next, and campaigns.
 - **Enhancement:** Easier-to-read visitor pages, with the Visitor column first.
+- **Enhancement:** The visitor card glides from row to row instead of fading out and in.
 - **Enhancement:** Page Insights shows newly published posts, 404 sources and exit rate.
 - **Enhancement:** "Last year" in the date picker.
 - **Fix:** Faster Views columns on big sites.
