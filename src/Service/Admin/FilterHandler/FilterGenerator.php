@@ -52,7 +52,7 @@ class FilterGenerator
             [
                 'type' => 'select',
                 'name' => $options['name'] ?? $name,
-                'label' => $options['label'] ?? esc_html__(ucfirst($name), 'wp-statistics'),
+                'label' => $options['label'] ?? esc_html(ucfirst($name)),
                 'classes' => $options['classes'] ?? 'filter-select select2 wps-width-100',
                 'placeholder' => $options['placeholder'] ?? 'All',
                 'options' => $options['options'] ?? [],
@@ -80,7 +80,7 @@ class FilterGenerator
             [
                 'type' => $options['type'] ?? $type,
                 'name' => $options['name'] ?? $name,
-                'label' => $options['label'] ?? esc_html__(ucfirst($name), 'wp-statistics'),
+                'label' => $options['label'] ?? esc_html(ucfirst($name)),
                 'classes' => $options['classes'] ?? 'wps-width-100 filter-input',
                 'placeholder' => $options['placeholder'] ?? '',
                 'attributes' => $options['attributes'] ?? [
@@ -106,7 +106,7 @@ class FilterGenerator
                 'type' => 'button',
                 'classes' => $options['classes'] ?? 'button',
                 'attributes' => $options['attributes'] ?? ['type' => 'button'],
-                'label' => $options['label'] ?? esc_html__($name, 'wp-statistics'),
+                'label' => $options['label'] ?? esc_html($name),
             ],
             $options
         );
