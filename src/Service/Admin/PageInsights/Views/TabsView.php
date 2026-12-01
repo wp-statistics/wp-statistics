@@ -133,7 +133,7 @@ class TabsView extends BaseTabView
                     'id'      => 'top',
                     'link'    => Menus::admin_url('pages', ['tab' => 'top']),
                     'title'   => esc_html__('Top Pages', 'wp-statistics'),
-                    'tooltip' => esc_html__('Visitors, views and word count for each item.', 'wp-statistics'),
+                    'tooltip' => esc_html__('Visitors, views, entrances and exit rate for each page.', 'wp-statistics'),
                     'class'   => $this->isTab('top') ? 'current' : '',
                     'export'  => [ExportTypes::CSV_TABLE, ExportTypes::PDF_PAGE]
                 ],

@@ -1,3 +1,14 @@
+14.17.2 - 2026-12-01
+- **New:** See which campaign brought each visit. Visits with UTM tags get a campaign label.
+- **New:** Redesigned Referrals overview with clear cards, matching totals and a Free / Paid switch.
+- **New:** The post report shows channels, where readers go next, and campaigns.
+- **Enhancement:** Easier-to-read visitor pages, with the Visitor column first.
+- **Enhancement:** Page Insights shows newly published posts, 404 sources and exit rate.
+- **Enhancement:** "Last year" in the date picker.
+- **Fix:** Faster Views columns on big sites.
+- **Fix:** The monthly email report goes out on the 1st.
+- **Fix:** Repair tool fixes crashed tables, right names for Anguilla and Bonaire, no PHP 8.4 notices.
+
 14.17.1 - 2026-11-27
 - **Fix:** Updating no longer switches Consent Plugin Integration to WP Consent API by itself, which stopped counting visitors who do not accept the cookie banner. The one-time switch now only runs when updating from versions before 14.14.
 - **Fix:** A post no longer shows 0 views for the day when its address was first visited as a 404 (for example while it was still a draft).

@@ -2,6 +2,7 @@
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
+use WP_STATISTICS\DB;
 use WP_Statistics\Service\Database\Managers\SchemaMaintainer;
 use WP_Statistics\Service\Database\Migrations\BackgroundProcess\BackgroundProcessFactory;
 
@@ -119,6 +120,17 @@ $databaseStatus    = $schemaCheckResult['status'] ?? null;
                                     <?php
                                     if (!empty($schemaCheckResult['issues']) && is_array($schemaCheckResult['issues'])) {
                                         foreach ($schemaCheckResult['issues'] as $issue) {
+                                            if ($issue['type'] === 'table_crashed' || $issue['type'] === 'table_unreadable') {
+                                                $message = $issue['type'] === 'table_crashed'
+                                                    /* translators: %s: table name */
+                                                    ? __('Table %s is damaged (crashed). Click Repair to fix it.', 'wp-statistics')
+                                                    /* translators: %s: table name */
+                                                    : __('Table %s cannot be read. Ask your host to check this table.', 'wp-statistics');
+                                                echo '<li><b>' . esc_html(sprintf($message, DB::table($issue['table']))) . '</b><br>';
+                                                /* translators: %s: database error message */
+                                                echo esc_html(sprintf(__('Database said: %s', 'wp-statistics'), $issue['message'])) . '</li>';
+                                            }
+
                                             if ($issue['type'] === 'missing_column') {
                                                 $message = sprintf(
                                                     '%1$s.%2$s — %3$s',

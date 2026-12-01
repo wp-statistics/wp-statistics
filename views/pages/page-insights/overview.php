@@ -7,7 +7,7 @@ use WP_Statistics\Components\View;
 
 ?>
 
-<div class="wps-postbox-two-col">
+<div class="wps-postbox-two-col wps-postbox-two-col--equal">
     <!-- Top Pages-->
     <div class="postbox">
         <?php
@@ -77,11 +77,12 @@ use WP_Statistics\Components\View;
     </div>
 
 
-    <!-- Recent Pages-->
+    <!-- Newly published -->
     <div class="postbox">
         <?php
         View::load("components/objects/card-header", [
-            'title' => esc_html__('Recent Pages', 'wp-statistics'),
+            'title'   => esc_html__('Newly published', 'wp-statistics'),
+            'tooltip' => esc_html__('Your newest published content that got views in the selected dates.', 'wp-statistics'),
         ]);
         ?>
         <div class="inside">
@@ -94,12 +95,16 @@ use WP_Statistics\Components\View;
                                 <?php esc_html_e('Page', 'wp-statistics'); ?>
                             </th>
                             <th class="wps-pd-l wps-col-num">
+                                <?php esc_html_e('Published', 'wp-statistics'); ?>
+                            </th>
+                            <th class="wps-pd-l wps-col-num">
                                 <?php esc_html_e('Views', 'wp-statistics'); ?>
                             </th>
                         </tr>
                         </thead>
                         <tbody>
                         <?php foreach ($data['recent'] as $item) : ?>
+                            <?php $publishedAt = get_post_time('U', true, $item->post_id); ?>
                             <tr>
                                 <td class="wps-pd-l">
                                     <span class="wps-title-cell">
@@ -108,6 +113,13 @@ use WP_Statistics\Components\View;
                                         </a>
                                         <?php View::load('components/objects/new-tab-link', ['url' => get_permalink($item->post_id)]); ?>
                                     </span>
+                                </td>
+                                <?php // One line per row, like the other cards: the age gets its own column, the exact date on hover. ?>
+                                <td class="wps-pd-l wps-col-num wps-col-published"<?php if ($publishedAt) : ?> title="<?php echo esc_attr(date_i18n(get_option('date_format', 'Y-m-d'), $publishedAt)); ?>"<?php endif; ?>>
+                                    <?php
+                                    /* translators: %s: time since publishing, e.g. "2 days" */
+                                    echo $publishedAt ? esc_html(sprintf(__('%s ago', 'wp-statistics'), human_time_diff($publishedAt, time()))) : '-';
+                                    ?>
                                 </td>
                                 <td class="wps-pd-l wps-col-num">
                                     <?php echo esc_html(number_format_i18n($item->views)) ?>
@@ -124,7 +136,7 @@ use WP_Statistics\Components\View;
         <?php
         View::load("components/objects/card-footer", [
             'href'  => add_query_arg(['tab' => 'top', 'order_by' => 'date', 'order' => 'desc'], Menus::admin_url('pages')),
-            'title' => esc_html__('View Recent Pages', 'wp-statistics'),
+            'title' => esc_html__('View newly published', 'wp-statistics'),
         ]);
         ?>
     </div>
@@ -149,10 +161,13 @@ use WP_Statistics\Components\View;
                         <thead>
                         <tr>
                             <th class="wps-pd-l">
-                                <?php esc_html_e('URL ', 'wp-statistics'); ?>
+                                <?php esc_html_e('URL', 'wp-statistics'); ?>
                             </th>
                             <th class="wps-pd-l wps-col-num">
                                 <span class="wps-order"><?php esc_html_e('Views', 'wp-statistics'); ?></span>
+                            </th>
+                            <th class="wps-pd-l wps-col-came-from start">
+                                <span title="<?php esc_attr_e('The page visitors saw just before, or the site or campaign that sent them.', 'wp-statistics'); ?>"><?php esc_html_e('Came from', 'wp-statistics'); ?></span>
                             </th>
                         </tr>
                         </thead>
@@ -166,6 +181,9 @@ use WP_Statistics\Components\View;
                                 </td>
 
                                 <td class="wps-pd-l wps-col-num"><?php echo esc_html(number_format_i18n($item->views)) ?></td>
+                                <td class="wps-pd-l wps-col-came-from start">
+                                    <?php View::load('components/objects/came-from', ['source' => $item->came_from ?? null]); ?>
+                                </td>
                             </tr>
                         <?php endforeach; ?>
                         </tbody>
@@ -188,7 +206,7 @@ use WP_Statistics\Components\View;
     <div class="postbox">
         <?php
         View::load("components/objects/card-header", [
-            'title' => esc_html__('Top Author Pages ', 'wp-statistics'),
+            'title' => esc_html__('Top Author Pages', 'wp-statistics'),
         ]);
         ?>
         <div class="inside">
@@ -198,10 +216,10 @@ use WP_Statistics\Components\View;
                         <thead>
                         <tr>
                             <th class="wps-pd-l">
-                                <?php esc_html_e('Author ', 'wp-statistics'); ?>
+                                <?php esc_html_e('Author', 'wp-statistics'); ?>
                             </th>
                             <th class="wps-pd-l wps-col-num">
-                                <span class="wps-order"><?php esc_html_e('Author\'s Page Views', 'wp-statistics'); ?></span>
+                                <span class="wps-order"><?php esc_html_e('Author page views', 'wp-statistics'); ?></span>
                             </th>
                         </tr>
                         </thead>

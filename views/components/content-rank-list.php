@@ -2,8 +2,8 @@
 /**
  * Compact ranked content list with a "Rank by" menu in the card header (Top Contents).
  * One list per ranking; the menu shows one at a time (assets/dev/javascript/components/leaderboard.js).
- * Each item: rank, featured image (WordPress's 'thumbnail' size, shown at 40px, lazy-loaded) or a
- * colour tile with initials when the post has none, the title (cut with an
+ * Each item: rank, featured image (WordPress's 'thumbnail' size, shown at 40px, lazy-loaded) or the
+ * shared default image when the post has none, the title (cut with an
  * ellipsis, full title on hover), a ↗ link to the live page and the number.
  *
  * Args:
@@ -52,11 +52,9 @@ if (count($lists) > 1) {
                         <li class="wps-rank-list__item">
                             <span class="wps-rank-list__rank" aria-hidden="true"><?php echo esc_html(number_format_i18n($rank + 1)); ?></span>
                             <?php View::load('components/objects/post-thumb', [
-                                'thumb'    => $item['thumb'],
-                                'initials' => $item['initials'],
-                                'color'    => $item['color'],
-                                'size'     => 40,
-                                'class'    => 'wps-rank-list__thumb',
+                                'thumb' => $item['thumb'],
+                                'size'  => 40,
+                                'class' => 'wps-rank-list__thumb',
                             ]); ?>
                             <span class="wps-title-cell wps-rank-list__title">
                                 <a href="<?php echo esc_url($item['url']); ?>" title="<?php echo esc_attr($item['title']); ?>"><span class="wps-ellipsis-text"><?php echo esc_html($item['title']); ?></span></a>

@@ -14,6 +14,7 @@ use WP_Statistics\Components\View;
  *  - total      (int) Optional. All referrals behind every row (not only this page), the base of the Share column.
  *  - share_label (string) Optional. Screen-reader text of the Share cells, naming that base
  *                ("Share of search engine referrals"). Default "Share of all referrals".
+ *  - show_type  (bool) Optional. Adds a Type column (Organic or Paid), for tables that mix free and paid rows.
  *  - pagination (string) Optional pagination HTML.
  *
  * Rows are grouped by domain and source, so one domain can have two rows (google.com as
@@ -23,6 +24,7 @@ use WP_Statistics\Components\View;
  */
 $total      = isset($total) ? intval($total) : 0;
 $shareLabel = !empty($share_label) ? $share_label : __('Share of all referrals', 'wp-statistics');
+$showType   = !empty($show_type);
 ?>
 
     <div class="inside">
@@ -32,13 +34,18 @@ $shareLabel = !empty($share_label) ? $share_label : __('Share of all referrals',
                     <thead>
                     <tr>
                         <th scope="col" class="wps-pd-l">
-                            <span><?php esc_html_e('Domain Address', 'wp-statistics') ?></span>
+                            <span><?php esc_html_e('Website', 'wp-statistics') ?></span>
                         </th>
                         <th scope="col" class="wps-pd-l wps-col-low">
-                            <?php esc_html_e('Source Name', 'wp-statistics') ?>
+                            <?php esc_html_e('Source', 'wp-statistics') ?>
                         </th>
+                        <?php if ($showType) : ?>
+                            <th scope="col" class="wps-pd-l wps-col-type">
+                                <?php esc_html_e('Type', 'wp-statistics') ?>
+                            </th>
+                        <?php endif; ?>
                         <th scope="col" class="wps-pd-l wps-col-num">
-                            <span class="wps-order"><?php esc_html_e('Number of Referrals', 'wp-statistics') ?></span>
+                            <span class="wps-order"><?php esc_html_e('Visitors', 'wp-statistics') ?></span>
                         </th>
                         <?php if ($total > 0) : ?>
                             <th scope="col" class="wps-pd-l wps-col-share">
@@ -54,11 +61,14 @@ $shareLabel = !empty($share_label) ? $share_label : __('Share of all referrals',
                         <tr>
                             <td class="wps-pd-l">
                                 <?php if (!empty($referrer->getRawReferrer())) : ?>
-                                    <div class="wps-ellipsis-parent">
-                                        <a href="<?php echo esc_url($referrer->getReferrer()) ?>" title="<?php echo esc_html($referrer->getRawReferrer()) ?>" target="_blank" class="wps-link-arrow">
-                                            <span class="wps-ellipsis-text"><?php echo esc_html($referrer->getRawReferrer()) ?></span>
-                                        </a>
-                                    </div>
+                                    <?php // The domain opens its report (the visitors it sent); the ↗ opens the site itself. ?>
+                                    <span class="wps-title-cell">
+                                        <?php View::load('components/objects/internal-link', [
+                                            'url'   => Menus::admin_url('referrals', ['tab' => 'referred-visitors', 'referrer' => $referrer->getRawReferrer()]),
+                                            'title' => $referrer->getRawReferrer(),
+                                        ]); ?>
+                                        <?php View::load('components/objects/new-tab-link', ['url' => $referrer->getReferrer(), 'label' => __('Open site in a new tab', 'wp-statistics')]); ?>
+                                    </span>
                                 <?php else : ?>
                                     <span class="wps-referrer-none"><?php esc_html_e('(no referrer)', 'wp-statistics') ?></span>
                                 <?php endif; ?>
@@ -77,6 +87,14 @@ $shareLabel = !empty($share_label) ? $share_label : __('Share of all referrals',
                                     <?php endif; ?>
                                 </div>
                             </td>
+
+                            <?php if ($showType) :
+                                $isPaid = strpos((string)$referrer->getRawSourceChannel(), 'paid_') === 0;
+                                ?>
+                                <td class="wps-pd-l wps-col-type">
+                                    <span class="wps-traffic-type wps-traffic-type--<?php echo $isPaid ? 'paid' : 'organic'; ?>"><?php echo $isPaid ? esc_html__('Paid', 'wp-statistics') : esc_html__('Organic', 'wp-statistics'); ?></span>
+                                </td>
+                            <?php endif; ?>
 
                             <td class="wps-pd-l wps-col-num">
                                 <a href="<?php echo esc_url(Menus::admin_url('referrals', ['tab' => 'referred-visitors', 'referrer' => $referrer->getRawReferrer()])) ?>">

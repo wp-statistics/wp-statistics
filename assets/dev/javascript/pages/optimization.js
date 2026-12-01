@@ -98,6 +98,12 @@ if (wps_js.isset(wps_js.global, 'request_params', 'page') && wps_js.global.reque
                     const msg = parseMessage(response);
                     if (response.success) {
                         $result.html(`<div class="wps-alert wps-alert__success"><p>${msg}</p></div>`);
+
+                        // The repair is done: drop the old issue list and the Repair button, so the page doesn't still look broken
+                        if (action === 'wp_statistics_repair_schema') {
+                            $result.siblings('.wps-alert__danger').remove();
+                            $button.remove();
+                        }
                     } else {
                         $result.html(`<div class="wps-alert wps-alert__danger"><p>${msg}</p></div>`);
                     }

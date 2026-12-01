@@ -29,7 +29,8 @@ class GeographicDataProvider
     {
         $args = array_merge($this->args, ['per_page' => 5, 'page' => 1]);
 
-        $countries     = $this->visitorsModel->getVisitorsGeoData($args);
+        // One "(not set)" row for NULL, empty and unknown locations, the same row as the Countries tab
+        $countries     = $this->visitorsModel->getVisitorsGeoData(array_merge($args, ['merge_unknown_country' => true]));
         $cities        = $this->visitorsModel->getVisitorsGeoData(array_merge($args, ['group_by' => self::CITY_GROUP, 'not_null' => 'visitor.city']));
         $globalRegions = $this->visitorsModel->getVisitorsGeoData(array_merge($args, ['group_by' => ['visitor.location', 'visitor.region'], 'not_null' => 'visitor.region', 'per_page' => 1]));
         $states        = $this->visitorsModel->getVisitorsGeoData(array_merge($args, ['country' => 'US', 'continent' => 'North America', 'group_by' => ['region'], 'not_null' => 'visitor.region']));

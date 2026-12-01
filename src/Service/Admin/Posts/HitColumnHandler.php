@@ -15,6 +15,8 @@ use WP_STATISTICS\Option;
 use WP_Statistics\Service\Admin\MiniChart\MiniChartHelper;
 use WP_STATISTICS\TimeZone;
 use WP_Statistics\Traits\ObjectCacheTrait;
+use WP_Statistics\Traits\TransientCacheTrait;
+use WP_Statistics\Abstracts\BaseModel;
 use WP_Statistics\Utils\Request;
 
 /**
@@ -23,6 +25,19 @@ use WP_Statistics\Utils\Request;
 class HitColumnHandler
 {
     use ObjectCacheTrait;
+    use TransientCacheTrait;
+
+    /**
+     * How long a page of post counts is kept, in seconds.
+     */
+    const HIT_COUNT_CACHE_TTL = 15 * MINUTE_IN_SECONDS;
+
+    /**
+     * Counts of the posts on the current list page, loaded together.
+     *
+     * @var array<int, int>
+     */
+    private $postHitCounts = [];
 
     /**
      * Mini-chart helper class.
@@ -308,6 +323,11 @@ class HitColumnHandler
         // Cache hitArgs
         $this->setCache('hitArgs', $hitArgs);
 
+        // Posts: every post on the list page is loaded together (one query per 500 posts), see getPostHitCount()
+        if (empty($term)) {
+            return $this->getPostHitCount($objectId, $hitArgs);
+        }
+
         $hitCount = 0;
         if ($this->miniChartHelper->getChartMetric() === 'visitors') {
             $visitorsModel = new VisitorsModel();
@@ -317,7 +337,7 @@ class HitColumnHandler
 
             // Consider historical if `count_display` is equal to 'total'
             if ($this->miniChartHelper->getCountDisplay() === 'total') {
-                $uri = empty($term) ? get_permalink($objectId) : get_term_link(intval($term->term_id), $term->taxonomy);
+                $uri = get_term_link(intval($term->term_id), $term->taxonomy);
                 $uri = !is_wp_error($uri) ? wp_make_link_relative($uri) : '';
 
                 $hitCount = $viewsModel->countViewsFromPagesOnly(array_merge($hitArgs, ['post_id' => $objectId, 'uri' => $uri, 'historical' => true]));
@@ -327,6 +347,130 @@ class HitColumnHandler
         }
 
         return $hitCount;
+    }
+
+    /**
+     * Returns a post's count, loading every post on the current list page with it.
+     *
+     * The posts are split into groups of 500; each group is one query and one 15-minute transient,
+     * so a page of 20 posts costs one query on a cold cache and none on a warm one.
+     *
+     * @param int $postId
+     * @param array $hitArgs Arguments built by calculateHitCount().
+     *
+     * @return int
+     */
+    public function getPostHitCount($postId, $hitArgs)
+    {
+        $postId = intval($postId);
+
+        if (!array_key_exists($postId, $this->postHitCounts)) {
+            $listIds = $this->getListTablePostIds();
+
+            // The group of up to 500 list posts that holds this post, or the post on its own.
+            $group = [$postId];
+            foreach (array_chunk($listIds, BaseModel::BATCH_SIZE) as $chunk) {
+                if (in_array($postId, $chunk, true)) {
+                    $group = $chunk;
+                    break;
+                }
+            }
+
+            $this->postHitCounts += $this->loadPostHitCounts($group, $hitArgs);
+        }
+
+        return isset($this->postHitCounts[$postId]) ? $this->postHitCounts[$postId] : 0;
+    }
+
+    /**
+     * Loads the counts of a group of posts, from the 15-minute transient or with one query.
+     *
+     * @param int[] $postIds
+     * @param array $hitArgs
+     *
+     * @return array<int, int>
+     */
+    private function loadPostHitCounts($postIds, $hitArgs)
+    {
+        $postIds = BaseModel::sanitizeIds($postIds);
+
+        if (empty($postIds)) {
+            return [];
+        }
+
+        $metric  = $this->miniChartHelper->getChartMetric();
+        $display = $this->miniChartHelper->getCountDisplay();
+        $sorted  = $postIds;
+        sort($sorted);
+
+        $cacheInput = 'post_hits_' . md5(wp_json_encode([
+            $metric,
+            $display,
+            $hitArgs['resource_type'],
+            isset($hitArgs['date']) ? $hitArgs['date'] : '',
+            $sorted,
+        ]));
+
+        $cached = $this->getCachedResult($cacheInput);
+        if (is_array($cached)) {
+            return array_map('intval', $cached);
+        }
+
+        if ($metric === 'visitors') {
+            $visitorsModel = new VisitorsModel();
+            $counts        = $visitorsModel->countVisitorsByResources(array_merge($hitArgs, ['resource_ids' => $postIds]));
+        } else {
+            $batchArgs = array_merge($hitArgs, ['post_ids' => $postIds]);
+
+            // Historical views are matched by each post's link: load the posts' rows in one query first,
+            // so building the links does not load them one by one.
+            _prime_post_caches($postIds, false, false);
+
+            // Total views use the post's permalink (same as before); other modes let the model build the path
+            if ($display === 'total') {
+                $uris = [];
+                foreach ($postIds as $postId) {
+                    $uri           = get_permalink($postId);
+                    $uris[$postId] = !empty($uri) && !is_wp_error($uri) ? wp_make_link_relative($uri) : '';
+                }
+
+                $batchArgs['uris']       = $uris;
+                $batchArgs['historical'] = true;
+            }
+
+            $viewsModel = new ViewsModel();
+            $counts     = $viewsModel->countViewsFromPagesOnlyByPosts($batchArgs);
+        }
+
+        $this->setCachedResult($cacheInput, $counts, self::HIT_COUNT_CACHE_TTL);
+
+        return $counts;
+    }
+
+    /**
+     * IDs of the posts in the current posts list, in list order.
+     *
+     * @return int[]
+     */
+    private function getListTablePostIds()
+    {
+        global $wp_query;
+
+        if (!is_admin() || !($wp_query instanceof \WP_Query) || empty($wp_query->posts) || !is_array($wp_query->posts)) {
+            return [];
+        }
+
+        $ids = [];
+        foreach ($wp_query->posts as $post) {
+            // Hierarchical lists (pages) load `id=>parent` objects, flat lists load full posts or plain IDs.
+            if (is_object($post) && isset($post->ID)) {
+                $ids[] = intval($post->ID);
+            } elseif (is_numeric($post)) {
+                $ids[] = intval($post);
+            }
+        }
+
+        return BaseModel::sanitizeIds($ids);
     }
 
     /**

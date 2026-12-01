@@ -1,0 +1,35 @@
+// Single content report: At a Glance extras (title meta, note under a value) and the Channels card.
+// PHP: views/components/objects/glance-card.php, views/components/tables/content-channels.php
+
+.wps-at-a-glance-title-meta {
+  margin-left: 6px;
+  font-size: 12px;
+  font-weight: 400;
+  color: $wps-text-subtle;
+
+  .rtl & {
+    margin-left: 0;
+    margin-right: 6px;
+  }
+}
+
+.wps-at-a-glance-note {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 16px;
+  color: $wps-text-subtle;
+}
+
+.wps-content-channels {
+  &__summary {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 18px;
+    color: $wps-text-muted;
+
+    strong {
+      color: $wps-text;
+    }
+  }
+}

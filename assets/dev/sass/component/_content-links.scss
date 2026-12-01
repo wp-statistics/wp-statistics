@@ -5,6 +5,7 @@
 // Brand blue at rest stays for action links: card footer "View ...", buttons, tabs, pills.
 // Covers core tables and lists and the add-on tables that use the same markup
 // (Data Plus, Marketing, Real-Time render .o-table / .wps-visitor-pages / .wps-link-arrow).
+// Row menu items (role="menuitem", e.g. the Goals list ⋮ menu) keep their own menu look.
 // ---------------------------------------------------------------------------
 
 
@@ -13,7 +14,7 @@
 #wpbody .wps-visitor-pages,
 #wpbody .wps-journey__step,
 #wpbody .wps-visitor-profile__facts dd {
-  a:not(.wps-button):not(.button):not(.wps-pill):not(.c-footer__more__link):not(.wps-card-footer__link):not(.js-wps-openPremiumModal):not(.wps-inline-teaser__link) {
+  a:not(.wps-button):not(.button):not(.wps-pill):not(.c-footer__more__link):not(.wps-card-footer__link):not(.js-wps-openPremiumModal):not(.wps-inline-teaser__link):not(.wps-campaign-block__link):not([role="menuitem"]) {
     color: $wps-text-strong !important;
     text-decoration: none;
 

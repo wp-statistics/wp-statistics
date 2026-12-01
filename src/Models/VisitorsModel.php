@@ -143,6 +143,56 @@ class VisitorsModel extends BaseModel
         return $total;
     }
 
+    /**
+     * Returns the unique visitors of several resources at once, the same numbers as
+     * countVisitors(['resource_type' => ..., 'resource_id' => ...]) gives for each one.
+     *
+     * One query per 500 resources instead of one per resource. Resources without visitors are returned with 0.
+     *
+     * @param array $args {
+     *     @type int[]        $resource_ids  Resource (post) IDs.
+     *     @type string|array $resource_type Resource type(s).
+     *     @type array        $date          Optional date range (on the visitor's `last_counter`).
+     * }
+     * @return array<int, int> Map of resource ID => visitors.
+     */
+    public function countVisitorsByResources($args = [])
+    {
+        $args = $this->parseArgs($args, [
+            'resource_ids'  => [],
+            'resource_type' => '',
+            'date'          => '',
+        ]);
+
+        $resourceIds = self::sanitizeIds($args['resource_ids']);
+
+        if (empty($resourceIds)) {
+            return [];
+        }
+
+        $totals = array_fill_keys($resourceIds, 0);
+
+        foreach (array_chunk($resourceIds, self::BATCH_SIZE) as $chunk) {
+            $rows = Query::select(['pages.id AS id', 'COUNT(DISTINCT visitor.ID) AS visitors'])
+                ->from('visitor')
+                ->join('visitor_relationships', ['visitor_relationships.visitor_id', 'visitor.ID'])
+                ->join('pages', ['visitor_relationships.page_id', 'pages.page_id'], [], 'LEFT')
+                ->where('pages.type', 'IN', $args['resource_type'])
+                ->where('pages.id', 'IN', $chunk)
+                ->whereDate('last_counter', $args['date'])
+                ->groupBy('pages.id')
+                ->getAll();
+
+            foreach ((array)$rows as $row) {
+                if (isset($totals[intval($row->id)])) {
+                    $totals[intval($row->id)] = intval($row->visitors);
+                }
+            }
+        }
+
+        return $totals;
+    }
+
     public function countHits($args = [])
     {
         $args = $this->parseArgs($args, [
@@ -943,7 +993,6 @@ class VisitorsModel extends BaseModel
             ->from('visitor')
             ->join('users', ['visitor.user_id', 'users.ID'], [], 'LEFT')
             ->where('source_name', '=', $args['source_name'])
-            ->where('referred', '=', $args['referrer'])
             ->where('visitor.last_counter', '>=', $args['since'])
             ->whereRaw("
                 AND (
@@ -956,6 +1005,8 @@ class VisitorsModel extends BaseModel
             ->perPage($args['page'], $args['per_page'])
             ->orderBy($args['order_by'], $args['order'])
             ->groupBy($args['group_by']);
+
+        $this->applySiteFilter($query, $args['referrer']);
 
         if ($args['decorate'] == true) {
             $query->decorate(VisitorDecorator::class);
@@ -997,7 +1048,6 @@ class VisitorsModel extends BaseModel
         $query = Query::select('COUNT(*)')
             ->from('visitor')
             ->where('source_name', '=', $args['source_name'])
-            ->where('referred', '=', $args['referrer'])
             ->whereDate('visitor.last_counter', $args['date'])
             ->whereRaw("
                 AND (
@@ -1016,7 +1066,92 @@ class VisitorsModel extends BaseModel
                 ->where('source_channel', 'IN', $args['source_channel']);
         }
 
+        $this->applySiteFilter($query, $args['referrer']);
+
         return $query->getVar() ?? 0;
+    }
+
+    /**
+     * SQL of the site a referrer belongs to: no scheme, no "www.", no trailing slash, lower case, and
+     * the link and mobile hosts of a site (l., m., lm.) folded into the site, so facebook.com,
+     * l.facebook.com and https://m.facebook.com/ are one site. Same result as siteKey().
+     *
+     * No "%" in it, so it can go through $wpdb->prepare().
+     *
+     * @param string $column
+     * @return string
+     */
+    public static function siteKeySql($column = 'visitor.referred')
+    {
+        $bare = "LOWER(TRIM(TRAILING '/' FROM REPLACE(REPLACE({$column}, 'https://', ''), 'http://', '')))";
+        // "www." only as a prefix, so awww.example.com stays its own site.
+        $host = "(CASE WHEN LEFT({$bare}, 4) = 'www.' THEN SUBSTRING({$bare}, 5) ELSE {$bare} END)";
+
+        return "(CASE"
+            . " WHEN LEFT({$host}, 3) = 'lm.' AND LOCATE('.', {$host}, 4) > 0 THEN SUBSTRING({$host}, 4)"
+            . " WHEN LEFT({$host}, 2) IN ('l.', 'm.') AND LOCATE('.', {$host}, 3) > 0 THEN SUBSTRING({$host}, 3)"
+            . " ELSE {$host} END)";
+    }
+
+    /**
+     * The site a referrer belongs to, the PHP twin of siteKeySql().
+     *
+     * @param string|null $referrer e.g. "https://l.facebook.com/"
+     * @return string e.g. "facebook.com"
+     */
+    public static function siteKey($referrer)
+    {
+        $host = strtolower(trim((string)$referrer));
+        $host = rtrim(str_replace(['https://', 'http://'], '', $host), '/');
+        if (strpos($host, 'www.') === 0) {
+            $host = substr($host, 4);
+        }
+
+        if (strpos($host, 'lm.') === 0 && strpos($host, '.', 3) !== false) {
+            return substr($host, 3);
+        }
+
+        if ((strpos($host, 'l.') === 0 || strpos($host, 'm.') === 0) && strpos($host, '.', 2) !== false) {
+            return substr($host, 2);
+        }
+
+        return $host;
+    }
+
+    /**
+     * A group_by of getReferrers() with visitor.referred swapped for its site.
+     *
+     * @param array|string $groupBy
+     * @return array|string
+     */
+    private static function groupBySites($groupBy)
+    {
+        $siteKey = self::siteKeySql();
+
+        if (is_array($groupBy)) {
+            return array_map(function ($field) use ($siteKey) {
+                return $field === 'visitor.referred' ? $siteKey : $field;
+            }, $groupBy);
+        }
+
+        return $groupBy === 'visitor.referred' ? $siteKey : $groupBy;
+    }
+
+    /**
+     * Visitors from one site: the referrer filter matches every host of the site
+     * (facebook.com also matches l.facebook.com), the same rows the Top sites list counts.
+     *
+     * @param Query $query
+     * @param string $referrer
+     * @return void
+     */
+    private function applySiteFilter($query, $referrer)
+    {
+        if (!is_string($referrer) || $referrer === '') {
+            return;
+        }
+
+        $query->whereRaw('AND ' . self::siteKeySql() . ' = %s', [self::siteKey($referrer)]);
     }
 
     public function searchVisitors($args = [])
@@ -1527,7 +1662,8 @@ class VisitorsModel extends BaseModel
             'utm_medium'    => '',
             'utm_campaign'  => '',
             'resource_id'   => '',
-            'resource_type' => ''
+            'resource_type' => '',
+            'group_sites'   => false
         ]);
 
         $filteredArgs = array_filter($args);
@@ -1539,6 +1675,12 @@ class VisitorsModel extends BaseModel
             'source_name'    => 'visitor.source_name',
             'last_counter'   => 'visitor.last_counter'
         ];
+
+        // One row per site: facebook.com, l.facebook.com and https://m.facebook.com/ are one site
+        if (!empty($args['group_sites'])) {
+            $fields['referred'] = self::siteKeySql() . ' AS referred';
+            $args['group_by']   = self::groupBySites($args['group_by']);
+        }
 
         // If joined to other tables, add DISTINCT to count unique visitors
         if (array_intersect(['post_type', 'post_id', 'taxonomy', 'term'], array_keys($filteredArgs))) {
@@ -1620,9 +1762,15 @@ class VisitorsModel extends BaseModel
             'resource_id'    => '',
             'resource_type'  => '',
             'sum_visitors'   => false,
+            'group_sites'    => false,
         ]);
 
         $filteredArgs = array_filter($args);
+
+        // Same rows as getReferrers() with `group_sites`
+        if (!empty($args['group_sites'])) {
+            $args['group_by'] = self::groupBySites($args['group_by']);
+        }
 
         // `sum_visitors` counts the visitors (referrals) behind all rows instead of the rows,
         // the base of the "Share" column: same filters, so the column adds up to 100%.
@@ -1631,7 +1779,9 @@ class VisitorsModel extends BaseModel
                 ? 'COUNT(DISTINCT visitor.ID)'
                 : 'COUNT(visitor.ID)';
         } else {
-            $select = empty($args['group_by']) ? 'COUNT(DISTINCT visitor.referred)' : 'visitor.referred';
+            $select = empty($args['group_by'])
+                ? (!empty($args['group_sites']) ? 'COUNT(DISTINCT ' . self::siteKeySql() . ')' : 'COUNT(DISTINCT visitor.referred)')
+                : 'visitor.referred';
         }
 
         // Use the same filters as getReferrers() so the total matches the list
@@ -1801,6 +1951,43 @@ class VisitorsModel extends BaseModel
     }
 
     /**
+     * Returns the total views (sum of hits) for several users in one query.
+     *
+     * Users without any visitor rows are returned with 0, so every requested ID has a value.
+     * One query per 500 users.
+     *
+     * @param int[] $userIds
+     * @return array<int, int> Map of user ID => total views.
+     */
+    public function getVisitorHitsByUsers($userIds)
+    {
+        $userIds = self::sanitizeIds($userIds);
+
+        if (empty($userIds)) {
+            return [];
+        }
+
+        $totals = array_fill_keys($userIds, 0);
+
+        // Very long lists (999 users per page) are split, so one IN (...) list never gets too big.
+        foreach (array_chunk($userIds, self::BATCH_SIZE) as $chunk) {
+            $rows = Query::select(['visitor.user_id AS user_id', 'SUM(visitor.hits) AS hits'])
+                ->from('visitor')
+                ->where('visitor.user_id', 'IN', $chunk)
+                ->groupBy('visitor.user_id')
+                ->getAll();
+
+            foreach ((array)$rows as $row) {
+                if (isset($totals[intval($row->user_id)])) {
+                    $totals[intval($row->user_id)] = intval($row->hits);
+                }
+            }
+        }
+
+        return $totals;
+    }
+
+    /**
      * Returns the bounce rate as a percentage.
      *
      * A bounce is a visit that viewed only one page. WP Statistics stores one visitor row per
@@ -1921,6 +2108,46 @@ class VisitorsModel extends BaseModel
         return $result ?? 0;
     }
 
+    /**
+     * Visitors whose visit started on the given content, per source channel (visitor.source_channel).
+     * Same join and filters as countEntryPageVisitors(), so the counts add up to the Entrances number.
+     *
+     * @param array $args resource_id, resource_type, query_param, date.
+     * @return array [channel key => visitors], biggest first. Rows without a channel use the key 'unassigned'.
+     */
+    public function countEntryPageVisitorsByChannel($args = [])
+    {
+        $args = $this->parseArgs($args, [
+            'date'          => '',
+            'resource_id'   => '',
+            'resource_type' => '',
+            'query_param'   => ''
+        ]);
+
+        $rows = Query::select(['visitor.source_channel AS channel', 'COUNT(visitor.ID) AS visitors'])
+            ->from('visitor')
+            ->join('pages', ['visitor.first_page', 'pages.page_id'])
+            ->where('pages.id', '=', $args['resource_id'])
+            ->where('pages.type', 'IN', $args['resource_type'])
+            ->where('pages.uri', '=', $args['query_param'])
+            ->whereDate('last_counter', $args['date'])
+            ->groupBy('visitor.source_channel')
+            ->getAll();
+
+        $channels = [];
+        foreach ((array)$rows as $row) {
+            $key            = !empty($row->channel) ? (string)$row->channel : 'unassigned';
+            $channels[$key] = ($channels[$key] ?? 0) + intval($row->visitors);
+        }
+
+        // Biggest first, ties by key, so the order is the same on every database
+        uksort($channels, function ($a, $b) use ($channels) {
+            return $channels[$b] <=> $channels[$a] ?: strcmp($a, $b);
+        });
+
+        return $channels;
+    }
+
     public function getEntryPages($args = [])
     {
         $args = $this->parseArgs($args, [
@@ -1998,10 +2225,11 @@ class VisitorsModel extends BaseModel
      *  @type array        $date          ['from' => 'Y-m-d', 'to' => 'Y-m-d'].
      *  @type array        $resources     Rows with `id`, `uri` and `type` (objects or arrays).
      *  @type array|string $id_types      Optional page types the id rows must have (e.g. post types only).
-     *  @type array        $fields        'visitors' and/or 'bounce_rate'. Both by default.
+     *  @type array        $fields        'visitors', 'bounce_rate' and/or 'exits'. Visitors and bounce rate by default.
      * }
      * @return array Keyed by pageEngagementKey(): ['visitors' => int, 'entrances' => int, 'bounces' => int, 'bounce_rate' => float|null].
-     *               bounce_rate is null when nobody landed on the page.
+     *               bounce_rate is null when nobody landed on the page. With 'exits' asked for, rows that people
+     *               left from also get 'exits' (visitors whose last page was this one).
      */
     public function getPagesEngagement($args = [])
     {
@@ -2118,6 +2346,37 @@ class VisitorsModel extends BaseModel
                 $result[$key]['entrances'] = $entrances;
                 $result[$key]['bounces']   = $bounces;
                 $result[$key]['bounce_rate'] = $entrances > 0 ? round($bounces / $entrances * 100, 1) : null;
+            }
+        }
+
+        if (in_array('exits', (array)$args['fields'], true)) {
+            // Same shape as the landings query, on visitor.last_page
+            $exitsQuery = Query::select([
+                'visitor.last_page',
+                'COUNT(visitor.ID) AS exits',
+            ])
+                ->from('visitor')
+                ->whereDate('visitor.last_counter', $args['date'])
+                ->groupBy('visitor.last_page')
+                ->getQuery();
+
+            $rows = Query::select([
+                'pages.id AS id',
+                "$uriExpr AS match_uri",
+                "$typeExpr AS match_type",
+                'SUM(leaving.exits) AS exits',
+            ])
+                ->fromQuery($exitsQuery, 'leaving')
+                ->join('pages', ['leaving.last_page', 'pages.page_id'])
+                ->whereRaw($condition, $values)
+                ->groupBy(['pages.id', $uriExpr, $typeExpr])
+                ->getAll();
+
+            foreach ((array)$rows as $row) {
+                $key = self::pageEngagementKey($row->id, $row->match_uri, $row->match_type);
+
+                $result[$key]          = $result[$key] ?? $blank();
+                $result[$key]['exits'] = intval($row->exits);
             }
         }
 

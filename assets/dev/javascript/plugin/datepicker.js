@@ -119,6 +119,11 @@ jQuery(document).ready(function () {
             [wps_js._('str_year')]: [
                 normalizeDate(localTime.clone().startOf('year'), validTimezone),
                 normalizeDate(localTime.clone().endOf('year'), validTimezone)
+            ],
+            // Same choice as the Overview widget filters
+            [wps_js._('str_last_year')]: [
+                normalizeDate(localTime.clone().subtract(1, 'year').startOf('year'), validTimezone),
+                normalizeDate(localTime.clone().subtract(1, 'year').endOf('year'), validTimezone)
             ]
         };
 

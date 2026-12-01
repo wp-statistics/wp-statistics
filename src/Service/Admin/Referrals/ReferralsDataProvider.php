@@ -2,12 +2,9 @@
 
 namespace WP_Statistics\Service\Admin\Referrals;
 
-use WP_Statistics\Components\DateRange;
-use WP_STATISTICS\Helper;
 use WP_Statistics\Models\VisitorsModel;
+use WP_Statistics\Models\ChannelComparisonModel;
 use WP_Statistics\Service\Charts\ChartDataProviderFactory;
-use WP_Statistics\Utils\Request;
-use WP_STATISTICS\Visitor;
 
 class ReferralsDataProvider
 {
@@ -37,67 +34,67 @@ class ReferralsDataProvider
         $this->visitorsModel = new VisitorsModel();
     }
 
+    /**
+     * Referrals > Overview: the cards under the chart. Every query is bound to the page range.
+     *
+     * "Visitors from other sites" (the chart) and "Channels" use one rule: a visitor came from another
+     * site or a campaign, not Direct. So the Channels rows add up to the chart total, and Direct is one
+     * line under the table.
+     *
+     * @return array
+     */
     public function getReferralsOverview()
     {
-        // Use cached chart data if available, to prevent additional queries
-        $chartData = $this->getReferralsOverviewChartData();
-
-        $visitors       = $this->visitorsModel->countReferredVisitors();
-        $prevVisitors   = $this->visitorsModel->countReferredVisitors(['date' => DateRange::getPrevPeriod()]);
-
-        $referrer = $this->visitorsModel->getReferrers(['per_page' => 1]);
-        $referrer = $referrer[0]->referred ?? '';
-
-        $browser = $chartData['browser_chart_data']['labels'][0] ?? '';
-        $country = $chartData['countries_chart_data']['labels'][0] ?? '';
-
-        $searchEngine   = isset($chartData['search_engine_chart_data']['data']['datasets'][0]['label']) && $chartData['search_engine_chart_data']['data']['datasets'][0]['slug'] != 'total'
-            ? $chartData['search_engine_chart_data']['data']['datasets'][0]['label']
-            : '';
-
-        $socialMedia    = isset($chartData['social_media_chart_data']['data']['datasets'][0]['label']) && $chartData['social_media_chart_data']['data']['datasets'][0]['slug'] != 'total'
-            ? $chartData['social_media_chart_data']['data']['datasets'][0]['label']
-            : '';
+        $date = $this->args['date'] ?? '';
 
         return [
-            'summary'      => [
-                'visitors'      => [
-                    'value'     => $visitors,
-                    'change'    => Helper::calculatePercentageChange($prevVisitors, $visitors),
-                ],
-                'referrer'      => $referrer,
-                'browser'       => $browser,
-                'country'       => $country,
-                'search_engine' => $searchEngine,
-                'social_media'  => $socialMedia
-            ],
-            // Referred Traffic card: fixed periods (Today ... Total), not the page date range
-            'traffic_summary' => ChartDataProviderFactory::summaryChart(['referred_visitors' => true, 'include_total' => true])->getData(),
-            'visitors'      => $this->visitorsModel->getReferredVisitors(array_merge($this->args, ['per_page' => 5, 'page' => 1, 'order_by' => VisitorsModel::LATEST_ORDER_BY])),
-            'referrers'     => $this->visitorsModel->getReferrers(array_merge($this->args, ['decorate' => true, 'group_by' => ['visitor.referred', 'visitor.source_channel'], 'per_page' => 5, 'page' => 1])),
+            'channels'  => ChannelComparisonModel::buildOverview((new ChannelComparisonModel())->getChannelComparison(['date' => $date])),
+            'top_sites' => $this->getTopSites(),
         ];
     }
 
+    /**
+     * "Top sites" card: the top 5 sites for All, Search and Social. Paid rows (Google Ads, Facebook Ads)
+     * stay apart from the free ones, and l.facebook.com counts as facebook.com.
+     *
+     * @param int $limit
+     * @return array ['all' => rows, 'search' => rows, 'social' => rows]
+     */
+    public function getTopSites($limit = 5)
+    {
+        $groups = [
+            'all'    => '',
+            'search' => ['search', 'paid_search'],
+            'social' => ['social', 'paid_social'],
+        ];
+
+        $result = [];
+        foreach ($groups as $key => $channels) {
+            $result[$key] = $this->visitorsModel->getReferrers([
+                'date'           => $this->args['date'] ?? '',
+                'source_channel' => $channels,
+                'decorate'       => true,
+                'group_sites'    => true,
+                'group_by'       => ['visitor.referred', 'visitor.source_channel'],
+                'per_page'       => $limit,
+                'page'           => 1,
+            ]);
+        }
+
+        return $result;
+    }
+
+    /**
+     * Data of the "Visitors from other sites" chart, read by assets/dev/javascript/pages/referrals.js.
+     *
+     * @return array
+     */
     public function getReferralsOverviewChartData()
     {
         if (!empty($this->overviewChartData)) return $this->overviewChartData;
 
-        $args = array_merge($this->args, ['referred_visitors' => true]);
-
-        $countryData        = ChartDataProviderFactory::countryChart($args)->getData();
-        $browserData        = ChartDataProviderFactory::browserChart($args)->getData();
-        $deviceData         = ChartDataProviderFactory::deviceChart($args)->getData();
-        $trafficData        = ChartDataProviderFactory::trafficChart($args)->getData();
-        $socialMediaData    = ChartDataProviderFactory::socialMediaChart(array_merge($this->args, ['source_channel' => Request::get('source_channel', ['social', 'paid_social'])]))->getData();
-        $searchEngineData   = ChartDataProviderFactory::searchEngineChart(array_merge($this->args, ['source_channel' => Request::get('source_channel', ['search', 'paid_search'])]))->getData();
-
         $this->overviewChartData = [
-            'countries_chart_data'      => $countryData,
-            'browser_chart_data'        => $browserData,
-            'device_chart_data'         => $deviceData,
-            'traffic_chart_data'        => $trafficData,
-            'social_media_chart_data'   => $socialMediaData,
-            'search_engine_chart_data'  => $searchEngineData
+            'traffic_chart_data' => ChartDataProviderFactory::trafficChart(array_merge($this->args, ['referred_visitors' => true]))->getData(),
         ];
 
         return $this->overviewChartData;
@@ -115,11 +112,13 @@ class ReferralsDataProvider
     {
         return [
             'referrers' => $this->visitorsModel->getReferrers(array_merge($this->args, [
-                'decorate' => true,
-                'group_by' => ['visitor.referred', 'visitor.source_channel']
+                'decorate'    => true,
+                'group_sites' => true,
+                'group_by'    => ['visitor.referred', 'visitor.source_channel']
             ])),
             'total'     => $this->visitorsModel->countReferrers(array_merge($this->args, [
-                'group_by' => ['visitor.referred', 'visitor.source_channel']
+                'group_sites' => true,
+                'group_by'    => ['visitor.referred', 'visitor.source_channel']
             ])),
             // Share base: all referrals in the range (every row, not only this page)
             'referrals' => intval($this->visitorsModel->countReferrers(array_merge($this->args, [
@@ -155,13 +154,15 @@ class ReferralsDataProvider
 
         return [
             'referrers' => $this->visitorsModel->getReferrers(array_merge($args, [
-                'decorate' => true,
-                'not_null' => false,
-                'group_by' => self::REFERRER_AND_SOURCE_GROUP
+                'decorate'    => true,
+                'not_null'    => false,
+                'group_sites' => true,
+                'group_by'    => self::REFERRER_AND_SOURCE_GROUP
             ])),
             'total'     => $this->visitorsModel->countReferrers(array_merge($args, [
-                'not_null' => false,
-                'group_by' => self::REFERRER_AND_SOURCE_GROUP
+                'not_null'    => false,
+                'group_sites' => true,
+                'group_by'    => self::REFERRER_AND_SOURCE_GROUP
             ])),
             // Share base: all referrals of these channels, the same total the chart above the table shows
             'referrals' => intval($this->visitorsModel->countReferrers(array_merge($args, [
@@ -179,13 +180,15 @@ class ReferralsDataProvider
 
         return [
             'referrers' => $this->visitorsModel->getReferrers(array_merge($args, [
-                'decorate' => true,
-                'not_null' => false,
-                'group_by' => self::REFERRER_AND_SOURCE_GROUP
+                'decorate'    => true,
+                'not_null'    => false,
+                'group_sites' => true,
+                'group_by'    => self::REFERRER_AND_SOURCE_GROUP
             ])),
             'total'     => $this->visitorsModel->countReferrers(array_merge($args, [
-                'not_null' => false,
-                'group_by' => self::REFERRER_AND_SOURCE_GROUP
+                'not_null'    => false,
+                'group_sites' => true,
+                'group_by'    => self::REFERRER_AND_SOURCE_GROUP
             ])),
             // Share base: all referrals of these channels, the same total the chart above the table shows
             'referrals' => intval($this->visitorsModel->countReferrers(array_merge($args, [

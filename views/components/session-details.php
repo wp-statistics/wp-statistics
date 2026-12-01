@@ -31,7 +31,7 @@ use WP_Statistics\Components\View;
         <span><?php esc_html_e('Referrer', 'wp-statistics'); ?></span>
         <div class="wps-visitor__visitors-detail--link wps-ellipsis-parent">
             <?php if (!empty($visitor->getReferral()->getReferrer())) :
-                View::load("components/objects/external-link", ['url' => $visitor->getReferral()->getReferrer(), 'title' => $visitor->getReferral()->getRawReferrer()]);
+                View::load("components/objects/external-link", ['url' => $visitor->getReferral()->getReferrer(), 'title' => $visitor->getReferral()->getReferrerLabel()]);
             elseif (!empty($visitor->getReferral()->getSourceName())) : ?>
                 <?php // No referrer, but the source is known from the landing URL (for example Microsoft Ads). ?>
                 <span title="<?php echo esc_attr($visitor->getReferral()->getSourceName()) ?>"><?php echo esc_html($visitor->getReferral()->getSourceName()) ?></span>
@@ -112,10 +112,12 @@ use WP_Statistics\Components\View;
 
             if (!empty($page)) :
                 View::load("components/objects/internal-link", [
-                    'url'     => $page['report'],
-                    'title'   => $page['title'],
-                    'tooltip' => $page['query'] ? "?{$page['query']}" : ''
-                ]) ;
+                    'url'   => $page['report'],
+                    'title' => $page['title'],
+                ]);
+                if (!empty($page['query'])) :
+                    View::load('components/objects/campaign-label', ['query' => $page['query'], 'surface' => 'session-details']);
+                endif;
             else :
                 echo Admin_Template::UnknownColumn(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             endif;

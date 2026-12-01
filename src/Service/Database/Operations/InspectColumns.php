@@ -25,6 +25,9 @@ class InspectColumns extends AbstractTableOperation
             $this->inspectStructure();
 
             return $this;
+        } catch (TableUnreadableException $e) {
+            // Keep the type so callers can report a damaged table instead of missing columns.
+            throw $e;
         } catch (\Exception $e) {
             // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal exception, message is not rendered to HTML
             throw new \RuntimeException(
@@ -50,11 +53,16 @@ class InspectColumns extends AbstractTableOperation
             'ARRAY_A'
         );
 
-        if ($columns === null) {
-            // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal exception, message is not rendered to HTML
-            throw new \RuntimeException(
-                sprintf('MySQL Error while fetching columns: %s', $this->wpdb->last_error)
-            );
+        // On a failed query wpdb::get_results() returns an empty array, not null, so an
+        // unreadable table (for example one "marked as crashed") used to look like a
+        // table with no columns. Check the DB error first and never cache a failed read.
+        if (!empty($this->wpdb->last_error)) {
+            throw new TableUnreadableException($this->tableName, $this->wpdb->last_error);
+        }
+
+        if (!is_array($columns) || empty($columns)) {
+            // A real table always has at least one column.
+            throw new TableUnreadableException($this->tableName, 'SHOW COLUMNS returned no columns.');
         }
 
         $this->result[$this->fullName] = $columns;

@@ -1,109 +1,75 @@
 <?php
+/**
+ * Referrals > Overview: five cards, one story.
+ *  1. Visitors from other sites (chart, totals and change)    Core
+ *  2. Channels (Direct as one line under the table)            Core, Goals column from Marketing
+ *  3. Top sites (All / Search / Social)                        Core
+ *  4. Campaigns (top 4; locked card without Marketing)         Marketing
+ *  5. Pages they landed on                                     Data Plus
+ *
+ * The chart and Channels use one rule (another site or a campaign, not Direct), so their totals agree.
+ * Every card follows the date picker.
+ */
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 use WP_Statistics\Components\View;
-use WP_STATISTICS\Helper;
 use WP_STATISTICS\Menus;
 
+// Cards that add-ons print: an empty string when the add-on is off
+$renderAction = function ($hook) {
+    ob_start();
+    do_action($hook);
+    return trim(ob_get_clean());
+};
+
+$campaignsCard = has_action('wp_statistics_referrals_overview_campaigns_widget') ? $renderAction('wp_statistics_referrals_overview_campaigns_widget') : '';
+$pagesCard     = $renderAction('wp_statistics_referrals_overview_entry_pages_widget');
 ?>
 
-<div class="metabox-holder wps-referral-overview wps-google-search">
-    <div class="postbox-container" id="wps-postbox-container-1">
-
+<div class="metabox-holder wps-referral-overview wps-referral-overview--grid">
+    <div class="wps-referral-overview__card wps-referral-overview__card--full">
         <?php
-            $metrics = [
-                // "Referred Visitors" moved to the Referred Traffic card below (with its trend per period)
-                [
-                    'label'      => esc_html__('Top Referrer', 'wp-statistics'),
-                    'link-href'  => !empty($data['summary']['referrer']) ? esc_url($data['summary']['referrer']) : null,
-                    'link-title' => $data['summary']['referrer'] ?? null
-                ],
-                [
-                    'label' => esc_html__('Top Country', 'wp-statistics'),
-                    'value' => $data['summary']['country'] ?? null
-                ],
-                [
-                    'label' => esc_html__('Top Browser', 'wp-statistics'),
-                    'value' => $data['summary']['browser'] ?? null
-                ],
-                [
-                    'label' => esc_html__('Top Search Engine', 'wp-statistics'),
-                    'value' => $data['summary']['search_engine'] ?? null
-                ],
-                [
-                    'label' => esc_html__('Top Social Media', 'wp-statistics'),
-                    'value' => $data['summary']['social_media'] ?? null
-                ]
-            ];
-
-            $metrics = apply_filters('wp_statistics_referrals_overview_glance_metrics', $metrics);
-
-            View::load("components/objects/glance-card", ['metrics' => $metrics]);
-        ?>
-
-        <?php if (!empty($data['traffic_summary'])) : ?>
-            <?php View::load('components/traffic-summary', ['data' => ['summary' => $data['traffic_summary']], 'title' => __('Referred Traffic', 'wp-statistics'), 'tooltip' => __('Visitors who came from another site or a campaign (not Direct), and their views.', 'wp-statistics')]); ?>
-        <?php endif; ?>
-        <div class="wps-card">
-            <?php View::load('components/objects/card-header', ['title' => __('Top Referrers', 'wp-statistics'), 'context' => 'card']); ?>
-            <?php View::load("components/tables/top-referrers", ['data' => $data['referrers']]); ?>
-            <?php View::load('components/objects/card-footer', ['href' => Menus::admin_url('referrals', ['tab' => 'referrers']), 'title' => __('View Referrers', 'wp-statistics')]); ?>
-        </div>
-
-        <?php
-        View::load("components/charts/horizontal-bar", [
-            'title'     => esc_html__('Top Countries', 'wp-statistics'),
-            'unique_id' => 'referral-top-countries'
-        ]);
-
-        View::load("components/charts/horizontal-bar", [
-            'title'     => esc_html__('Top Browsers', 'wp-statistics'),
-            'unique_id' => 'referral-top-browser'
-        ]);
-
-        View::load("components/charts/horizontal-bar", [
-            'title'     => esc_html__('Device Type', 'wp-statistics'),
-            'unique_id' => 'referral-device-type'
+        View::load("components/charts/top-referrer", [
+            'title'         => esc_html__('Visitors from other sites', 'wp-statistics'),
+            'tooltip'       => esc_html__('Visitors who came from another site, a search engine, social media, an AI assistant or a campaign, and their views. Direct visits (typed or bookmarked) are not counted.', 'wp-statistics'),
+            'tools'         => '<span class="wps-channels-compared__versus">' . esc_html__('Not counting Direct visits', 'wp-statistics') . '</span>',
+            'unique_id'     => 'referralVisitorChart',
+            'legend_change' => true,
+            'footer_title'  => esc_html__('See referred visitors', 'wp-statistics'),
+            'footer_link'   => Menus::admin_url('referrals', ['tab' => 'referred-visitors']),
+            'footer_range'  => esc_html__('Want each visit one by one?', 'wp-statistics'),
         ]);
         ?>
     </div>
-    <div class="postbox-container" id="wps-postbox-container-2">
+
+    <div class="wps-referral-overview__card wps-referral-overview__card--full">
+        <?php View::load('components/tables/channels-compared', ['data' => $data['channels'] ?? []]); ?>
+    </div>
+
+    <div class="wps-referral-overview__card">
+        <?php View::load('components/tables/top-sites', ['data' => $data['top_sites'] ?? []]); ?>
+    </div>
+
+    <div class="wps-referral-overview__card">
         <?php
-        View::load("components/charts/top-referrer", [
-            'title'     => esc_html__('Referred Visitors', 'wp-statistics'),
-            'unique_id' => 'referralVisitorChart',
-        ]);
-        ?>
-
-        <?php do_action('wp_statistics_referrals_overview_source_categories_widget'); ?>
-
-        <?php
-        View::load("components/charts/top-referrer", [
-            'title'        => esc_html__('Top Search Engines', 'wp-statistics'),
-            'unique_id'    => 'referral-search-engines-chart',
-            'footer_title' => esc_html__('View Search Engines', 'wp-statistics'),
-            'footer_link'  => Menus::admin_url('referrals', ['tab' => 'search-engines'])
-        ]);
-
-            do_action('wp_statistics_referrals_overview_gsc_widgets');
-
-            View::load("components/charts/top-referrer", [
-                'title'        => esc_html__('Top Social Media', 'wp-statistics'),
-                'unique_id'    => 'referral-social-media-chart',
-                'footer_title' => esc_html__('View Social Media', 'wp-statistics'),
-                'footer_link'  => Menus::admin_url('referrals', ['tab' => 'social-media'])
+        if ($campaignsCard !== '') {
+            echo $campaignsCard; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- printed by the add-on's template
+        } else {
+            View::load('components/lock-sections/locked-card', [
+                'title'   => __('Campaigns', 'wp-statistics'),
+                'text'    => __('See which campaigns (links with UTM tags) bring visitors and goals.', 'wp-statistics'),
+                'addon'   => 'wp-statistics-marketing',
+                'surface' => 'referrals-overview-campaigns',
+                'label'   => __('Unlock with Marketing', 'wp-statistics'),
             ]);
+        }
         ?>
-
-        <?php do_action('wp_statistics_referrals_overview_entry_pages_widget'); ?>
-
-        <div class="wps-card">
-            <?php View::load('components/objects/card-header', ['title' => __('Latest Referrals', 'wp-statistics'), 'context' => 'card']); ?>
-            <?php
-            View::load("components/tables/latest-referrals", ['visitors' => $data['visitors']]);
-            ?>
-            <?php View::load('components/objects/card-footer', ['href' => Menus::admin_url('referrals', ['tab' => 'referred-visitors']), 'title' => __('View Referred Visitors', 'wp-statistics')]); ?>
-        </div>
     </div>
+
+    <?php if ($pagesCard !== '') : ?>
+        <div class="wps-referral-overview__card wps-referral-overview__card--full">
+            <?php echo $pagesCard; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- printed by the add-on's template ?>
+        </div>
+    <?php endif; ?>
 </div>

@@ -114,6 +114,7 @@ class Schedule
         }
 
         add_action('wp_statistics_report_hook', array($this, 'send_report'));
+        add_action('wp_statistics_report_hook', array(__CLASS__, 'alignMonthlyReport'), 99);
         add_action('wp_statistics_licenses_hook', [$this, 'migrateOldLicenses']);
 
         Event::schedule('wp_statistics_check_licenses_status', time(), 'weekly', [$this, 'check_licenses_status']);
@@ -244,6 +245,29 @@ class Schedule
         }
 
         return $schedules;
+    }
+
+    /**
+     * Moves the monthly report back to the 1st of the month.
+     *
+     * WP-Cron repeats the "monthly" schedule every 30 days, so without this the report drifts
+     * (Jan 1, Jan 31, Mar 2, ...). Runs right after a report is sent: when the next report is not
+     * on the 1st (site time zone), it is moved to the 1st of next month at 08:00. Only after a send,
+     * so a report that is already due is never skipped.
+     *
+     * @return void
+     */
+    public static function alignMonthlyReport()
+    {
+        $event = wp_get_scheduled_event('wp_statistics_report_hook');
+
+        if (!$event || $event->schedule !== 'monthly' || wp_date('j', $event->timestamp) === '1') {
+            return;
+        }
+
+        if (wp_unschedule_event($event->timestamp, 'wp_statistics_report_hook')) {
+            wp_schedule_event(self::getSchedules()['monthly']['next_schedule'], 'monthly', 'wp_statistics_report_hook');
+        }
     }
 
     public static function getNextScheduledTime($event)

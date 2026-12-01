@@ -101,7 +101,7 @@ $sortedHeader = function ($label, $isSorted, $hint = '') {
             <?php
             /** @var VisitorDecorator $visitor */
             $referral    = $visitor->getReferral();
-            $refText     = $referral->getRawReferrer() ?: $referral->getSourceNameWithoutReferrer();
+            $refText     = $referral->getReferrerLabel() ?: $referral->getSourceNameWithoutReferrer();
             $channel     = $referral->getSourceChannel();
             $inlineRef   = implode(' · ', array_filter([(string)$refText, (string)$channel], 'strlen'));
             $dateParts   = $dateSource === 'page_view' ? $visitor->getPageViewParts() : $visitor->getLastViewParts();
@@ -120,7 +120,7 @@ $sortedHeader = function ($label, $isSorted, $hint = '') {
                     View::load('components/objects/referrer-link', [
                         'label'       => $channel,
                         'url'         => $referral->getReferrer(),
-                        'title'       => $referral->getRawReferrer(),
+                        'title'       => $referral->getReferrerLabel(),
                         'source_name' => $referral->getSourceNameWithoutReferrer(),
                     ]);
                     ?>

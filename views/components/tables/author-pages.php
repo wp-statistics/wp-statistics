@@ -25,12 +25,12 @@ $order = Request::get('order', 'desc');
                         </th>
                         <th scope="col" class="wps-pd-l wps-col-num">
                             <a href="<?php echo esc_url(Helper::getTableColumnSortUrl('page_views')); ?>" class="sort <?php echo !Request::has('order_by') || Request::compare('order_by', 'page_views') ? esc_attr($order) : '' ?>">
-                                <?php esc_html_e('Author\'s Page Views', 'wp-statistics'); ?>
+                                <?php esc_html_e('Author page views', 'wp-statistics'); ?>
                             </a>
                         </th>
                         <th scope="col" class="wps-pd-l wps-col-num">
                             <a href="<?php echo esc_url(Helper::getTableColumnSortUrl('total_posts')); ?>" class="sort <?php echo Request::compare('order_by', 'total_posts') ? esc_attr($order) : '' ?>">
-                                <?php esc_html_e('Published Contents', 'wp-statistics'); ?>
+                                <?php esc_html_e('Published', 'wp-statistics'); ?>
                             </a>
                         </th>
                     </tr>

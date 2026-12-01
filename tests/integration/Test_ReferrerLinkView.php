@@ -24,7 +24,7 @@ class Test_ReferrerLinkView extends WP_UnitTestCase
         return View::load('components/objects/referrer-link', [
             'label'       => $referral->getSourceChannel(),
             'url'         => $referral->getReferrer(),
-            'title'       => $referral->getRawReferrer(),
+            'title'       => $referral->getReferrerLabel(),
             'source_name' => $referral->getSourceNameWithoutReferrer(),
         ], true);
     }
@@ -64,5 +64,19 @@ class Test_ReferrerLinkView extends WP_UnitTestCase
 
         $this->assertStringNotContainsString('<script>', $html);
         $this->assertStringContainsString('&lt;script&gt;', $html);
+    }
+
+    public function test_full_url_from_older_rows_shows_the_domain()
+    {
+        $html = $this->render('https://l.example-social.com/', 'social', 'Example');
+
+        $this->assertStringContainsString('>l.example-social.com</span>', $html);
+        $this->assertStringNotContainsString('>https://', $html);
+
+        $referral = new ReferralDecorator((object)['referred' => 'https://www.example.org/path?q=1']);
+        $this->assertSame('example.org', $referral->getReferrerLabel());
+
+        $referral = new ReferralDecorator((object)['referred' => 'example.org']);
+        $this->assertSame('example.org', $referral->getReferrerLabel());
     }
 }
