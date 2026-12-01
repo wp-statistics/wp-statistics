@@ -318,6 +318,19 @@ $wps-pill: '.wps-visitor__information--container.wps-visitor-info.wps-visitor-in
     box-sizing: border-box;
   }
 
+  // Switching rows: appear at once where the old card was (is-gliding), then glide to the new row (is-glide).
+  &.is-gliding {
+    transition: none !important;
+  }
+
+  &.is-glide {
+    transition: transform .24s cubic-bezier(.2, .8, .2, 1), opacity 0s, visibility 0s;
+  }
+
+  &.is-swapped > * {
+    animation: wps-visitor-card-swap .16s cubic-bezier(.2, 0, 0, 1);
+  }
+
   svg {
     display: block;
     flex: none;
@@ -660,6 +673,21 @@ $wps-pill: '.wps-visitor__information--container.wps-visitor-info.wps-visitor-in
       --wps-card-dy: 0px;
       transform: none;
     }
+
+    &.is-swapped > * {
+      animation: none;
+    }
+  }
+}
+
+@keyframes wps-visitor-card-swap {
+  from {
+    opacity: .35;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
