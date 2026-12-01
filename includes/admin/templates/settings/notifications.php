@@ -53,7 +53,7 @@ use WP_Statistics\Service\Admin\TrackerDebugger\TrackingHealth;
             <td>
                 <input id="wps_tracking_stopped_alert" type="checkbox" name="wps_tracking_stopped_alert" <?php checked(TrackingHealth::isEnabled()); ?>>
                 <label for="wps_tracking_stopped_alert"><?php esc_html_e('Email me when visits stop being recorded', 'wp-statistics'); ?></label>
-                <p class="description"><?php esc_html_e('Checks once a day. If your site usually gets visitors and none were recorded for more than a day, we send one email to the addresses above, and one more when visits are recorded again.', 'wp-statistics'); ?></p>
+                <p class="description"><?php esc_html_e('Checks once a day. If your site usually gets visitors and none were recorded for more than a day, WP Statistics sends one email to the addresses above, and one more when visits are recorded again.', 'wp-statistics'); ?></p>
             </td>
         </tr>
         </tbody>

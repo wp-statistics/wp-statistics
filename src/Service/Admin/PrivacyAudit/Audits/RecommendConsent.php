@@ -164,7 +164,7 @@ class RecommendConsent extends RecommendedAudit
         $key         = !empty($integration) ? $integration->getKey() : '';
 
         if (self::isRealCookieBannerWithoutService()) {
-            return esc_html__('Real Cookie Banner does not ask visitors about WP Statistics (there is no WP Statistics service, or the banner is off), so every visitor is counted. Your settings do not record personal data, so this is fine.', 'wp-statistics');
+            return esc_html__('Real Cookie Banner does not ask visitors about WP Statistics (there is no WP Statistics service, or the banner is off), so every visitor is counted. Your settings do not record full IP addresses, user agents or user IDs, so this is fine.', 'wp-statistics');
         }
 
         /* translators: %s: consent plugin name, for example "WP Consent API". */
