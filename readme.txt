@@ -119,10 +119,10 @@ WP Statistics supports WordPress Multi-Site/Network installations. In the networ
 == Screenshots ==
 
 1. Overview: Visitors, views, top pages and sources on one screen.
-2. Visitor journey: See where every visit started, where it ended, and who bounced.
+2. Visitor Journey: Every page a visitor saw, the campaign that brought them, and what they clicked.
 3. Traffic Sources: Search, social, AI assistants and paid ads, with matching totals.
-4. Visitor card: Location, browser and device for any visitor. IP hidden when hashed.
-5. Content Analytics: Views, visitors, bounce rate and where readers go next, for every post.
+4. Visitor Card: Location, device and campaign for any visitor. IP hidden when hashed.
+5. Content Analytics: Views, visitors and bounce rate for every post, page and category.
 6. Privacy Audit: Check every privacy setting in one place and fix issues in one click.
 7. Editor panel: A post's views and visitors, right in the block editor.
 8. Author leaderboard: See which writers bring the most readers.
