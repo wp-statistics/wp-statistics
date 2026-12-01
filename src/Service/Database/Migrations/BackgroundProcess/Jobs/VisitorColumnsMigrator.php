@@ -200,7 +200,7 @@ class VisitorColumnsMigrator extends BaseBackgroundProcess
             </div>',
             esc_html__('WP Statistics: Migration Required', 'wp-statistics'),
             __('A data migration is needed for WP Statistics. Click <strong>Start Migration</strong> below to begin.', 'wp-statistics'),
-            __('<strong>Note:</strong> If you leave this page before the migration finishes, the process will pause. You can always return later to resume.', 'wp-statistics'),
+            __('<strong>Note:</strong> The migration runs in the background. You can leave this page and keep using WP Statistics while it finishes.', 'wp-statistics'),
             esc_url($actionUrl),
             esc_html__('Start Migration', 'wp-statistics'),
             'https://wp-statistics.com/resources/database-migration-process-guide/?utm_source=wp-statistics&utm_medium=link&utm_campaign=doc',
