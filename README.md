@@ -29,7 +29,7 @@ See the full [changelog](CHANGELOG.md).
 WP Statistics is privacy-friendly by default. Whether you need consent depends on your country and your settings.
 
 - No cookies: [cookieless tracking](https://wp-statistics.com/resources/counting-unique-visitors-without-cookies/?utm_source=github&utm_medium=link&utm_campaign=doc) of unique visitors
-- No personal data (PII) stored by default, with IP hashing and a random daily salt
+- IP addresses hashed with a random daily salt, and no names or emails collected by default (anything a link puts in the page address, such as a UTM tag, is kept as part of that address)
 - 100% data ownership: everything is created and stored on your own server
 - Export and delete data for GDPR requests
 - Optional Do Not Track (DNT) support
