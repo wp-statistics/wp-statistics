@@ -1,3 +1,6 @@
+Unreleased
+- **Enhancement:** The visitor card glides from row to row instead of fading out and in.
+
 14.17.2 - 2026-12-01
 - **New:** See which campaign brought each visit. Visits with UTM tags get a campaign label.
 - **New:** Redesigned Referrals overview with clear cards, matching totals and a Free / Paid switch.
