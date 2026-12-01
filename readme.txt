@@ -19,8 +19,8 @@ Discover privacy-friendly analytics with [WP Statistics](https://wp-statistics.c
 = Privacy-Friendly by Default (GDPR and Data Privacy) =
 WP Statistics is privacy-friendly by default. Whether you need consent depends on your country and your settings.
 
-* We do not use cookies
-* We do not store personally identifiable information (PII) by default
+* WP Statistics does not use cookies
+* WP Statistics does not collect names or emails by default. A link's UTM tags are saved as they are.
 * 100% data ownership. Data is entirely created and stored on your server
 * Enhance IP Hashing with Random Daily Salt Mechanism
 * Features to export and delete data for GDPR
@@ -119,17 +119,17 @@ WP Statistics supports WordPress Multi-Site/Network installations. In the networ
 == Screenshots ==
 
 1. Overview: Visitors, views, top pages and sources on one screen.
-2. Visitor journey: See where every visit started, where it ended, and who bounced.
-3. Traffic Sources: Search, social, AI assistants like ChatGPT and paid ads, side by side.
-4. Visitor card: Location, browser and device for any visitor. IP hidden when hashed.
-5. Content Analytics: Views, visitors, bounce and exit rate for every post and page.
+2. Visitor Journey: Every page a visitor saw, the campaign that brought them, and what they clicked.
+3. Traffic Sources: Search, social, AI assistants and paid ads, with matching totals.
+4. Visitor Card: Location, device and campaign for any visitor. IP hidden when hashed.
+5. Content Analytics: Views, visitors and bounce rate for every post, page and category.
 6. Privacy Audit: Check every privacy setting in one place and fix issues in one click.
 7. Editor panel: A post's views and visitors, right in the block editor.
 8. Author leaderboard: See which writers bring the most readers.
 9. Geographic: Visitors by country on a map, plus regions and cities.
 10. Devices: Browsers, systems, device types and models, with share bars.
 11. Real-Time Stats: Watch visitors arrive live and see what they read right now.
-12. Campaigns: Visitors and views for every UTM campaign.
+12. Campaigns: See which campaign brought each visit.
 13. Search Console: Google clicks, impressions and search terms next to your stats.
 14. Goals: Set a goal, like a sign-up, and see your conversion rate.
 15. Link Tracker: See which outgoing links people click most.

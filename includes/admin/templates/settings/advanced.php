@@ -495,7 +495,7 @@ add_thickbox();
                     echo sprintf(
                         /* translators: %s: string value */
                         esc_html__(
-                            'Reduce database size and speed up reports. Each night at 00:00 (your WordPress timezone), data older than the period below is aggregated: we keep total Visitors and Views for the whole site and total Views for each page, and delete the detailed rows. This cannot be undone. All-time reports still show Visitors/Views. %s',
+                            'Reduce database size and speed up reports. Each night at 00:00 (your WordPress timezone), data older than the period below is aggregated: WP Statistics keeps total Visitors and Views for the whole site and total Views for each page, and delete the detailed rows. This cannot be undone. All-time reports still show Visitors/Views. %s',
                             'wp-statistics'
                         ),
                         '<a href="' . esc_url( WP_STATISTICS_SITE_URL . '/resources/aggregation-and-data-retention/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings' ) . '" target="_blank">' . esc_html__( 'Learn more in the Aggregation guide', 'wp-statistics' ) . '</a>'

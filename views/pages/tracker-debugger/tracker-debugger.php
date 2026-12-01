@@ -120,7 +120,7 @@ $consentAnonymous   = $consent && $consent->getKey() === 'borlabs_cookie' && $co
                     'svg'         => $trackerIcon,
                     'title'       => __('Tracker.js Not Found', 'wp-statistics'),
                     'description' => __('The tracker.js file is missing or incorrectly placed.', 'wp-statistics'),
-                    'content'     => sprintf('<div class="wps-mb-16 wps-debugger-desc">%1$s</div>%2$s', esc_html__('The tracker.js file is missing or incorrectly placed.', 'wp-statistics'), esc_html__('Oops! We couldn\'t find your tracker.js file. This means it might be missing or the path is incorrect.', 'wp-statistics')),
+                    'content'     => sprintf('<div class="wps-mb-16 wps-debugger-desc">%1$s</div>%2$s', esc_html__('The tracker.js file is missing or incorrectly placed.', 'wp-statistics'), esc_html__('WP Statistics couldn\'t find your tracker.js file. This means it might be missing or the path is incorrect.', 'wp-statistics')),
                     /* translators: %s: string value */
                     'suggestion'  => sprintf(__('Please ensure that the tracker.js file exists in the correct directory. Refer to our <a href="%s" target="_blank" rel="noopener">documentation</a> for guidance.', 'wp-statistics'), esc_url(WP_STATISTICS_SITE_URL . '/resources/troubleshoot-the-tracker/?utm_source=wp-statistics&utm_medium=link&utm_campaign=tracker-debugger')),
                     'status'      => 'danger'
@@ -357,7 +357,7 @@ $consentAnonymous   = $consent && $consent->getKey() === 'borlabs_cookie' && $co
                     'svg'         => $cacheIcon,
                     'title'       => __('No Known Caching Plugins Detected', 'wp-statistics'),
                     'description' => __('No recognized caching plugins were detected.', 'wp-statistics'),
-                    'content'     => sprintf('<div class="wps-mb-16 wps-debugger-desc">%1$s</div>%2$s', esc_html__('No recognized caching plugins were detected.', 'wp-statistics'), esc_html__('We didn\'t detect any known caching plugins. If you\'re using a caching solution that\'s not recognized, it might still affect tracker.js.', 'wp-statistics')),
+                    'content'     => sprintf('<div class="wps-mb-16 wps-debugger-desc">%1$s</div>%2$s', esc_html__('No recognized caching plugins were detected.', 'wp-statistics'), esc_html__('WP Statistics didn\'t detect any known caching plugins. If you\'re using a caching solution that\'s not recognized, it might still affect tracker.js.', 'wp-statistics')),
                     'suggestion'  => __('Review your caching settings and consult our Caching guide for more information.', 'wp-statistics'),
                     'status'      => 'success'
                 ];
@@ -376,10 +376,10 @@ $consentAnonymous   = $consent && $consent->getKey() === 'borlabs_cookie' && $co
                     $cacheData = [
                         'svg'         => $cacheIcon,
                         'title'       => __('Caching Plugins Detected', 'wp-statistics'),
-                        'description' => __('We have detected the following caching plugin(s) active on your site:', 'wp-statistics'),
+                        'description' => __('WP Statistics detected the following caching plugin(s) on your site:', 'wp-statistics'),
                         'content'     => sprintf(
                             '<div class="wps-mb-16 wps-debugger-desc">%1$s</div>%2$s<div>%3$s</div>',
-                            esc_html__('We have detected the following caching plugin(s) active on your site:', 'wp-statistics'),
+                            esc_html__('WP Statistics detected the following caching plugin(s) on your site:', 'wp-statistics'),
                             $filterListsHtml,
                             esc_html__('Caching may interfere with tracker.js loading properly.', 'wp-statistics')
                         ),
