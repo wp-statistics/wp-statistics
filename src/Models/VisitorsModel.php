@@ -1083,7 +1083,9 @@ class VisitorsModel extends BaseModel
      */
     public static function siteKeySql($column = 'visitor.referred')
     {
-        $host = "LOWER(TRIM(TRAILING '/' FROM REPLACE(REPLACE(REPLACE({$column}, 'https://', ''), 'http://', ''), 'www.', '')))";
+        $bare = "LOWER(TRIM(TRAILING '/' FROM REPLACE(REPLACE({$column}, 'https://', ''), 'http://', '')))";
+        // "www." only as a prefix, so awww.example.com stays its own site.
+        $host = "(CASE WHEN LEFT({$bare}, 4) = 'www.' THEN SUBSTRING({$bare}, 5) ELSE {$bare} END)";
 
         return "(CASE"
             . " WHEN LEFT({$host}, 3) = 'lm.' AND LOCATE('.', {$host}, 4) > 0 THEN SUBSTRING({$host}, 4)"
@@ -1100,7 +1102,10 @@ class VisitorsModel extends BaseModel
     public static function siteKey($referrer)
     {
         $host = strtolower(trim((string)$referrer));
-        $host = rtrim(str_replace(['https://', 'http://', 'www.'], '', $host), '/');
+        $host = rtrim(str_replace(['https://', 'http://'], '', $host), '/');
+        if (strpos($host, 'www.') === 0) {
+            $host = substr($host, 4);
+        }
 
         if (strpos($host, 'lm.') === 0 && strpos($host, '.', 3) !== false) {
             return substr($host, 3);

@@ -82,11 +82,6 @@ class Schedule
             }
         }
 
-        // Keep the monthly report on the 1st of the month (see alignMonthlyReport()).
-        if ($timeReports === 'monthly') {
-            self::alignMonthlyReport();
-        }
-
         // Schedule license migration
         if (!wp_next_scheduled('wp_statistics_licenses_hook') && !LicenseMigration::hasLicensesAlreadyMigrated()) {
             wp_schedule_event(time(), 'daily', 'wp_statistics_licenses_hook');
@@ -256,8 +251,9 @@ class Schedule
      * Moves the monthly report back to the 1st of the month.
      *
      * WP-Cron repeats the "monthly" schedule every 30 days, so without this the report drifts
-     * (Jan 1, Jan 31, Mar 2, ...). When the next report is not on the 1st (site time zone),
-     * it is moved to the 1st of next month at 08:00.
+     * (Jan 1, Jan 31, Mar 2, ...). Runs right after a report is sent: when the next report is not
+     * on the 1st (site time zone), it is moved to the 1st of next month at 08:00. Only after a send,
+     * so a report that is already due is never skipped.
      *
      * @return void
      */

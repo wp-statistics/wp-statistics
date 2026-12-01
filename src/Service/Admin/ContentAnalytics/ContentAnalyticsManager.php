@@ -97,7 +97,7 @@ class ContentAnalyticsManager
 
         $data = (new ViewsModel())->getNextPages([
             'resource_id'   => intval($postId),
-            'resource_type' => Helper::getPostTypes(),
+            'resource_type' => Helper::get_updated_list_post_type(),
             'per_page'      => $unlocked ? 10 : 3,
         ]);
 
