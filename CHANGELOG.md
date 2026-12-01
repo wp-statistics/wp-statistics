@@ -1,18 +1,14 @@
-Unreleased
-- **Enhancement:** Campaign label on visits, with all UTM tags on hover. Visits with UTM tags but no campaign name show source / medium, and other link tags get a grey label instead of the ⓘ.
-- **Enhancement:** Simpler Referrals overview with matching totals, and a Free / Paid switch on Search Engines and Social Media.
-- **Enhancement:** Clearer single visitor page and visitor tables (Visitor column first, easier to read IP or hash).
-- **Enhancement:** New cards on the post report: channels, where readers go next, campaigns (Marketing), clicks and downloads (Data Plus).
-- **Enhancement:** Cleaner Page Insights: Newly published, 404 sources, Entrances and Exit Rate on Top Pages.
-- **Enhancement:** Changes compare with the previous period, and the date picker has "Last year".
-- **Enhancement:** The REST API add-on is now called "API & MCP".
-- **Enhancement:** The add-on install step shows which add-ons will be updated.
-- **Fix:** The Users and Posts list Views columns no longer slow down big sites, and a user's Views number opens that user's visits (#1275).
-- **Fix:** The schema repair tool repairs a damaged (crashed) table instead of listing its columns as missing, and clears the issue list once done (#1276).
-- **Fix:** Matching numbers across reports, aligned page headers, and long date ranges no longer freeze charts.
-- **Fix:** No duplicate or unrelated notices on the License and Add-ons screens.
+14.17.2 - 2026-12-01
+- **Enhancement:** Campaign label on visits with UTM tags.
+- **Enhancement:** Simpler Referrals overview and visitor pages.
+- **Enhancement:** More cards on the post report and Page Insights.
+- **Enhancement:** "Last year" in the date picker.
+- **Fix:** Faster Views columns in the Users and Posts lists on big sites.
+- **Fix:** The schema repair tool now fixes crashed tables.
+- **Fix:** The monthly email report always goes out on the 1st.
+- **Fix:** Wrong country names for Anguilla and Bonaire.
 - **Fix:** Updating no longer turns on the "visits stopped" email alert.
-- **Fix:** No PHP 8.4 deprecation notices from bundled libraries.
+- **Fix:** No more PHP 8.4 deprecation notices.
 
 14.17.1 - 2026-11-27
 - **Fix:** Updating no longer switches Consent Plugin Integration to WP Consent API by itself, which stopped counting visitors who do not accept the cookie banner. The one-time switch now only runs when updating from versions before 14.14.

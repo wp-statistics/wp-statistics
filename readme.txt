@@ -4,7 +4,7 @@ Donate link: https://wp-statistics.com/donate/
 Tags: analytics, google analytics, gdpr, stats, cookieless
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 14.17.1
+Stable tag: 14.17.2
 Requires PHP: 7.4
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -145,6 +145,18 @@ WP Statistics supports WordPress Multi-Site/Network installations. In the networ
 25. Optimization: Clean old data and keep your database small.
 
 == Changelog ==
+= 14.17.2 - 2026-12-01 =
+- **Enhancement:** Campaign label on visits with UTM tags.
+- **Enhancement:** Simpler Referrals overview and visitor pages.
+- **Enhancement:** More cards on the post report and Page Insights.
+- **Enhancement:** "Last year" in the date picker.
+- **Fix:** Faster Views columns in the Users and Posts lists on big sites.
+- **Fix:** The schema repair tool now fixes crashed tables.
+- **Fix:** The monthly email report always goes out on the 1st.
+- **Fix:** Wrong country names for Anguilla and Bonaire.
+- **Fix:** Updating no longer turns on the "visits stopped" email alert.
+- **Fix:** No more PHP 8.4 deprecation notices.
+
 = 14.17.1 - 2026-11-27 =
 - **Enhancement:** Improved the visitor card: the IP, hash or user name is back on each row, and clicking it opens the visitor's journey.
 - **Enhancement:** A notice when your cookie banner stops visitors from being counted, with a one-click fix.
