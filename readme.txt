@@ -19,8 +19,8 @@ Discover privacy-friendly analytics with [WP Statistics](https://wp-statistics.c
 = Privacy-Friendly by Default (GDPR and Data Privacy) =
 WP Statistics is privacy-friendly by default. Whether you need consent depends on your country and your settings.
 
-* We do not use cookies
-* We do not store personally identifiable information (PII) by default
+* WP Statistics does not use cookies
+* WP Statistics does not collect names or emails by default. A link's UTM tags are saved as they are.
 * 100% data ownership. Data is entirely created and stored on your server
 * Enhance IP Hashing with Random Daily Salt Mechanism
 * Features to export and delete data for GDPR
