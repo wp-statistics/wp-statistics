@@ -30,7 +30,7 @@ class HitColumnHandler
     /**
      * How long a page of post counts is kept, in seconds.
      */
-    const HIT_COUNT_CACHE_TTL = 12 * HOUR_IN_SECONDS;
+    const HIT_COUNT_CACHE_TTL = 15 * MINUTE_IN_SECONDS;
 
     /**
      * Counts of the posts on the current list page, loaded together.
@@ -352,7 +352,7 @@ class HitColumnHandler
     /**
      * Returns a post's count, loading every post on the current list page with it.
      *
-     * The posts are split into groups of 500; each group is one query and one 12-hour transient,
+     * The posts are split into groups of 500; each group is one query and one 15-minute transient,
      * so a page of 20 posts costs one query on a cold cache and none on a warm one.
      *
      * @param int $postId
@@ -383,7 +383,7 @@ class HitColumnHandler
     }
 
     /**
-     * Loads the counts of a group of posts, from the 12-hour transient or with one query.
+     * Loads the counts of a group of posts, from the 15-minute transient or with one query.
      *
      * @param int[] $postIds
      * @param array $hitArgs

@@ -144,11 +144,20 @@ class ViewsModel extends BaseModel
             }
         }
 
-        // Same condition as HistoricalModel::getViews(): historical views only count without a date filter flag.
+        // Same rule as HistoricalModel::getViews(): historical views count with the historical/ignore_date flag,
+        // or for a post whose range covers its whole life up to today (isPostInAllTimeRange).
         if (!empty($args['historical']) || !empty($args['ignore_date'])) {
+            $withHistory = $postIds;
+        } else {
+            $withHistory = array_values(array_filter($postIds, function ($postId) use ($args) {
+                return $this->historicalModel->isPostInAllTimeRange(['resource_id' => $postId, 'date' => $args['date']]);
+            }));
+        }
+
+        if (!empty($withHistory)) {
             $uris = is_array($args['uris']) ? $args['uris'] : [];
 
-            foreach ($this->historicalModel->getViewsByPosts($postIds, $uris) as $postId => $views) {
+            foreach ($this->historicalModel->getViewsByPosts($withHistory, $uris) as $postId => $views) {
                 $totals[$postId] += intval($views);
             }
         }

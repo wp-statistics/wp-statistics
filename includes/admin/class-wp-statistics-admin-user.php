@@ -96,7 +96,7 @@ class Admin_User
     }
 
     /**
-     * Loads the total views of a group of users: from one 12-hour transient for the whole group,
+     * Loads the total views of a group of users: from one 15-minute transient for the whole group,
      * or with one query that is then cached.
      *
      * One transient per group (not per user) keeps wp_options small and needs one cache read per page.
@@ -122,7 +122,7 @@ class Admin_User
             if (!is_array($views)) {
                 $visitorsModel = new VisitorsModel();
                 $views         = $visitorsModel->getVisitorHitsByUsers($chunk);
-                $this->setCachedResult($cacheInput, $views, 12 * HOUR_IN_SECONDS);
+                $this->setCachedResult($cacheInput, $views, 15 * MINUTE_IN_SECONDS);
             }
 
             foreach ($views as $id => $count) {
