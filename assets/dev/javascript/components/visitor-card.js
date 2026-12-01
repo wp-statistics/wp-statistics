@@ -5,6 +5,12 @@
  * - The pill (ul[data-wps-visitor-card], role="button") is the trigger; its card is the next sibling.
  * - Hover opens after 250 ms and closes 150 ms after the mouse leaves both pill and card; moving to
  *   another row switches at once. Keyboard focus opens it too.
+ * - Switching rows never fades out and in: the new card appears where the old one was and glides to
+ *   its row (GLIDE_MS), and its content lifts in softly. When the card changes side (a pill near the
+ *   edge), in the bottom sheet, or with reduced motion, it switches in place without the glide.
+ * - Moving between pills crosses the gaps between rows: while the mouse is still in the same list the
+ *   card waits TRAVEL_DELAY before closing, and a pill entered within WARM_MS of a close opens at once,
+ *   gliding from where the last card stood. So moving down the list never blinks.
  * - Click, tap or Enter on the pill opens the visitor's journey page (data-wps-visitor-url); Ctrl/Cmd
  *   or middle click opens it in a new tab. Touch never opens the card, so phones go straight to the page.
  *   Space pins the card for keyboard users (close button shows). Esc, outside click and the close button
@@ -19,7 +25,7 @@
  * window.wpsVisitorCard.position() is the pure placement helper (tests/javascript).
  */
 (function (root) {
-    var OPEN_DELAY = 250, CLOSE_DELAY = 150, CLOSE_MS = 100, GAP = 8, MARGIN = 8, SHEET_BELOW = 480, STACK_BELOW = 330;
+    var OPEN_DELAY = 250, CLOSE_DELAY = 150, TRAVEL_DELAY = 400, WARM_MS = 600, CLOSE_MS = 100, GLIDE_MS = 240, GAP = 8, MARGIN = 8, SHEET_BELOW = 480, STACK_BELOW = 330;
 
     /**
      * Where to put the card.
@@ -74,7 +80,7 @@
     }
 
     var api = {
-        position: position, OPEN_DELAY: OPEN_DELAY, CLOSE_DELAY: CLOSE_DELAY, CLOSE_MS: CLOSE_MS,
+        position: position, OPEN_DELAY: OPEN_DELAY, CLOSE_DELAY: CLOSE_DELAY, TRAVEL_DELAY: TRAVEL_DELAY, WARM_MS: WARM_MS, CLOSE_MS: CLOSE_MS, GLIDE_MS: GLIDE_MS,
         SHEET_BELOW: SHEET_BELOW, STACK_BELOW: STACK_BELOW
     };
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -86,6 +92,7 @@
     var TRIGGER = '[data-wps-visitor-card]';
     var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
     var open = null, closing = null, showTimer = 0, hideTimer = 0, watchTimer = 0, lastPointer = 'mouse';
+    var lastClosed = null; // {at, left, top, side} of the card that closed last, for the warm reopen
     var refocusing = false; // focus moved back to a pill by a close: do not reopen its card
     var bodyPad = null; // body padding-bottom before a bottom sheet added room under the last rows
     var cards = typeof WeakMap !== 'undefined' ? new WeakMap() : null;
@@ -172,6 +179,37 @@
         bodyPad = null;
     }
 
+    function reduceMotion() {
+        try {
+            return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        } catch (e) {
+            return false;
+        }
+    }
+
+    var glideTimer = 0;
+
+    // Show the new card where the old one stood, then let it glide to its own place.
+    function glide(card, from) {
+        clearTimeout(glideTimer);
+        card.classList.remove('is-glide', 'is-swapped');
+        card.classList.add('is-gliding'); // no transition: appear at once, no fade
+        var dx = 0, dy = 0;
+        if (!reduceMotion() && from.side === card.getAttribute('data-side')) {
+            dx = from.left - (parseFloat(card.style.left) || 0);
+            dy = from.top - (parseFloat(card.style.top) || 0);
+        }
+        card.style.transform = dx || dy ? 'translate(' + dx + 'px,' + dy + 'px)' : '';
+        card.classList.add('is-visible');
+        void card.offsetWidth;
+        card.classList.remove('is-gliding');
+        if (!reduceMotion()) card.classList.add('is-glide', 'is-swapped');
+        card.style.transform = '';
+        glideTimer = setTimeout(function () {
+            card.classList.remove('is-glide', 'is-swapped');
+        }, GLIDE_MS + 40);
+    }
+
     function setPinned(on) {
         if (open) open.card.classList.toggle('is-pinned', !!on);
     }
@@ -183,6 +221,15 @@
             if (pin) setPinned(true);
             return;
         }
+        // Switching from an open card (not the bottom sheet): remember where it stands, glide from there.
+        var from = null;
+        if (open && !isSheet() && open.card.classList.contains('is-visible')) {
+            var was = open.card.getBoundingClientRect();
+            from = {left: was.left, top: was.top, side: open.card.getAttribute('data-side')};
+        } else if (!open && isWarm() && !isSheet()) {
+            from = lastClosed;
+        }
+        lastClosed = null;
         hideNow(true);
 
         var card = cardFor(trigger);
@@ -210,8 +257,12 @@
         if (isRtl(trigger)) card.setAttribute('dir', 'rtl'); else card.removeAttribute('dir');
         card.classList.toggle('is-pinned', !!pin);
         place(); // measured while visibility:hidden: no jump
-        void card.offsetWidth;
-        card.classList.add('is-visible');
+        if (from && !card.classList.contains('wps-visitor-card--sheet')) {
+            glide(card, from);
+        } else {
+            void card.offsetWidth;
+            card.classList.add('is-visible');
+        }
         trigger.setAttribute('aria-expanded', 'true');
         trigger.classList.add('is-open');
 
@@ -230,7 +281,8 @@
         c.card.hidden = true;
         c.card.style.display = 'none';
         c.card.style.maxHeight = '';
-        c.card.classList.remove('wps-visitor-card--sheet', 'wps-visitor-card--stack', 'is-pinned');
+        c.card.classList.remove('wps-visitor-card--sheet', 'wps-visitor-card--stack', 'is-pinned', 'is-glide', 'is-gliding', 'is-swapped');
+        c.card.style.transform = '';
         if (c.trigger.isConnected && c.home && c.home.isConnected) {
             c.home.insertBefore(c.card, c.next && c.next.parentNode === c.home ? c.next : null);
         } else if (c.card.parentNode) {
@@ -268,9 +320,25 @@
         quietFocus(trigger);
     }
 
-    function hideSoon() {
+    function hideSoon(delay) {
         clearTimeout(hideTimer);
-        hideTimer = setTimeout(function () { hideNow(); }, CLOSE_DELAY);
+        hideTimer = setTimeout(function () {
+            // Closed by the mouse leaving: remember where it stood for a warm reopen (not after Esc or a click).
+            if (open && open.card.classList.contains('is-visible') && !open.card.classList.contains('wps-visitor-card--sheet')) {
+                var r = open.card.getBoundingClientRect();
+                lastClosed = {at: Date.now(), left: r.left, top: r.top, side: open.card.getAttribute('data-side')};
+            }
+            hideNow();
+        }, delay || CLOSE_DELAY);
+    }
+
+    function isWarm() {
+        return !!(lastClosed && Date.now() - lastClosed.at < WARM_MS);
+    }
+
+    // The list a pill sits in (table body, card list): moving inside it is travel to the next pill.
+    function listOf(el) {
+        return el && el.closest ? el.closest('tbody, table, ul.wps-visitors-list, .wps-card, .postbox') : null;
     }
 
     function inOpen(el) {
@@ -354,6 +422,10 @@
             if (!pinned()) show(trigger); // one already open on hover: switch rows at once
             return;
         }
+        if (isWarm()) {
+            show(trigger); // closed a moment ago while moving down the list: no second wait
+            return;
+        }
         showTimer = setTimeout(function () { show(trigger); }, OPEN_DELAY);
     });
 
@@ -362,7 +434,9 @@
         if (!e.target.closest || !e.target.closest(TRIGGER + ', .wps-visitor-card')) return;
         if (inOpen(e.relatedTarget)) return;
         clearTimeout(showTimer);
-        if (open && !pinned()) hideSoon();
+        if (!open || pinned()) return;
+        var list = listOf(open.trigger);
+        hideSoon(list && e.relatedTarget && list.contains(e.relatedTarget) ? TRAVEL_DELAY : CLOSE_DELAY);
     });
 
     document.addEventListener('focusin', function (e) {
