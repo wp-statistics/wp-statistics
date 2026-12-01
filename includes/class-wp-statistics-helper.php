@@ -1765,7 +1765,10 @@ class Helper
                 . esc_html($label)
                 . ' <img src="' . $arrow_url . '" width="6.67" height="10.91" style="margin-' . $text_align . ':6px" alt=""></a>';
 
-            return esc_html($text) . ' <div style="margin-top: 16px">' . ($lead !== '' ? esc_html($lead) . ' ' : '') . $link . '</div>';
+            // The lead is a full sentence with a %s placeholder for the link, so translations can reorder it.
+            $lead = $lead !== '' ? sprintf(esc_html($lead), $link) : $link;
+
+            return esc_html($text) . ' <div style="margin-top: 16px">' . $lead . '</div>';
         };
 
         $tips = [
@@ -1775,7 +1778,8 @@ class Helper
                     __('For maximum accuracy, enable the cache compatibility mode on your website and check your filtering settings. By following these steps, traffic data becomes more accurate.', 'wp-statistics'),
                     'resources/enhancing-data-accuracy/?utm_source=wp-statistics&utm_medium=email&utm_campaign=tips',
                     __('Enhancing Data Accuracy', 'wp-statistics'),
-                    __('For more details, read', 'wp-statistics')
+                    /* translators: %s: link to the resource, for example "Enhancing Data Accuracy". */
+                    __('For more details, read %s', 'wp-statistics')
                 ),
             ],
             [
@@ -1784,7 +1788,8 @@ class Helper
                     __('For maximum accuracy, enable the cache compatibility mode on your website and check your filtering settings. By following these steps, traffic data becomes more accurate.', 'wp-statistics'),
                     'resources/enhancing-data-accuracy/?utm_source=wp-statistics&utm_medium=email&utm_campaign=tips',
                     __('Enhancing Data Accuracy', 'wp-statistics'),
-                    __('For more details, read', 'wp-statistics')
+                    /* translators: %s: link to the resource, for example "Enhancing Data Accuracy". */
+                    __('For more details, read %s', 'wp-statistics')
                 ),
             ],
             [
@@ -1797,7 +1802,8 @@ class Helper
                     __('To ensure that your website complies with the latest privacy standards, use the Privacy Audit feature in WP Statistics. It provides actionable recommendations for improving your privacy compliance by assessing your WP Statistics\' current settings.', 'wp-statistics'),
                     'resources/privacy-audit/?utm_source=wp-statistics&utm_medium=email&utm_campaign=privacy',
                     __('Privacy Audit Guide', 'wp-statistics'),
-                    __('For more information, refer to our', 'wp-statistics')
+                    /* translators: %s: link to the resource, for example "Privacy Audit Guide". */
+                    __('For more information, refer to our %s', 'wp-statistics')
                 ),
             ],
             [
@@ -1806,7 +1812,8 @@ class Helper
                     __('If you record PII data with WP Statistics, use WordPress data export and erasure features to manage this information. This ensures compliance with privacy regulations like GDPR.', 'wp-statistics'),
                     'resources/compliant-with-wordpress-data-export-and-erasure/?utm_source=wp-statistics&utm_medium=email&utm_campaign=tips',
                     __('Data Export and Erasure Guide', 'wp-statistics'),
-                    __('For more details, see our', 'wp-statistics')
+                    /* translators: %s: link to the resource, for example "Data Export and Erasure Guide". */
+                    __('For more details, see our %s', 'wp-statistics')
                 ),
             ],
             [
