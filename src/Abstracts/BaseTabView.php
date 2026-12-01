@@ -5,11 +5,19 @@ namespace WP_Statistics\Abstracts;
 use WP_Statistics\Exception\SystemErrorException;
 use WP_Statistics\Utils\Request;
 
+/**
+ * Base class for views that are split into tabs.
+ */
 abstract class BaseTabView extends BaseView
 {
     protected $defaultTab;
     protected $tabs;
 
+    /**
+     * Checks that the requested tab exists for this page.
+     *
+     * @throws SystemErrorException If there is no valid tab at all.
+     */
     public function __construct()
     {
         // An unknown tab (an old link, or a tab that is off right now, such as Logged-in Users while user
