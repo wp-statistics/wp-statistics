@@ -119,7 +119,7 @@ $consentWarning          = IntegrationHelper::getConfigurationWarning();
                 </th>
 
                 <td>
-                    <select id="consent_integration" name="wps_consent_integration" <?php disabled(IntegrationHelper::isIntegrationActive('borlabs_cookie')) ?>>
+                    <select id="consent_integration" name="wps_consent_integration" <?php disabled(IntegrationHelper::isIntegrationActive('borlabs_cookie') && IntegrationHelper::getIntegration('borlabs_cookie')->isServiceInstalled()) ?>>
                         <option value="" <?php selected($consentIntegration, ''); ?>><?php esc_html_e('None', 'wp-statistics'); ?></option>
 
                         <?php foreach (IntegrationHelper::getAllIntegrations() as $integration) :
