@@ -32,7 +32,11 @@ class View
                 $viewPath = "$baseDir/views/$view.php";
 
                 if (!file_exists($viewPath)) {
-                    throw new SystemErrorException(esc_html__("View file not found: {$viewPath}", 'wp-statistics'));
+                    throw new SystemErrorException(sprintf(
+                        /* translators: %s: view file path. */
+                        esc_html__('View file not found: %s', 'wp-statistics'),
+                        esc_html($viewPath)
+                    ));
                 }
 
                 // The resolved file must stay inside the views directory (blocks "../" path traversal).

@@ -40,12 +40,14 @@ $settings = isset($settings) ? (array)$settings : [];
     <div class="wps-audit-card__suggestion-head"><?php echo esc_html__('Need Help?', 'wp-statistics') ?></div>
     <div class="wps-audit-card__suggestion-text">
         <?php
+        echo '<p>';
         printf(
-            /* translators: %1$s: string value, %2$s: string value */
-            __('<p>Read the %1$s, or see the list of %2$s.</p>', 'wp-statistics'),
+            /* translators: %1$s: link to the consent integration guide, %2$s: link to the supported consent plugins. */
+            wp_kses_post(__('Read the %1$s, or see the list of %2$s.', 'wp-statistics')),
             '<a target="_blank" href="' . esc_url(WP_STATISTICS_SITE_URL . '/resources/integrating-wp-statistics-with-consent-management-plugins/?utm_source=wp-statistics&utm_medium=link&utm_campaign=privacy') . '">' . __('consent integration guide', 'wp-statistics') . '</a>',
             '<a target="_blank" href="' . esc_url(WP_STATISTICS_SITE_URL . '/resources/compatible-consent-plugins-with-wp-statistics/?utm_source=wp-statistics&utm_medium=link&utm_campaign=privacy') . '">' . __('supported consent plugins', 'wp-statistics') . '</a>'
         );
+        echo '</p>';
         ?>
     </div>
 </div>
