@@ -1766,7 +1766,12 @@ class Helper
                 . ' <img src="' . $arrow_url . '" width="6.67" height="10.91" style="margin-' . $text_align . ':6px" alt=""></a>';
 
             // The lead is a full sentence with a %s placeholder for the link, so translations can reorder it.
-            $lead = $lead !== '' ? sprintf(esc_html($lead), $link) : $link;
+            // str_replace instead of sprintf: a translation with a stray % or a missing %s must not break the email.
+            if ($lead !== '' && strpos($lead, '%s') !== false) {
+                $lead = str_replace('%s', $link, esc_html($lead));
+            } else {
+                $lead = $link;
+            }
 
             return esc_html($text) . ' <div style="margin-top: 16px">' . $lead . '</div>';
         };
