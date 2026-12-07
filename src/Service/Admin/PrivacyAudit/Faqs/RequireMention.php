@@ -17,7 +17,7 @@ class RequireMention extends AbstractFaq
                 'title'   => $title,
                 'icon'    => $icon,
                 'summary' => esc_html__('Mentioning Not Strictly Necessary', 'wp-statistics'),
-                'notes'   => '<p>' . esc_html__('With your current settings, WP Statistics does not record personal data, so you do not have to mention it. Mentioning it anyway tells visitors which analytics tool your site uses.', 'wp-statistics') . '</p>'
+                'notes'   => '<p>' . esc_html__('With your current settings, WP Statistics does not record full IP addresses, user agents or user IDs, so you may not have to mention it. Mentioning it anyway tells visitors which analytics tool your site uses.', 'wp-statistics') . '</p>'
             ],
             'warning' => [
                 'status'  => $status,

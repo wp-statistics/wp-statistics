@@ -48,12 +48,12 @@ class Privacy
 
         if (RequireConsent::getStatus() == 'success') {
             $content .= '<p>' .
-                __('We do <b>not</b> collect or store any information that can identify you personally. This means:', 'wp-statistics') .
+                __('Our statistics do <b>not</b> include your name, email or full IP address. This means:', 'wp-statistics') .
                 '</p>' .
                 '<ul>' .
                 '<li>' . __('<b>No Cookies</b>: We do not set tracking cookies or similar identifiers in your browser.', 'wp-statistics') . '</li>' .
                 '<li>' . __('<b>Anonymized IP</b>: Your IP address is anonymized and securely processed (e.g., hashed) so it can’t be reversed to identify you.', 'wp-statistics') . '</li>' .
-                '<li>' . __('<b>Aggregated Statistics</b>: We only track general activity like page views or country of access.', 'wp-statistics') . '</li>' .
+                '<li>' . __('<b>Visit details</b>: For each visit we record the pages viewed, the referring website, browser, operating system, device type and approximate location (country, region, city). Page addresses are kept with their campaign tags (utm_) and site search terms.', 'wp-statistics') . '</li>' .
                 '<li>' . __('<b>Local Storage</b>: All data is stored locally on our server; we never share it with third parties.', 'wp-statistics') . '</li>' .
                 '</ul>';
         }

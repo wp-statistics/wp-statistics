@@ -121,7 +121,7 @@ class settings_page extends Singleton
 
             if (self::$redirectAfterSave) {
                 // Redirect User To Save Setting
-                wp_redirect(add_query_arg(array(
+                wp_safe_redirect(add_query_arg(array(
                     'save_setting' => 'yes',
                     'tab'          => $tab,
                 ), Menus::admin_url('settings')));
@@ -494,7 +494,7 @@ class settings_page extends Singleton
                 self::reset_option();
             }
 
-            wp_redirect(add_query_arg(array('reset_settings' => 'yes'), Menus::admin_url('settings')));
+            wp_safe_redirect(add_query_arg(array('reset_settings' => 'yes'), Menus::admin_url('settings')));
             exit;
         }
     }

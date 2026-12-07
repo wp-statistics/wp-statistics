@@ -567,7 +567,7 @@ class Pages
 
         // Get List Of Pages
         $list   = array();
-        $result = $wpdb->get_results($sql . " LIMIT " . ($args['paged'] - 1) * $args['per_page'] . "," . $args['per_page']); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+        $result = $wpdb->get_results($sql . $wpdb->prepare(' LIMIT %d, %d', max(0, ((int) $args['paged'] - 1) * (int) $args['per_page']), max(1, (int) $args['per_page']))); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- $sql is built from prepared fragments and table names; LIMIT is prepared.
 
         foreach ($result as $item) {
             // Lookup the post title.

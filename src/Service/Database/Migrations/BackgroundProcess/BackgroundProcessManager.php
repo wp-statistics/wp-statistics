@@ -545,7 +545,7 @@ class BackgroundProcessManager extends BaseMigrationManager
             $adminUrlargs['tab'] = $tab;
         }
 
-        wp_redirect(Menus::admin_url($redirect, $adminUrlargs));
+        wp_safe_redirect(Menus::admin_url($redirect, $adminUrlargs));
         exit;
     }
 }
