@@ -1,3 +1,10 @@
+Unreleased
+- **Security:** Admin redirects now only go to this site, so a crafted link can no longer send an admin to another website ([#1296](https://github.com/wp-statistics/wp-statistics/pull/1296)).
+- **Security:** The Top Pages page number and page size are checked before they reach the database query, and the Statistics menu ignores unsafe page and tab values ([#1296](https://github.com/wp-statistics/wp-statistics/pull/1296)).
+- **Security:** The REST API file can no longer be opened directly ([#1298](https://github.com/wp-statistics/wp-statistics/pull/1298)).
+- **Fix:** The Consent Plugin Integration setting is no longer locked after the Borlabs Cookie service is removed ([#1300](https://github.com/wp-statistics/wp-statistics/pull/1300)).
+- **Fix:** Settings hints, the Privacy guide links, the "a year / 2 years" time labels and the weekly email tips are now fully translatable, with links and layout kept out of the strings ([#1295](https://github.com/wp-statistics/wp-statistics/pull/1295)).
+
 14.17.2 - 2026-12-01
 - **New:** See which campaign brought each visit. Visits with UTM tags get a campaign label.
 - **New:** Redesigned Referrals overview with clear cards, matching totals and a Free / Paid switch.
