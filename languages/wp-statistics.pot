@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Statistics 14.17.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wps-pot2\n"
+"Project-Id-Version: WP Statistics 14.17.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-statistics\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-24T18:08:39+00:00\n"
+"POT-Creation-Date: 2026-12-08T15:48:51+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-statistics\n"
@@ -45,7 +45,7 @@ msgid "https://veronalabs.com/"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-ajax.php:112
-#: src/Abstracts/BaseMetabox.php:225
+#: src/Abstracts/BaseMetabox.php:233
 #: src/Service/Admin/LicenseManagement/InlineTeaser.php:106
 #: src/Service/Admin/Metabox/Metaboxes/Visitors.php:330
 #: src/Service/Admin/Notification/NotificationActions.php:34
@@ -78,10 +78,13 @@ msgstr ""
 #: src/Service/Admin/PageInsights/PageInsightsPage.php:29
 #: src/Service/Admin/PageInsights/PageInsightsPage.php:32
 #: src/Service/Admin/Referrals/ReferralsPage.php:60
-#: src/Service/Admin/Referrals/ReferralsPage.php:124
+#: src/Service/Admin/Referrals/ReferralsPage.php:125
 #: src/Service/Admin/VisitorInsights/VisitorInsightsPage.php:37
 #: src/Service/Admin/VisitorInsights/VisitorInsightsPage.php:40
 #: views/components/objects/header-filter-select.php:13
+#: views/components/tables/top-sites.php:20
+#: views/pages/referrals/search-engines.php:29
+#: views/pages/referrals/social-media.php:29
 msgid "All"
 msgstr ""
 
@@ -110,12 +113,12 @@ msgstr ""
 #: includes/admin/class-wp-statistics-admin-assets.php:181
 #: includes/admin/class-wp-statistics-admin-assets.php:430
 #: includes/admin/class-wp-statistics-admin-assets.php:471
-#: src/Decorators/VisitorDecorator.php:459
-#: src/Models/ViewsModel.php:231
-#: src/Models/VisitorsModel.php:493
-#: src/Models/VisitorsModel.php:537
-#: src/Models/VisitorsModel.php:581
-#: src/Models/VisitorsModel.php:635
+#: src/Decorators/VisitorDecorator.php:471
+#: src/Models/ViewsModel.php:302
+#: src/Models/VisitorsModel.php:543
+#: src/Models/VisitorsModel.php:587
+#: src/Models/VisitorsModel.php:631
+#: src/Models/VisitorsModel.php:685
 #: src/Service/Charts/DataProvider/SummaryChartDataProvider.php:146
 msgid "Today"
 msgstr ""
@@ -162,7 +165,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:22
 #: includes/admin/templates/pages/content-analytics/post-type.php:27
 #: includes/admin/templates/pages/content-analytics/single-resource.php:16
-#: includes/admin/templates/pages/content-analytics/single.php:21
+#: includes/admin/templates/pages/content-analytics/single.php:23
 #: includes/admin/templates/pages/country.php:12
 #: includes/admin/templates/pages/devices/browsers.php:24
 #: includes/admin/templates/pages/devices/categories.php:24
@@ -189,12 +192,18 @@ msgstr ""
 #: src/Service/Charts/DataProvider/PerformanceChartDataProvider.php:108
 #: src/Service/Charts/DataProvider/TrafficChartDataProvider.php:50
 #: src/Service/Charts/DataProvider/TrafficChartDataProvider.php:64
+#: views/components/tables/channels-compared.php:75
 #: views/components/tables/geographic-top-cities.php:30
 #: views/components/tables/geographic-top-countries.php:30
 #: views/components/tables/geographic-top-regions.php:23
+#: views/components/tables/next-pages.php:48
+#: views/components/tables/referrers.php:48
 #: views/components/tables/summary.php:21
 #: views/components/tables/top-countries.php:30
-#: views/components/tables/top-report.php:28
+#: views/components/tables/top-referrers.php:22
+#: views/components/tables/top-referring.php:29
+#: views/components/tables/top-report.php:32
+#: views/components/tables/top-sites.php:53
 #: views/components/traffic-summary.php:38
 #: views/metabox/most-visited-pages.php:14
 #: views/metabox/top-countries.php:17
@@ -203,6 +212,7 @@ msgstr ""
 #: views/metabox/traffic-summary.php:30
 #: views/pages/network/overview.php:115
 #: views/pages/page-insights/overview.php:28
+#: views/pages/referrals/source-categories.php:40
 #: views/pages/visitor-insights/overview.php:23
 msgid "Visitors"
 msgstr ""
@@ -210,7 +220,7 @@ msgstr ""
 #: includes/admin/class-wp-statistics-admin-assets.php:429
 #: includes/admin/class-wp-statistics-admin-assets.php:466
 #: includes/admin/class-wp-statistics-admin-assets.php:535
-#: includes/admin/class-wp-statistics-admin-user.php:38
+#: includes/admin/class-wp-statistics-admin-user.php:49
 #: includes/admin/templates/emails/layout.php:178
 #: includes/admin/templates/optimization/purging.php:242
 #: includes/admin/templates/pages/author-analytics/authors-performance.php:37
@@ -219,7 +229,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:27
 #: includes/admin/templates/pages/content-analytics/post-type.php:32
 #: includes/admin/templates/pages/content-analytics/single-resource.php:21
-#: includes/admin/templates/pages/content-analytics/single.php:26
+#: includes/admin/templates/pages/content-analytics/single.php:28
 #: includes/admin/templates/pages/geographic/cities.php:34
 #: includes/admin/templates/pages/geographic/countries.php:28
 #: includes/admin/templates/pages/geographic/europe.php:28
@@ -239,30 +249,29 @@ msgstr ""
 #: views/components/tables/geographic-top-cities.php:34
 #: views/components/tables/geographic-top-countries.php:34
 #: views/components/tables/summary.php:24
-#: views/components/tables/top-report.php:34
+#: views/components/tables/top-report.php:38
 #: views/components/tables/visitor-table.php:88
 #: views/components/traffic-summary.php:39
-#: views/components/visitor-profile.php:152
 #: views/metabox/most-visited-pages.php:15
 #: views/metabox/traffic-overview.php:58
 #: views/metabox/traffic-overview.php:91
 #: views/metabox/traffic-summary.php:31
 #: views/pages/network/overview.php:116
 #: views/pages/page-insights/overview.php:31
-#: views/pages/page-insights/overview.php:97
-#: views/pages/page-insights/overview.php:155
+#: views/pages/page-insights/overview.php:101
+#: views/pages/page-insights/overview.php:167
 #: views/pages/visitor-insights/overview.php:24
 msgid "Views"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:431
 #: includes/admin/class-wp-statistics-admin-assets.php:472
-#: src/Decorators/VisitorDecorator.php:463
-#: src/Models/ViewsModel.php:235
-#: src/Models/VisitorsModel.php:494
-#: src/Models/VisitorsModel.php:538
-#: src/Models/VisitorsModel.php:582
-#: src/Models/VisitorsModel.php:636
+#: src/Decorators/VisitorDecorator.php:475
+#: src/Models/ViewsModel.php:306
+#: src/Models/VisitorsModel.php:544
+#: src/Models/VisitorsModel.php:588
+#: src/Models/VisitorsModel.php:632
+#: src/Models/VisitorsModel.php:686
 #: src/Service/Charts/DataProvider/SummaryChartDataProvider.php:152
 msgid "Yesterday"
 msgstr ""
@@ -270,63 +279,63 @@ msgstr ""
 #: includes/admin/class-wp-statistics-admin-assets.php:432
 #: includes/admin/class-wp-statistics-admin-assets.php:438
 #: includes/admin/class-wp-statistics-admin-assets.php:477
-#: src/Models/ViewsModel.php:255
-#: src/Models/VisitorsModel.php:499
-#: src/Models/VisitorsModel.php:543
-#: src/Models/VisitorsModel.php:587
-#: src/Models/VisitorsModel.php:641
+#: src/Models/ViewsModel.php:326
+#: src/Models/VisitorsModel.php:549
+#: src/Models/VisitorsModel.php:593
+#: src/Models/VisitorsModel.php:637
+#: src/Models/VisitorsModel.php:691
 #: src/Service/Charts/DataProvider/SummaryChartDataProvider.php:158
 msgid "Last 7 days"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:433
 #: includes/admin/class-wp-statistics-admin-assets.php:473
-#: src/Models/ViewsModel.php:239
-#: src/Models/VisitorsModel.php:495
-#: src/Models/VisitorsModel.php:539
-#: src/Models/VisitorsModel.php:583
-#: src/Models/VisitorsModel.php:637
+#: src/Models/ViewsModel.php:310
+#: src/Models/VisitorsModel.php:545
+#: src/Models/VisitorsModel.php:589
+#: src/Models/VisitorsModel.php:633
+#: src/Models/VisitorsModel.php:687
 msgid "This week"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:434
 #: includes/admin/class-wp-statistics-admin-assets.php:474
-#: src/Models/ViewsModel.php:243
-#: src/Models/VisitorsModel.php:496
-#: src/Models/VisitorsModel.php:540
-#: src/Models/VisitorsModel.php:584
-#: src/Models/VisitorsModel.php:638
+#: src/Models/ViewsModel.php:314
+#: src/Models/VisitorsModel.php:546
+#: src/Models/VisitorsModel.php:590
+#: src/Models/VisitorsModel.php:634
+#: src/Models/VisitorsModel.php:688
 msgid "Last week"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:435
 #: includes/admin/class-wp-statistics-admin-assets.php:439
 #: includes/admin/class-wp-statistics-admin-assets.php:479
-#: src/Models/ViewsModel.php:259
-#: src/Models/VisitorsModel.php:500
-#: src/Models/VisitorsModel.php:544
-#: src/Models/VisitorsModel.php:588
-#: src/Models/VisitorsModel.php:642
+#: src/Models/ViewsModel.php:330
+#: src/Models/VisitorsModel.php:550
+#: src/Models/VisitorsModel.php:594
+#: src/Models/VisitorsModel.php:638
+#: src/Models/VisitorsModel.php:692
 msgid "Last 30 days"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:436
 #: includes/admin/class-wp-statistics-admin-assets.php:475
-#: src/Models/ViewsModel.php:247
-#: src/Models/VisitorsModel.php:497
-#: src/Models/VisitorsModel.php:541
-#: src/Models/VisitorsModel.php:585
-#: src/Models/VisitorsModel.php:639
+#: src/Models/ViewsModel.php:318
+#: src/Models/VisitorsModel.php:547
+#: src/Models/VisitorsModel.php:591
+#: src/Models/VisitorsModel.php:635
+#: src/Models/VisitorsModel.php:689
 msgid "This month"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:437
 #: includes/admin/class-wp-statistics-admin-assets.php:476
-#: src/Models/ViewsModel.php:251
-#: src/Models/VisitorsModel.php:498
-#: src/Models/VisitorsModel.php:542
-#: src/Models/VisitorsModel.php:586
-#: src/Models/VisitorsModel.php:640
+#: src/Models/ViewsModel.php:322
+#: src/Models/VisitorsModel.php:548
+#: src/Models/VisitorsModel.php:592
+#: src/Models/VisitorsModel.php:636
+#: src/Models/VisitorsModel.php:690
 msgid "Last month"
 msgstr ""
 
@@ -336,21 +345,21 @@ msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:441
 #: includes/admin/class-wp-statistics-admin-assets.php:480
-#: src/Models/ViewsModel.php:263
-#: src/Models/VisitorsModel.php:501
-#: src/Models/VisitorsModel.php:545
-#: src/Models/VisitorsModel.php:589
-#: src/Models/VisitorsModel.php:643
+#: src/Models/ViewsModel.php:334
+#: src/Models/VisitorsModel.php:551
+#: src/Models/VisitorsModel.php:595
+#: src/Models/VisitorsModel.php:639
+#: src/Models/VisitorsModel.php:693
 msgid "Last 90 days"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:442
 #: includes/admin/class-wp-statistics-admin-assets.php:481
-#: src/Models/ViewsModel.php:267
-#: src/Models/VisitorsModel.php:502
-#: src/Models/VisitorsModel.php:546
-#: src/Models/VisitorsModel.php:590
-#: src/Models/VisitorsModel.php:644
+#: src/Models/ViewsModel.php:338
+#: src/Models/VisitorsModel.php:552
+#: src/Models/VisitorsModel.php:596
+#: src/Models/VisitorsModel.php:640
+#: src/Models/VisitorsModel.php:694
 msgid "Last 6 months"
 msgstr ""
 
@@ -359,11 +368,11 @@ msgid "Last 12 months"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:444
-#: src/Models/ViewsModel.php:271
-#: src/Models/VisitorsModel.php:503
-#: src/Models/VisitorsModel.php:547
-#: src/Models/VisitorsModel.php:591
-#: src/Models/VisitorsModel.php:645
+#: src/Models/ViewsModel.php:342
+#: src/Models/VisitorsModel.php:553
+#: src/Models/VisitorsModel.php:597
+#: src/Models/VisitorsModel.php:641
+#: src/Models/VisitorsModel.php:695
 msgid "This year (Jan-Today)"
 msgstr ""
 
@@ -373,11 +382,11 @@ msgid "Last year"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:446
-#: src/Models/ViewsModel.php:278
-#: src/Models/VisitorsModel.php:523
-#: src/Models/VisitorsModel.php:567
-#: src/Models/VisitorsModel.php:616
-#: src/Models/VisitorsModel.php:665
+#: src/Models/ViewsModel.php:349
+#: src/Models/VisitorsModel.php:573
+#: src/Models/VisitorsModel.php:617
+#: src/Models/VisitorsModel.php:666
+#: src/Models/VisitorsModel.php:715
 #: src/Service/Charts/DataProvider/ExclusionsChartDataProvider.php:92
 #: src/Service/Charts/DataProvider/SearchEngineChartDataProvider.php:98
 #: src/Service/Charts/DataProvider/SearchEngineChartDataProvider.php:125
@@ -386,6 +395,8 @@ msgstr ""
 #: src/Service/Charts/DataProvider/SourceCategoryChartDataProvider.php:94
 #: src/Service/Charts/DataProvider/SourceCategoryChartDataProvider.php:121
 #: src/Service/Charts/DataProvider/SummaryChartDataProvider.php:173
+#: views/pages/referrals/search-engines.php:23
+#: views/pages/referrals/social-media.php:23
 msgid "Total"
 msgstr ""
 
@@ -409,10 +420,10 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:69
 #: includes/admin/templates/pages/content-analytics/post-type.php:83
 #: includes/admin/templates/pages/content-analytics/single-resource.php:38
-#: includes/admin/templates/pages/content-analytics/single.php:95
+#: includes/admin/templates/pages/content-analytics/single.php:90
 #: src/Service/Admin/Devices/Views/SingleBrowserView.php:41
 #: src/Service/Admin/Devices/Views/TabsView.php:108
-#: src/Service/Admin/PageHeader/SingleHeaders.php:439
+#: src/Service/Admin/PageHeader/SingleHeaders.php:411
 #: src/Service/Admin/VisitorInsights/VisitorInsightsPage.php:56
 msgid "Browsers"
 msgstr ""
@@ -447,11 +458,11 @@ msgstr ""
 #: includes/admin/templates/layout/filters/page-filter.php:8
 #: views/components/tables/recent-events.php:24
 #: views/components/tables/recent-views.php:21
-#: views/components/tables/top-report.php:22
+#: views/components/tables/top-report.php:27
 #: views/components/tables/views.php:30
 #: views/metabox/most-visited-pages.php:13
 #: views/pages/page-insights/overview.php:25
-#: views/pages/page-insights/overview.php:94
+#: views/pages/page-insights/overview.php:95
 msgid "Page"
 msgstr ""
 
@@ -460,9 +471,6 @@ msgid "Page Link"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:458
-#: views/components/tables/referrers.php:35
-#: views/components/tables/top-referrers.php:18
-#: views/components/tables/top-referring.php:26
 msgid "Domain Address"
 msgstr ""
 
@@ -607,6 +615,7 @@ msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:504
 #: src/Service/Admin/VisitorInsights/VisitorInsightsPage.php:83
+#: views/components/visitor-profile.php:118
 msgid "User"
 msgstr ""
 
@@ -615,24 +624,29 @@ msgid "Failed to retrieve data. Please check the browser console and the XHR req
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:506
-#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:95
+#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:100
 msgid "Your WP Statistics settings are privacy-compliant."
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:507
-#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:111
+#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:116
 msgid "Your WP Statistics settings are not privacy-compliant. Please update your settings."
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:508
-#: views/pages/tracker-debugger/tracker-debugger.php:501
+#: views/pages/tracker-debugger/tracker-debugger.php:521
 msgid "No recent data available."
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:509
 #: includes/admin/templates/pages/author-analytics/authors-report.php:35
 #: includes/admin/templates/pages/category-analytics/category-report.php:35
-#: src/Service/Admin/PageHeader/SingleHeaders.php:257
+#: src/Service/Admin/PageHeader/SingleHeaders.php:229
+#: views/components/tables/author-pages.php:33
+#: views/components/tables/category-pages.php:28
+#: views/components/tables/top-entry-pages.php:28
+#: views/components/tables/top-report.php:56
+#: views/pages/page-insights/overview.php:98
 msgid "Published"
 msgstr ""
 
@@ -644,6 +658,7 @@ msgstr ""
 #: src/Service/Admin/CategoryAnalytics/CategoryAnalyticsPage.php:43
 #: src/Service/Admin/PageInsights/PageInsightsPage.php:67
 #: views/components/tables/author-pages.php:23
+#: views/pages/page-insights/overview.php:219
 msgid "Author"
 msgstr ""
 
@@ -663,7 +678,7 @@ msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:514
 #: views/components/modals/introduce-premium/step-details.php:141
-#: views/components/visitor-information.php:236
+#: views/components/visitor-information.php:235
 #: views/metabox/go-premium.php:18
 msgid "Close"
 msgstr ""
@@ -676,7 +691,7 @@ msgstr ""
 #: views/components/charts/search-engines.php:23
 #: views/components/charts/social-media.php:13
 #: views/components/charts/source-categories.php:14
-#: views/components/charts/top-referrer.php:15
+#: views/components/charts/top-referrer.php:28
 #: views/components/charts/traffic-trends.php:14
 #: views/metabox/daily-traffic-trend.php:12
 #: views/metabox/search_engines.php:12
@@ -739,19 +754,23 @@ msgid "Visitor Info"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:527
+#: views/pages/tracker-debugger/tracker-debugger.php:491
 msgid "Location"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:528
 #: includes/class-wp-statistics-widget.php:256
 #: views/components/leaderboard.php:65
+#: views/components/objects/campaign-label.php:43
 msgid "Name"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:529
-#: includes/admin/templates/settings/notifications.php:104
-#: src/Service/Admin/PageHeader/SingleHeaders.php:392
+#: includes/admin/templates/settings/notifications.php:105
+#: src/Service/Admin/PageHeader/SingleHeaders.php:364
 #: src/Service/Analytics/Referrals/SourceChannels.php:21
+#: views/components/tables/channels-compared.php:45
+#: views/components/tables/content-channels.php:23
 msgid "Email"
 msgstr ""
 
@@ -766,11 +785,11 @@ msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:532
 #: includes/class-wp-statistics-shortcode.php:310
+#: src/Service/Admin/Referrals/ReferralsPage.php:72
 #: src/Service/Admin/VisitorInsights/VisitorInsightsPage.php:68
 #: views/components/session-details.php:31
 #: views/components/tables/views.php:24
 #: views/components/tables/visitor-table.php:82
-#: views/components/visitor-profile.php:135
 msgid "Referrer"
 msgstr ""
 
@@ -779,12 +798,11 @@ msgstr ""
 #: includes/admin/templates/layout/filters/social-channels-filter.php:8
 #: includes/admin/templates/layout/filters/source-channels-filter.php:8
 #: src/Service/Admin/PageInsights/PageInsightsPage.php:60
-#: src/Service/Admin/Referrals/ReferralsPage.php:152
-#: src/Service/Admin/Referrals/ReferralsPage.php:162
-#: src/Service/Admin/Referrals/ReferralsPage.php:171
+#: src/Service/Admin/Referrals/ReferralsPage.php:154
+#: src/Service/Admin/Referrals/ReferralsPage.php:164
+#: src/Service/Admin/Referrals/ReferralsPage.php:173
 #: src/Service/Admin/VisitorInsights/VisitorInsightsPage.php:78
 #: views/components/session-details.php:45
-#: views/pages/referrals/source-categories.php:37
 msgid "Source Category"
 msgstr ""
 
@@ -807,7 +825,7 @@ msgstr ""
 #: includes/admin/class-wp-statistics-admin-assets.php:539
 #: includes/admin/templates/settings/advanced.php:565
 #: src/Service/Admin/PageInsights/PageInsightsPage.php:88
-#: src/Service/Admin/Referrals/ReferralsPage.php:192
+#: src/Service/Admin/Referrals/ReferralsPage.php:194
 #: src/Service/Admin/VisitorInsights/VisitorInsightsPage.php:99
 msgid "Reset"
 msgstr ""
@@ -905,19 +923,19 @@ msgid "Select page"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:560
-#: includes/class-wp-statistics-schedule.php:182
+#: includes/class-wp-statistics-schedule.php:183
 #: views/components/objects/chart-time-range.php:6
 msgid "Daily"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:561
-#: includes/class-wp-statistics-schedule.php:189
+#: includes/class-wp-statistics-schedule.php:190
 #: views/components/objects/chart-time-range.php:7
 msgid "Weekly"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:562
-#: includes/class-wp-statistics-schedule.php:203
+#: includes/class-wp-statistics-schedule.php:204
 #: views/components/objects/chart-time-range.php:8
 msgid "Monthly"
 msgstr ""
@@ -948,7 +966,7 @@ msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:570
 #: includes/admin/class-wp-statistics-admin-assets.php:572
-#: includes/class-wp-statistics-helper.php:2348
+#: includes/class-wp-statistics-helper.php:2438
 #: views/components/objects/no-data.php:15
 #: views/components/tables/most-active-visitors.php:13
 #: views/metabox/horizontal-bar.php:16
@@ -958,7 +976,7 @@ msgid "No data found for this date range."
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-assets.php:571
-#: includes/class-wp-statistics-helper.php:2351
+#: includes/class-wp-statistics-helper.php:2441
 #: views/components/objects/no-data.php:16
 #: views/components/tables/most-active-visitors.php:15
 #: views/metabox/horizontal-bar.php:18
@@ -1086,7 +1104,7 @@ msgstr ""
 #: src/Service/Admin/Overview/OverviewManager.php:35
 #: src/Service/Admin/Overview/OverviewPage.php:28
 #: src/Service/Admin/PageInsights/Views/TabsView.php:128
-#: src/Service/Admin/Referrals/Views/TabsView.php:117
+#: src/Service/Admin/Referrals/Views/TabsView.php:165
 #: src/Service/Admin/VisitorInsights/Views/TabsView.php:112
 msgid "Overview"
 msgstr ""
@@ -1100,12 +1118,12 @@ msgstr ""
 #: includes/admin/templates/emails/layout.php:170
 #: includes/admin/templates/settings/add-ons/customization.php:20
 #: src/Service/Admin/Referrals/ReferralsManager.php:63
-#: src/Service/Admin/Referrals/Views/TabsView.php:92
-#: views/components/tables/top-referrers.php:22
+#: src/Service/Admin/Referrals/Views/TabsView.php:140
 msgid "Referrals"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-network.php:113
+#: views/components/objects/campaign-label.php:46
 msgid "Content"
 msgstr ""
 
@@ -1115,6 +1133,7 @@ msgstr ""
 #: includes/admin/templates/header.php:116
 #: includes/admin/templates/layout/menu-settings.php:10
 #: includes/class-wp-statistics-menus.php:163
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:45
 #: src/Service/HooksManager.php:76
 #: views/components/addon-active-card.php:45
 #: views/components/addon-active-card.php:47
@@ -1136,7 +1155,7 @@ msgid "<b>We use the WP Statistics plugin to analyze traffic on our website.</b>
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-privacy.php:51
-msgid "We do <b>not</b> collect or store any information that can identify you personally. This means:"
+msgid "Our statistics do <b>not</b> include your name, email or full IP address. This means:"
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-privacy.php:54
@@ -1148,7 +1167,7 @@ msgid "<b>Anonymized IP</b>: Your IP address is anonymized and securely processe
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-privacy.php:56
-msgid "<b>Aggregated Statistics</b>: We only track general activity like page views or country of access."
+msgid "<b>Visit details</b>: For each visit we record the pages viewed, the referring website, browser, operating system, device type and approximate location (country, region, city). Page addresses are kept with their campaign tags (utm_) and site search terms."
 msgstr ""
 
 #: includes/admin/class-wp-statistics-admin-privacy.php:57
@@ -1274,19 +1293,16 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#. translators: 1: Browser name, 2: Operating system name.
 #: includes/admin/class-wp-statistics-admin-template.php:289
 #: includes/admin/templates/pages/geographic/cities.php:53
 #: includes/admin/templates/pages/geographic/cities.php:54
 #: includes/admin/templates/pages/geographic/cities.php:55
-#: src/Service/Admin/PageHeader/SingleHeaders.php:168
-#: src/Service/Admin/PageHeader/SingleHeaders.php:171
-#: src/Service/Admin/PageHeader/SingleHeaders.php:209
+#: src/Service/Admin/PageHeader/SingleHeaders.php:181
 #: views/components/objects/internal-link.php:8
-#: views/components/visitor-information.php:46
+#: views/components/visitor-information.php:40
 #: views/components/visitor-journey.php:53
 #: views/components/visitor-journey.php:55
-#: views/components/visitor-profile.php:35
+#: views/components/visitor-profile.php:38
 msgid "(not set)"
 msgstr ""
 
@@ -1409,7 +1425,6 @@ msgstr ""
 #: includes/admin/templates/emails/layout.php:184
 #: includes/admin/templates/pages/category-analytics/category-performance.php:17
 #: includes/admin/templates/pages/category-analytics/category-single.php:17
-#: views/components/tables/author-pages.php:33
 msgid "Published Contents"
 msgstr ""
 
@@ -1445,11 +1460,11 @@ msgstr ""
 #: includes/admin/templates/header.php:37
 #: includes/admin/templates/settings/add-ons/customization.php:21
 #: includes/admin/templates/settings/advanced.php:428
-#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:27
+#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:117
 #: src/Service/Admin/ContentAnalytics/Views/SingleView.php:73
 #: src/Service/Admin/ContentAnalytics/Views/TabsView.php:75
-#: src/Service/Admin/PageHeader/SingleHeaders.php:238
-#: src/Service/Admin/PageHeader/SingleHeaders.php:311
+#: src/Service/Admin/PageHeader/SingleHeaders.php:210
+#: src/Service/Admin/PageHeader/SingleHeaders.php:283
 msgid "Content Analytics"
 msgstr ""
 
@@ -1457,7 +1472,7 @@ msgstr ""
 #: includes/admin/templates/settings/add-ons/customization.php:22
 #: src/Service/Admin/AuthorAnalytics/AuthorAnalyticsManager.php:27
 #: src/Service/Admin/AuthorAnalytics/Views/PerformanceView.php:41
-#: src/Service/Admin/PageHeader/SingleHeaders.php:365
+#: src/Service/Admin/PageHeader/SingleHeaders.php:337
 msgid "Author Analytics"
 msgstr ""
 
@@ -1494,7 +1509,7 @@ msgid "Menu"
 msgstr ""
 
 #. translators: %s: string value
-#: includes/admin/templates/layout/addon-header-steps.php:34
+#: includes/admin/templates/layout/addon-header-steps.php:37
 #, php-format
 msgid "Step %s completed"
 msgstr ""
@@ -1595,6 +1610,8 @@ msgid "User Role"
 msgstr ""
 
 #: includes/admin/templates/layout/filters/utm-filter.php:8
+#: views/components/objects/campaign-label.php:105
+#: views/components/visitor-profile.php:148
 msgid "Campaign"
 msgstr ""
 
@@ -1618,7 +1635,7 @@ msgid "Data Cleanup"
 msgstr ""
 
 #: includes/admin/templates/layout/menu-optimization.php:33
-#: includes/admin/templates/optimization/updates.php:13
+#: includes/admin/templates/optimization/updates.php:14
 msgid "Plugin Maintenance"
 msgstr ""
 
@@ -1643,7 +1660,7 @@ msgid "Display Options"
 msgstr ""
 
 #: includes/admin/templates/layout/menu-settings.php:40
-#: includes/admin/templates/settings/notifications.php:13
+#: includes/admin/templates/settings/notifications.php:14
 msgid "Email Reports"
 msgstr ""
 
@@ -1689,7 +1706,7 @@ msgstr ""
 #: src/Service/Admin/ContentAnalytics/Views/TabsView.php:97
 #: src/Service/Admin/Geographic/Views/SingleCountryView.php:33
 #: src/Service/Admin/LicenseManagement/Plugin/AddonCatalog.php:44
-#: views/components/visitor-journey.php:248
+#: views/components/visitor-journey.php:252
 #: views/pages/page-insights/category.php:19
 #: views/pages/page-insights/entry-pages.php:17
 #: views/pages/page-insights/exit-pages.php:17
@@ -1716,7 +1733,7 @@ msgstr ""
 
 #: includes/admin/templates/layout/menu-settings.php:76
 #: includes/admin/templates/settings/add-ons/mini-chart.php:31
-#: includes/class-wp-statistics-helper.php:1803
+#: includes/class-wp-statistics-helper.php:1889
 #: src/Service/Admin/LicenseManagement/Plugin/AddonCatalog.php:64
 #: src/Service/Admin/LicenseManagement/Views/LockedMiniChartView.php:18
 msgid "Mini Chart"
@@ -1726,7 +1743,7 @@ msgstr ""
 #: includes/admin/templates/settings/add-ons/rest-api.php:12
 #: src/Service/Admin/LicenseManagement/Plugin/AddonCatalog.php:114
 #: views/components/premium-showcase.php:30
-msgid "REST API"
+msgid "API & MCP"
 msgstr ""
 
 #: includes/admin/templates/layout/menu-settings.php:78
@@ -1764,7 +1781,7 @@ msgid "Passed"
 msgstr ""
 
 #: includes/admin/templates/layout/privacy-audit/privacy-faqs.php:4
-msgid "FAQS"
+msgid "FAQs"
 msgstr ""
 
 #: includes/admin/templates/layout/privacy-audit/privacy-faqs.php:11
@@ -1772,11 +1789,24 @@ msgid "Useful Privacy Resources and References"
 msgstr ""
 
 #: includes/admin/templates/layout/privacy-audit/privacy-faqs.php:14
+msgid "Configuring for Maximum Privacy: A Guide to Avoiding PII Data Collection"
+msgstr ""
+
 #: includes/admin/templates/layout/privacy-audit/privacy-faqs.php:17
+msgid "How WP Statistics handles visitor data"
+msgstr ""
+
 #: includes/admin/templates/layout/privacy-audit/privacy-faqs.php:20
+#: includes/admin/templates/pages/help-center.php:68
+msgid "Counting Unique Visitors Without Cookies"
+msgstr ""
+
 #: includes/admin/templates/layout/privacy-audit/privacy-faqs.php:23
+msgid "Compliant with WordPress Data Export and Erasure"
+msgstr ""
+
 #: includes/admin/templates/layout/privacy-audit/privacy-faqs.php:26
-msgid "<a href=\""
+msgid "WP Consent Level Integration"
 msgstr ""
 
 #: includes/admin/templates/layout/privacy-audit/privacy-status.php:6
@@ -1792,7 +1822,7 @@ msgid "Should be improved"
 msgstr ""
 
 #: includes/admin/templates/layout/privacy-audit/privacy-status.php:19
-msgid "The Privacy Audit ensures WP Statistics settings comply with privacy standards, offering insights and actionable steps to protect user data."
+msgid "The Privacy Audit checks your WP Statistics settings and shows steps to collect less personal data."
 msgstr ""
 
 #: includes/admin/templates/layout/privacy-audit/privacy-status.php:27
@@ -1866,14 +1896,14 @@ msgstr ""
 #: includes/admin/templates/optimization/export.php:5
 #: includes/admin/templates/optimization/historical.php:37
 #: includes/admin/templates/optimization/purging.php:207
-#: includes/admin/templates/optimization/updates.php:14
+#: includes/admin/templates/optimization/updates.php:15
 #: includes/admin/templates/settings/access-level.php:11
 #: includes/admin/templates/settings/add-ons/data-plus.php:16
 #: includes/admin/templates/settings/advanced.php:59
 #: includes/admin/templates/settings/display.php:10
 #: includes/admin/templates/settings/exclusions.php:10
 #: includes/admin/templates/settings/general.php:11
-#: includes/admin/templates/settings/notifications.php:14
+#: includes/admin/templates/settings/notifications.php:15
 #: includes/admin/templates/settings/privacy.php:40
 msgid "View Guide"
 msgstr ""
@@ -1892,7 +1922,7 @@ msgstr ""
 #: includes/admin/templates/optimization/export.php:24
 #: includes/admin/templates/optimization/export.php:43
 #: includes/admin/templates/settings/display.php:142
-#: includes/admin/templates/settings/notifications.php:103
+#: includes/admin/templates/settings/notifications.php:104
 msgid "Please select"
 msgstr ""
 
@@ -2163,99 +2193,117 @@ msgid_plural "Rows"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/templates/optimization/updates.php:21
+#: includes/admin/templates/optimization/updates.php:22
 msgid "GeoLocation Settings"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:27
+#: includes/admin/templates/optimization/updates.php:28
 msgid "Update Country Data"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:31
+#: includes/admin/templates/optimization/updates.php:32
 msgid "Refresh Country Data"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:32
+#: includes/admin/templates/optimization/updates.php:33
 msgid "This action updates and corrects any unidentified or missing country data in the database. Please be patient, as the process might take some time, depending on the amount of data."
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:47
+#: includes/admin/templates/optimization/updates.php:48
 msgid "Referrals Settings"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:53
+#: includes/admin/templates/optimization/updates.php:54
 msgid "Update Source Channel Data"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:57
+#: includes/admin/templates/optimization/updates.php:58
 msgid "Update Source Channel"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:58
+#: includes/admin/templates/optimization/updates.php:59
 msgid "This action updates and corrects any unidentified source channels in the database. Please be patient, as this process might take some time depending on the amount of data. <br> <i>Note: The accuracy of the results may be affected as we only retain whitelisted query parameters.</i>"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:73
+#: includes/admin/templates/optimization/updates.php:74
 msgid "IP Address Management"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:79
+#: includes/admin/templates/optimization/updates.php:80
 msgid "Convert IP Addresses to Hash"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:83
+#: includes/admin/templates/optimization/updates.php:84
 msgid "Initiate Conversion"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:84
+#: includes/admin/templates/optimization/updates.php:85
 msgid "This function will transform all stored IP addresses into hashed values. Please note that after hashing, original IP addresses cannot be retrieved. The hashing process ensures user privacy while still allowing the system to generate accurate location-based insights. This operation might be time-consuming, so we recommend performing it during off-peak hours."
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:98
+#: includes/admin/templates/optimization/updates.php:99
 msgid "Database Schema"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:103
+#: includes/admin/templates/optimization/updates.php:104
 msgid "Check & Repair Database Schema"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:107
+#: includes/admin/templates/optimization/updates.php:108
 msgid "Re-check Schema"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:108
+#: includes/admin/templates/optimization/updates.php:109
 msgid "Database schema is healthy. Click to run the schema check again."
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:111
+#: includes/admin/templates/optimization/updates.php:112
 msgid "Repair Schema Issues"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:112
+#: includes/admin/templates/optimization/updates.php:113
 msgid "Checks the integrity of the WP Statistics database tables and automatically applies any required fixes to keep your analytics accurate."
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:116
+#: includes/admin/templates/optimization/updates.php:117
 msgid "Detected Schema Issues"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:117
-msgid "We’ve found the following inconsistencies. Click <b>Repair Schema Issues</b> to fix them automatically."
+#: includes/admin/templates/optimization/updates.php:118
+msgid "WP Statistics found the following inconsistencies. Click <b>Repair Schema Issues</b> to fix them automatically."
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:127
+#. translators: %s: table name
+#: includes/admin/templates/optimization/updates.php:126
+#, php-format
+msgid "Table %s is damaged (crashed). Click Repair to fix it."
+msgstr ""
+
+#. translators: %s: table name
+#: includes/admin/templates/optimization/updates.php:128
+#, php-format
+msgid "Table %s cannot be read. Ask your host to check this table."
+msgstr ""
+
+#. translators: %s: database error message
+#: includes/admin/templates/optimization/updates.php:131
+#, php-format
+msgid "Database said: %s"
+msgstr ""
+
+#: includes/admin/templates/optimization/updates.php:139
 msgid "Missing column"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:140
+#: includes/admin/templates/optimization/updates.php:152
 msgid "Missing table"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:164
+#: includes/admin/templates/optimization/updates.php:176
 msgid "Data Migrations"
 msgstr ""
 
-#: includes/admin/templates/optimization/updates.php:195
+#: includes/admin/templates/optimization/updates.php:207
 msgid "Run Migration"
 msgstr ""
 
@@ -2278,8 +2326,6 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-report.php:40
 #: includes/admin/templates/pages/category-analytics/category-single.php:35
 #: includes/admin/templates/pages/content-analytics/post-type.php:40
-#: includes/admin/templates/pages/content-analytics/single.php:64
-#: views/components/tables/top-report.php:45
 msgid "Words"
 msgstr ""
 
@@ -2295,7 +2341,6 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-performance.php:46
 #: includes/admin/templates/pages/category-analytics/category-single.php:46
 #: includes/admin/templates/pages/content-analytics/post-type.php:52
-#: includes/admin/templates/pages/content-analytics/single.php:73
 #: views/components/leaderboard.php:90
 msgid "Comments"
 msgstr ""
@@ -2384,7 +2429,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:62
 #: includes/admin/templates/pages/content-analytics/post-type.php:76
 #: includes/admin/templates/pages/content-analytics/single-resource.php:31
-#: includes/admin/templates/pages/content-analytics/single.php:88
+#: includes/admin/templates/pages/content-analytics/single.php:83
 #: src/Service/Admin/Devices/Views/TabsView.php:116
 msgid "Operating Systems"
 msgstr ""
@@ -2393,7 +2438,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:63
 #: includes/admin/templates/pages/content-analytics/post-type.php:77
 #: includes/admin/templates/pages/content-analytics/single-resource.php:32
-#: includes/admin/templates/pages/content-analytics/single.php:89
+#: includes/admin/templates/pages/content-analytics/single.php:84
 #: src/Service/Admin/Devices/Views/TabsView.php:117
 #: src/Service/Admin/Metabox/Metaboxes/OperatingSystems.php:21
 msgid "Visitors by operating system."
@@ -2403,7 +2448,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:70
 #: includes/admin/templates/pages/content-analytics/post-type.php:84
 #: includes/admin/templates/pages/content-analytics/single-resource.php:39
-#: includes/admin/templates/pages/content-analytics/single.php:96
+#: includes/admin/templates/pages/content-analytics/single.php:91
 #: src/Service/Admin/Devices/Views/TabsView.php:109
 #: src/Service/Admin/Metabox/Metaboxes/BrowserUsage.php:22
 msgid "Visitors by browser."
@@ -2413,7 +2458,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:76
 #: includes/admin/templates/pages/content-analytics/post-type.php:90
 #: includes/admin/templates/pages/content-analytics/single-resource.php:45
-#: includes/admin/templates/pages/content-analytics/single.php:102
+#: includes/admin/templates/pages/content-analytics/single.php:97
 #: includes/admin/templates/pages/devices/overview.php:141
 #: src/Service/Admin/Devices/Views/TabsView.php:124
 msgid "Device Models"
@@ -2423,7 +2468,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:77
 #: includes/admin/templates/pages/content-analytics/post-type.php:91
 #: includes/admin/templates/pages/content-analytics/single-resource.php:46
-#: includes/admin/templates/pages/content-analytics/single.php:103
+#: includes/admin/templates/pages/content-analytics/single.php:98
 #: src/Service/Admin/Devices/Views/TabsView.php:125
 msgid "Visitors by device model."
 msgstr ""
@@ -2432,7 +2477,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:83
 #: includes/admin/templates/pages/content-analytics/post-type.php:97
 #: includes/admin/templates/pages/content-analytics/single-resource.php:52
-#: includes/admin/templates/pages/content-analytics/single.php:109
+#: includes/admin/templates/pages/content-analytics/single.php:104
 msgid "Device Usage"
 msgstr ""
 
@@ -2440,7 +2485,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:84
 #: includes/admin/templates/pages/content-analytics/post-type.php:98
 #: includes/admin/templates/pages/content-analytics/single-resource.php:53
-#: includes/admin/templates/pages/content-analytics/single.php:110
+#: includes/admin/templates/pages/content-analytics/single.php:105
 #: src/Service/Admin/Metabox/Metaboxes/DeviceUsageBreakdown.php:21
 msgid "Visitors by device type."
 msgstr ""
@@ -2448,7 +2493,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-performance.php:96
 #: includes/admin/templates/pages/category-analytics/category-single.php:94
 #: includes/admin/templates/pages/content-analytics/post-type.php:108
-#: includes/admin/templates/pages/content-analytics/single.php:120
+#: includes/admin/templates/pages/content-analytics/single.php:115
 msgid "Performance"
 msgstr ""
 
@@ -2482,7 +2527,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:107
 #: includes/admin/templates/pages/content-analytics/post-type.php:70
 #: includes/admin/templates/pages/content-analytics/single-resource.php:69
-#: includes/admin/templates/pages/content-analytics/single.php:126
+#: includes/admin/templates/pages/content-analytics/single.php:121
 msgid "Countries with the most visitors."
 msgstr ""
 
@@ -2490,8 +2535,7 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:113
 #: includes/admin/templates/pages/content-analytics/post-type.php:133
 #: includes/admin/templates/pages/content-analytics/single-resource.php:75
-#: includes/admin/templates/pages/content-analytics/single.php:134
-#: src/Service/Admin/Referrals/Views/TabsView.php:138
+#: src/Service/Admin/Referrals/Views/TabsView.php:186
 msgid "Search Engines"
 msgstr ""
 
@@ -2499,7 +2543,6 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:114
 #: includes/admin/templates/pages/content-analytics/post-type.php:134
 #: includes/admin/templates/pages/content-analytics/single-resource.php:76
-#: includes/admin/templates/pages/content-analytics/single.php:135
 msgid "Search engine traffic over the selected period."
 msgstr ""
 
@@ -2507,7 +2550,6 @@ msgstr ""
 #: includes/admin/templates/pages/category-analytics/category-single.php:120
 #: includes/admin/templates/pages/content-analytics/post-type.php:140
 #: includes/admin/templates/pages/content-analytics/single-resource.php:82
-#: includes/admin/templates/pages/content-analytics/single.php:141
 msgid "Sites that sent the most visitors."
 msgstr ""
 
@@ -2590,30 +2632,26 @@ msgstr ""
 msgid "Traffic Trends"
 msgstr ""
 
-#: includes/admin/templates/pages/content-analytics/single.php:31
-#: src/Service/Admin/Referrals/ReferralsPage.php:58
-#: views/components/session-details.php:108
-#: views/components/tables/top-entry-pages.php:19
-#: views/components/tables/visitors-top-entry-pages.php:17
-msgid "Entry Page"
+#: includes/admin/templates/pages/content-analytics/single.php:33
+#: views/components/tables/top-entry-pages.php:22
+#: views/components/tables/top-report.php:43
+#: views/components/tables/visitors-top-entry-pages.php:20
+msgid "Entrances"
 msgstr ""
 
-#: includes/admin/templates/pages/content-analytics/single.php:34
-msgid "Number of times this content was the first page visited in a session."
-msgstr ""
-
+#. translators: %s: share of visitors, e.g. "44%"
 #: includes/admin/templates/pages/content-analytics/single.php:37
-#: views/components/session-details.php:127
-msgid "Exit Page"
+#, php-format
+msgid "%s of visitors"
+msgstr ""
+
+#: includes/admin/templates/pages/content-analytics/single.php:38
+msgid "Visits that started on this page."
 msgstr ""
 
 #: includes/admin/templates/pages/content-analytics/single.php:41
-msgid "Number of times this content was the last page viewed before a session ended."
-msgstr ""
-
-#: includes/admin/templates/pages/content-analytics/single.php:44
 #: views/components/tables/top-entry-pages.php:25
-#: views/components/tables/top-report.php:39
+#: views/components/tables/top-report.php:47
 #: views/components/tables/visitors-top-entry-pages.php:23
 #: views/metabox/most-visited-pages.php:16
 #: views/pages/page-insights/overview.php:34
@@ -2621,28 +2659,43 @@ msgstr ""
 msgid "Bounce Rate"
 msgstr ""
 
-#: includes/admin/templates/pages/content-analytics/single.php:50
-msgid "Share of visits that landed on this content and viewed no other page. A visit is one visitor on one day."
+#: includes/admin/templates/pages/content-analytics/single.php:47
+msgid "Share of visits that started on this page and saw no other page. A visit is one visitor on one day. Lower is better."
 msgstr ""
 
-#: includes/admin/templates/pages/content-analytics/single.php:53
+#: includes/admin/templates/pages/content-analytics/single.php:50
+#: views/components/tables/top-report.php:51
 msgid "Exit Rate"
 msgstr ""
 
-#: includes/admin/templates/pages/content-analytics/single.php:58
-msgid "Percentage of total views that ended on this content."
+#: includes/admin/templates/pages/content-analytics/single.php:56
+msgid "Share of visitors of this page whose visit ended here. Lower is better."
 msgstr ""
 
-#. translators: %s: string value
-#: includes/admin/templates/pages/content-analytics/single.php:67
+#. translators: %s: number of words
+#: includes/admin/templates/pages/content-analytics/single.php:66
+#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:197
 #, php-format
-msgid "Total number of words in this %s."
+msgid "%s word"
+msgid_plural "%s words"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of comments
+#: includes/admin/templates/pages/content-analytics/single.php:72
+#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:192
+#, php-format
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/templates/pages/content-analytics/single.php:131
+msgid "Sites that sent visitors here"
 msgstr ""
 
-#. translators: %s: string value
-#: includes/admin/templates/pages/content-analytics/single.php:77
-#, php-format
-msgid "Approved comments on this %s."
+#: includes/admin/templates/pages/content-analytics/single.php:132
+msgid "Other websites whose links brought visitors to this page."
 msgstr ""
 
 #: includes/admin/templates/pages/devices/browsers.php:21
@@ -2664,8 +2717,8 @@ msgstr ""
 #: includes/admin/templates/pages/geographic/cities.php:37
 #: includes/admin/templates/pages/geographic/countries.php:31
 #: views/components/tables/geographic-top-countries.php:38
-#: views/components/tables/referrers.php:45
-#: views/pages/referrals/source-categories.php:43
+#: views/components/tables/referrers.php:52
+#: views/pages/referrals/source-categories.php:45
 msgid "Share"
 msgstr ""
 
@@ -2677,7 +2730,6 @@ msgstr ""
 #: includes/admin/templates/pages/devices/overview.php:14
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:190
 #: src/Service/Admin/SiteHealthInfo.php:413
-#: views/pages/referrals/overview.php:61
 #: views/pages/visitor-insights/overview.php:95
 msgid "Top Browsers"
 msgstr ""
@@ -2706,7 +2758,6 @@ msgstr ""
 
 #: includes/admin/templates/pages/devices/overview.php:202
 #: src/Service/Admin/Devices/Views/TabsView.php:133
-#: views/pages/visitor-insights/overview.php:67
 msgid "Device Categories"
 msgstr ""
 
@@ -2723,6 +2774,7 @@ msgid "Exclusions Over Time"
 msgstr ""
 
 #: includes/admin/templates/pages/exclusions.php:32
+#: views/components/tables/referrers.php:44
 msgid "Type"
 msgstr ""
 
@@ -2764,7 +2816,6 @@ msgid "Share of Europe"
 msgstr ""
 
 #: includes/admin/templates/pages/geographic/overview.php:18
-#: views/pages/referrals/overview.php:23
 #: views/pages/visitor-insights/overview.php:34
 msgid "Top Country"
 msgstr ""
@@ -2872,10 +2923,6 @@ msgstr ""
 msgid "Improve WP Statistics accuracy"
 msgstr ""
 
-#: includes/admin/templates/pages/help-center.php:68
-msgid "Counting Unique Visitors Without Cookies"
-msgstr ""
-
 #: includes/admin/templates/pages/help-center.php:73
 msgid "Connect WP Statistics to consent plugins"
 msgstr ""
@@ -2916,7 +2963,7 @@ msgid "Find easy, step-by-step instructions to track user activity, analyze data
 msgstr ""
 
 #: includes/admin/templates/pages/help-center.php:125
-#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:98
+#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:103
 msgid "Privacy"
 msgstr ""
 
@@ -3026,7 +3073,7 @@ msgstr ""
 #. translators: %s: string value
 #: includes/admin/templates/pages/privacy-audit.php:20
 #, php-format
-msgid "When you resolve this item, be sure to update your website’s privacy policy accordingly. You can find a helper message that matches your setup in <b>WP Admin > Settings > Privacy > </b> <a href=\"%s\">Privacy Guide</a>. Keeping the policy accurate supports compliance and transparency for your users."
+msgid "When you resolve this item, be sure to update your website's privacy policy accordingly. You can find a helper message that matches your setup in <b>WP Admin > Settings > Privacy > </b> <a href=\"%s\">Privacy Guide</a>. Keeping the policy accurate supports compliance and transparency for your users."
 msgstr ""
 
 #: includes/admin/templates/pages/privacy-audit.php:29
@@ -3059,20 +3106,44 @@ msgstr ""
 
 #. translators: %s: string value
 #: includes/admin/templates/settings/access-level.php:110
-msgid "<b>Hints on Capabilities:</b>"
+msgid "Hints on Capabilities:"
 msgstr ""
 
-#: includes/admin/templates/settings/access-level.php:111
-msgid "<ul><li><code>manage_network</code> corresponds to the Super Admin role in a network setup.</li><li><code>manage_options</code> is typically an Administrator capability.</li><li><code>edit_others_posts</code> is usually associated with the Editor role.</li><li><code>publish_posts</code> is a capability given to Authors.</li><li>... and so on. Remember, capabilities define what a user role can do, and roles are a collection of these capabilities.</li></ul>"
+#. translators: %s: capability name wrapped in a code tag.
+#: includes/admin/templates/settings/access-level.php:116
+#, php-format
+msgid "%s corresponds to the Super Admin role in a network setup."
+msgstr ""
+
+#. translators: %s: capability name wrapped in a code tag.
+#: includes/admin/templates/settings/access-level.php:118
+#, php-format
+msgid "%s is typically an Administrator capability."
+msgstr ""
+
+#. translators: %s: capability name wrapped in a code tag.
+#: includes/admin/templates/settings/access-level.php:120
+#, php-format
+msgid "%s is usually associated with the Editor role."
+msgstr ""
+
+#. translators: %s: capability name wrapped in a code tag.
+#: includes/admin/templates/settings/access-level.php:122
+#, php-format
+msgid "%s is a capability given to Authors."
+msgstr ""
+
+#: includes/admin/templates/settings/access-level.php:128
+msgid "... and so on. Remember, capabilities define what a user role can do, and roles are a collection of these capabilities."
 msgstr ""
 
 #. translators: %s: string value
-#: includes/admin/templates/settings/access-level.php:112
+#: includes/admin/templates/settings/access-level.php:131
 #, php-format
 msgid "If your needs go beyond the default capabilities and roles, or you wish for a more granular control, consider using the <a href=\"%s\" target=\"_blank\">Capability Manager Enhanced</a> plugin for a robust solution."
 msgstr ""
 
-#: includes/admin/templates/settings/access-level.php:120
+#: includes/admin/templates/settings/access-level.php:139
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:404
 #: includes/admin/templates/settings/add-ons/customization.php:297
 #: includes/admin/templates/settings/add-ons/data-plus.php:96
@@ -3085,7 +3156,7 @@ msgstr ""
 #: includes/admin/templates/settings/display.php:154
 #: includes/admin/templates/settings/exclusions.php:221
 #: includes/admin/templates/settings/general.php:134
-#: includes/admin/templates/settings/notifications.php:197
+#: includes/admin/templates/settings/notifications.php:198
 #: includes/admin/templates/settings/privacy.php:183
 msgid "Update"
 msgstr ""
@@ -3129,7 +3200,7 @@ msgid "Select Reporting Period"
 msgstr ""
 
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:71
-#: includes/admin/templates/settings/notifications.php:85
+#: includes/admin/templates/settings/notifications.php:86
 msgid "Disable"
 msgstr ""
 
@@ -3182,7 +3253,7 @@ msgstr ""
 #: includes/admin/templates/settings/general.php:33
 #: includes/admin/templates/settings/general.php:53
 #: includes/admin/templates/settings/general.php:115
-#: includes/admin/templates/settings/notifications.php:173
+#: includes/admin/templates/settings/notifications.php:174
 #: includes/admin/templates/settings/privacy.php:62
 #: includes/admin/templates/settings/privacy.php:80
 #: includes/admin/templates/settings/privacy.php:101
@@ -3249,7 +3320,6 @@ msgstr ""
 #: src/Service/Admin/SiteHealthInfo.php:408
 #: views/components/tables/geographic-top-countries.php:18
 #: views/components/tables/top-countries.php:12
-#: views/pages/referrals/overview.php:56
 #: views/pages/visitor-insights/overview.php:72
 msgid "Top Countries"
 msgstr ""
@@ -3299,24 +3369,24 @@ msgstr ""
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:250
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:252
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:260
-#: includes/admin/templates/settings/notifications.php:145
+#: includes/admin/templates/settings/notifications.php:146
 msgid "Email Header Customization"
 msgstr ""
 
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:262
-#: includes/admin/templates/settings/notifications.php:150
+#: includes/admin/templates/settings/notifications.php:151
 msgid "Add a custom header to your email reports to introduce your brand or report summary."
 msgstr ""
 
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:269
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:271
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:279
-#: includes/admin/templates/settings/notifications.php:156
+#: includes/admin/templates/settings/notifications.php:157
 msgid "Email Footer Customization"
 msgstr ""
 
 #: includes/admin/templates/settings/add-ons/advanced-reporting.php:281
-#: includes/admin/templates/settings/notifications.php:161
+#: includes/admin/templates/settings/notifications.php:162
 msgid "Insert a custom footer in your email reports for additional notes, disclaimers, or contact information."
 msgstr ""
 
@@ -3399,34 +3469,34 @@ msgstr ""
 #: src/Service/Admin/CategoryAnalytics/CategoryAnalyticsManager.php:27
 #: src/Service/Admin/CategoryAnalytics/Views/SingleView.php:80
 #: src/Service/Admin/CategoryAnalytics/Views/TabsView.php:56
-#: src/Service/Admin/PageHeader/SingleHeaders.php:334
+#: src/Service/Admin/PageHeader/SingleHeaders.php:306
 msgid "Category Analytics"
 msgstr ""
 
 #: includes/admin/templates/settings/add-ons/customization.php:24
 #: src/Service/Admin/Geographic/GeographicManager.php:27
 #: src/Service/Admin/Geographic/Views/TabsView.php:87
-#: src/Service/Admin/PageHeader/SingleHeaders.php:407
+#: src/Service/Admin/PageHeader/SingleHeaders.php:379
 msgid "Geographic"
 msgstr ""
 
 #: includes/admin/templates/settings/add-ons/customization.php:25
 #: src/Service/Admin/Devices/DevicesManager.php:27
 #: src/Service/Admin/Devices/Views/TabsView.php:89
-#: src/Service/Admin/PageHeader/SingleHeaders.php:438
+#: src/Service/Admin/PageHeader/SingleHeaders.php:410
 msgid "Devices"
 msgstr ""
 
 #: includes/admin/templates/settings/add-ons/customization.php:26
 #: includes/admin/templates/settings/add-ons/data-plus.php:42
-#: src/Service/Admin/PageHeader/SingleHeaders.php:482
+#: src/Service/Admin/PageHeader/SingleHeaders.php:454
 #: src/Service/Admin/SiteHealthInfo.php:484
 msgid "Link Tracker"
 msgstr ""
 
 #: includes/admin/templates/settings/add-ons/customization.php:27
 #: includes/admin/templates/settings/add-ons/data-plus.php:55
-#: src/Service/Admin/PageHeader/SingleHeaders.php:482
+#: src/Service/Admin/PageHeader/SingleHeaders.php:454
 #: src/Service/Admin/SiteHealthInfo.php:489
 msgid "Download Tracker"
 msgstr ""
@@ -3752,6 +3822,7 @@ msgid "Direct integration guide"
 msgstr ""
 
 #: includes/admin/templates/settings/add-ons/marketing.php:239
+#: views/components/tables/top-sites.php:52
 #: views/pages/network/overview.php:114
 msgid "Site"
 msgstr ""
@@ -3774,7 +3845,7 @@ msgid "Generate and validate UTM-tagged links."
 msgstr ""
 
 #: includes/admin/templates/settings/add-ons/mini-chart.php:17
-#: src/Service/Admin/PageHeader/SingleHeaders.php:389
+#: src/Service/Admin/PageHeader/SingleHeaders.php:361
 msgid "Posts"
 msgstr ""
 
@@ -4143,7 +4214,6 @@ msgstr ""
 
 #: includes/admin/templates/settings/advanced.php:321
 #: views/components/tables/top-entry-pages.php:58
-#: views/components/tables/top-report.php:100
 msgid "at"
 msgstr ""
 
@@ -4234,7 +4304,7 @@ msgstr ""
 #. translators: %s: string value
 #: includes/admin/templates/settings/advanced.php:497
 #, php-format
-msgid "Reduce database size and speed up reports. Each night at 00:00 (your WordPress timezone), data older than the period below is aggregated: we keep total Visitors and Views for the whole site and for each page, and delete the detailed rows. This cannot be undone. All-time reports still show Visitors/Views. %s"
+msgid "Reduce database size and speed up reports. Each night at 00:00 (your WordPress timezone), data older than the period below is aggregated: WP Statistics keeps total Visitors and Views for the whole site and total Views for each page, and delete the detailed rows. This cannot be undone. All-time reports still show Visitors/Views. %s"
 msgstr ""
 
 #: includes/admin/templates/settings/advanced.php:501
@@ -4475,7 +4545,7 @@ msgid "Geolocation Exclusions"
 msgstr ""
 
 #: includes/admin/templates/settings/exclusions.php:119
-#: views/pages/tracker-debugger/tracker-debugger.php:401
+#: views/pages/tracker-debugger/tracker-debugger.php:418
 msgid "Exclude Countries"
 msgstr ""
 
@@ -4484,7 +4554,7 @@ msgid "Enter the country codes of the countries you want to exclude from trackin
 msgstr ""
 
 #: includes/admin/templates/settings/exclusions.php:127
-#: views/pages/tracker-debugger/tracker-debugger.php:394
+#: views/pages/tracker-debugger/tracker-debugger.php:411
 msgid "Include Countries"
 msgstr ""
 
@@ -4665,144 +4735,145 @@ msgstr ""
 msgid "Use the Tracker Debugger to inspect and troubleshoot your tracking script, ensuring accurate data collection."
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:21
+#: includes/admin/templates/settings/notifications.php:22
 msgid "Email Configuration"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:26
+#: includes/admin/templates/settings/notifications.php:27
 msgid "Recipient Email Addresses"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:34
+#: includes/admin/templates/settings/notifications.php:35
 msgid "Enter email addresses to receive reports. Use a comma to separate multiple addresses. If this field is left empty, the \"Administration Email Address\" from the \"General Settings\" of WordPress will be used."
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:45
+#: includes/admin/templates/settings/notifications.php:46
 msgid "Tracking Alerts"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:50
+#: includes/admin/templates/settings/notifications.php:51
 msgid "Visits Stopped"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:54
+#: includes/admin/templates/settings/notifications.php:55
 msgid "Email me when visits stop being recorded"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:55
-msgid "Checks once a day. If your site usually gets visitors and none were recorded for more than a day, we send one email to the addresses above, and one more when visits are recorded again."
+#: includes/admin/templates/settings/notifications.php:56
+msgid "Checks once a day. If your site usually gets visitors and none were recorded for more than a day, WP Statistics sends one email to the addresses above, and one more when visits are recorded again."
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:67
+#: includes/admin/templates/settings/notifications.php:68
 msgid "Automated Report Delivery"
 msgstr ""
 
 #. translators: %1$s: string value, %2$s: string value
-#: includes/admin/templates/settings/notifications.php:73
+#: includes/admin/templates/settings/notifications.php:74
 #, php-format
 msgid "Your next report is scheduled to be sent on <b>%1$s at %2$s</b>."
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:81
+#: includes/admin/templates/settings/notifications.php:82
 #: src/Service/Admin/SiteHealthInfo.php:235
 msgid "Report Frequency"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:92
+#: includes/admin/templates/settings/notifications.php:93
 msgid "Select the frequency of report deliveries."
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:98
+#: includes/admin/templates/settings/notifications.php:99
 msgid "Delivery Method"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:106
+#: includes/admin/templates/settings/notifications.php:107
 #: src/Service/Analytics/Referrals/SourceChannels.php:31
+#: views/components/tables/channels-compared.php:46
 msgid "SMS"
 msgstr ""
 
 #. translators: %s: string value
-#: includes/admin/templates/settings/notifications.php:110
+#: includes/admin/templates/settings/notifications.php:111
 #, php-format
 msgid "Select your preferred method for receiving reports: via email or SMS. (Note: SMS notifications only include the Custom Report. For full reports, please choose email. SMS notifications are sent using the %s Plugin to the Admin Mobile Number)."
 msgstr ""
 
 #. translators: %s: string value
-#: includes/admin/templates/settings/notifications.php:110
+#: includes/admin/templates/settings/notifications.php:111
 msgid "WP SMS"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:116
+#: includes/admin/templates/settings/notifications.php:117
 msgid "Custom Report"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:121
+#: includes/admin/templates/settings/notifications.php:122
 msgid "Using WP Statistics shortcodes to display specific statistics."
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:124
+#: includes/admin/templates/settings/notifications.php:125
 msgid "Insert any of the following shortcode examples to show corresponding data:"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:126
+#: includes/admin/templates/settings/notifications.php:127
 #: includes/class-wp-statistics-widget.php:56
 #: includes/class-wp-statistics-widget.php:273
 msgid "Today's Visitors"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:128
+#: includes/admin/templates/settings/notifications.php:129
 #: includes/class-wp-statistics-widget.php:49
 #: includes/class-wp-statistics-widget.php:269
 msgid "Today's Views"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:130
+#: includes/admin/templates/settings/notifications.php:131
 #: includes/class-wp-statistics-widget.php:70
 #: includes/class-wp-statistics-widget.php:281
 msgid "Yesterday's Visitors"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:132
+#: includes/admin/templates/settings/notifications.php:133
 #: includes/class-wp-statistics-widget.php:63
 #: includes/class-wp-statistics-widget.php:277
 msgid "Yesterday's Views"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:134
+#: includes/admin/templates/settings/notifications.php:135
 #: includes/class-wp-statistics-widget.php:105
 #: includes/class-wp-statistics-widget.php:301
 msgid "Total Visitors"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:136
+#: includes/admin/templates/settings/notifications.php:137
 #: includes/class-wp-statistics-widget.php:98
 #: includes/class-wp-statistics-widget.php:297
-#: views/components/session-details.php:145
+#: views/components/session-details.php:147
 #: views/components/tables/views.php:27
 msgid "Total Views"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:139
+#: includes/admin/templates/settings/notifications.php:140
 msgid "Refer to our complete <a href=\"https://wp-statistics.com/resources/shortcodes/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings\" target=\"_blank\">shortcode guide</a> for more options."
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:169
+#: includes/admin/templates/settings/notifications.php:170
 msgid "Privacy Audit issues"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:174
+#: includes/admin/templates/settings/notifications.php:175
 msgid "Include open audit issues in each report email."
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:183
+#: includes/admin/templates/settings/notifications.php:184
 msgid "Enhanced Visual Report"
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:187
+#: includes/admin/templates/settings/notifications.php:188
 msgid "Charts and graphs in your email reports come with the Advanced Reporting add-on."
 msgstr ""
 
-#: includes/admin/templates/settings/notifications.php:188
+#: includes/admin/templates/settings/notifications.php:189
 #: includes/class-wp-statistics-admin-bar.php:171
 #: views/components/lock-sections/inline-teaser.php:87
 #: views/metabox/go-premium.php:28
@@ -4819,7 +4890,7 @@ msgid "Anonymize IP Addresses"
 msgstr ""
 
 #: includes/admin/templates/settings/privacy.php:63
-msgid "Masks the last segment of a user's IP address for privacy, complying with GDPR and preventing the full IP from being stored. More details can be found at <a href=\"https://wp-statistics.com/resources/avoiding-pii-data-collection/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings\" target=\"_blank\">Avoiding PII Data Collection.</a>"
+msgid "Masks the last segment of a user's IP address for privacy, which helps with GDPR by never storing the full IP. More details can be found at <a href=\"https://wp-statistics.com/resources/avoiding-pii-data-collection/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings\" target=\"_blank\">Avoiding PII Data Collection.</a>"
 msgstr ""
 
 #: includes/admin/templates/settings/privacy.php:71
@@ -4828,7 +4899,7 @@ msgid "Hash IP Addresses"
 msgstr ""
 
 #: includes/admin/templates/settings/privacy.php:81
-msgid "Transforms IP addresses into a unique, non-reversible string using a secure algorithm, enhancing privacy protection and complying with data privacy regulations. For an in-depth explanation, refer to <a href=\"https://wp-statistics.com/resources/counting-unique-visitors-without-cookies/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings\" target=\"_blank\">Counting Unique Visitors Without Cookies</a>."
+msgid "Transforms IP addresses into a unique, non-reversible string using a secure algorithm, which helps with data privacy rules. For an in-depth explanation, refer to <a href=\"https://wp-statistics.com/resources/counting-unique-visitors-without-cookies/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings\" target=\"_blank\">Counting Unique Visitors Without Cookies</a>."
 msgstr ""
 
 #: includes/admin/templates/settings/privacy.php:91
@@ -4850,7 +4921,6 @@ msgstr ""
 #: includes/admin/templates/settings/privacy.php:123
 #: includes/class-wp-statistics-shortcode.php:340
 #: src/Service/Admin/SiteHealthInfo.php:323
-#: views/components/visitor-profile.php:142
 msgid "None"
 msgstr ""
 
@@ -4884,7 +4954,7 @@ msgid "Anonymous Tracking"
 msgstr ""
 
 #: includes/admin/templates/settings/privacy.php:163
-msgid "When this option is enabled, WP Statistics avoids recording Personally Identifiable Information (PII). With Borlabs Cookie, visits recorded after consent are anonymous; visitors who decline are not counted, because Borlabs Cookie does not load the tracker for them. With CookieYes, visitors who decline are not counted."
+msgid "When this option is enabled, WP Statistics masks and hashes IP addresses and keeps no user agent or user ID. Allowed URL parameters, such as utm_ tags, are still stored. With Borlabs Cookie, visits recorded after consent are anonymous; visitors who decline are not counted, because Borlabs Cookie does not load the tracker for them. With CookieYes, visitors who decline are not counted."
 msgstr ""
 
 #: includes/admin/templates/settings/privacy.php:164
@@ -5055,7 +5125,7 @@ msgid "Self Referral"
 msgstr ""
 
 #: includes/class-wp-statistics-exclusion.php:35
-#: includes/class-wp-statistics-pages.php:430
+#: includes/class-wp-statistics-pages.php:438
 msgid "Login Page"
 msgstr ""
 
@@ -5064,7 +5134,7 @@ msgid "Admin Page"
 msgstr ""
 
 #: includes/class-wp-statistics-exclusion.php:37
-#: includes/class-wp-statistics-pages.php:427
+#: includes/class-wp-statistics-pages.php:435
 msgid "Feed"
 msgstr ""
 
@@ -5156,87 +5226,191 @@ msgstr ""
 msgid "Tags"
 msgstr ""
 
-#: includes/class-wp-statistics-helper.php:1653
-msgid "a year"
-msgstr ""
+#. translators: %d: number of years.
+#: includes/class-wp-statistics-helper.php:1654
+#, php-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/class-wp-statistics-helper.php:1655
-msgid "a month"
-msgstr ""
+#. translators: %d: number of months.
+#: includes/class-wp-statistics-helper.php:1657
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/class-wp-statistics-helper.php:1658
-msgid "a week"
-msgstr ""
+#. translators: %d: number of weeks.
+#: includes/class-wp-statistics-helper.php:1661
+#, php-format
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/class-wp-statistics-helper.php:1660
-msgid "a day"
-msgstr ""
+#. translators: %d: number of days.
+#: includes/class-wp-statistics-helper.php:1664
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/class-wp-statistics-helper.php:1746
+#: includes/class-wp-statistics-helper.php:1781
 msgid "Optimize Your Content Strategy"
 msgstr ""
 
-#: includes/class-wp-statistics-helper.php:1748
-#, php-format
-msgid "For maximum accuracy, enable the cache compatibility mode on your website and check your filtering settings. By following these steps, traffic data becomes more accurate. <div style=\"margin-top: 16px\">For more details, read <a href=\"%1$s\" style=\"color:#5100FD;font-size:14px;line-height:16.41px;font-weight:500;border-bottom: 1px solid #5100FD;text-decoration: none\" target=\"_blank\">%2$s <img width=\"6.67\" height=\"10.91\" style=\"margin-"
-msgstr ""
-
-#: includes/class-wp-statistics-helper.php:1755
-msgid "Optimize Your Data Accuracy"
-msgstr ""
-
-#: includes/class-wp-statistics-helper.php:1759
-msgid "Keep the plugin up-to-date"
-msgstr ""
-
-#: includes/class-wp-statistics-helper.php:1760
-msgid "Ensure that your WP Statistics plugin is up-to-date in order to get the latest features and security improvements."
-msgstr ""
-
-#: includes/class-wp-statistics-helper.php:1763
-msgid "Maintain Privacy Compliance"
-msgstr ""
-
-#: includes/class-wp-statistics-helper.php:1767
-msgid "WordPress Export and Erasure"
-msgstr ""
-
-#: includes/class-wp-statistics-helper.php:1771
-msgid "Track Links and Downloads"
-msgstr ""
-
-#: includes/class-wp-statistics-helper.php:1775
-msgid "Advanced Filtering"
-msgstr ""
-
-#: includes/class-wp-statistics-helper.php:1779
-msgid "Weekly Performance Overview"
-msgstr ""
-
 #: includes/class-wp-statistics-helper.php:1783
-msgid "Traffic by Hour Widget"
+#: includes/class-wp-statistics-helper.php:1793
+msgid "For maximum accuracy, enable the cache compatibility mode on your website and check your filtering settings. By following these steps, traffic data becomes more accurate."
 msgstr ""
 
+#: includes/class-wp-statistics-helper.php:1785
+#: includes/class-wp-statistics-helper.php:1795
+msgid "Enhancing Data Accuracy"
+msgstr ""
+
+#. translators: %s: link to the resource, for example "Enhancing Data Accuracy".
 #: includes/class-wp-statistics-helper.php:1787
-msgid "Content-Specific Analytics"
+#: includes/class-wp-statistics-helper.php:1797
+#, php-format
+msgid "For more details, read %s"
 msgstr ""
 
 #: includes/class-wp-statistics-helper.php:1791
+msgid "Optimize Your Data Accuracy"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1801
+msgid "Keep the plugin up-to-date"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1802
+msgid "Ensure that your WP Statistics plugin is up-to-date in order to get the latest features and security improvements."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1805
+msgid "Maintain Privacy Compliance"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1807
+msgid "To ensure that your website complies with the latest privacy standards, use the Privacy Audit feature in WP Statistics. It provides actionable recommendations for improving your privacy compliance by assessing your WP Statistics' current settings."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1809
+msgid "Privacy Audit Guide"
+msgstr ""
+
+#. translators: %s: link to the resource, for example "Privacy Audit Guide".
+#: includes/class-wp-statistics-helper.php:1811
+#, php-format
+msgid "For more information, refer to our %s"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1815
+msgid "WordPress Export and Erasure"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1817
+msgid "If you record PII data with WP Statistics, use WordPress data export and erasure features to manage this information. This ensures compliance with privacy regulations like GDPR."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1819
+msgid "Data Export and Erasure Guide"
+msgstr ""
+
+#. translators: %s: link to the resource, for example "Data Export and Erasure Guide".
+#: includes/class-wp-statistics-helper.php:1821
+#, php-format
+msgid "For more details, see our %s"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1825
+msgid "Track Links and Downloads"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1827
+msgid "Track how users interact with your site's links and downloads using the Link and Download Tracker feature. You can use this information to improve content engagement and understand user behavior."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1829
+#: includes/class-wp-statistics-helper.php:1837
+#: includes/class-wp-statistics-helper.php:1845
+#: includes/class-wp-statistics-helper.php:1853
+#: includes/class-wp-statistics-helper.php:1861
+#: includes/class-wp-statistics-helper.php:1869
+#: includes/class-wp-statistics-helper.php:1877
+#: includes/class-wp-statistics-helper.php:1885
+#: includes/class-wp-statistics-helper.php:1893
+msgid "Read more"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1833
+msgid "Advanced Filtering"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1835
+msgid "Analyze specific query parameters, including UTM tags, for each piece of content. Tracking marketing campaigns and engagement allows you to refine your strategies and maximize their impact."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1841
+msgid "Weekly Performance Overview"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1843
+msgid "On the Overview page, the Weekly Performance Overview widget provides a quick snapshot of your main metrics. You can analyze traffic changes, identify trends, and make data-driven decisions to improve your site's performance with this feature."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1849
+msgid "Traffic by Hour Widget"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1851
+msgid "On the Overview page, the Traffic by Hour widget displays visitor patterns by hour. Ensure maximum engagement and efficiency by optimizing server resources and scheduling content releases for peak visitor times."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1857
+msgid "Content-Specific Analytics"
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1859
+msgid "Analyze each piece of content in detail, including views, visitor locations, and online visitors. Based on user data, these insights can help you optimize content."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1865
 msgid "Custom Post Type Tracking"
 msgstr ""
 
-#: includes/class-wp-statistics-helper.php:1795
+#: includes/class-wp-statistics-helper.php:1867
+msgid "Track all custom post types as well as posts and pages. This ensures complete analytics across all content types on your site."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1873
 msgid "Custom Taxonomy Analytics"
 msgstr ""
 
-#: includes/class-wp-statistics-helper.php:1799
+#: includes/class-wp-statistics-helper.php:1875
+msgid "Track custom taxonomies along with default taxonomies like Categories and Tags to gain deeper insights into all taxonomies used on your site."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1881
 #: src/Service/Admin/LicenseManagement/Plugin/AddonCatalog.php:84
 #: src/Service/Admin/LicenseManagement/Views/LockedRealTimeStatView.php:18
 msgid "Real-Time Stats"
 msgstr ""
 
+#: includes/class-wp-statistics-helper.php:1883
+msgid "Monitor your website's traffic and activity in real time. Your WordPress statistics are displayed instantly, so you don't need to refresh your page every time someone visits your blog. Watch your website's performance live."
+msgstr ""
+
+#: includes/class-wp-statistics-helper.php:1891
+msgid "Track your content's performance with mini charts. Quick access to traffic data is provided by an admin bar. The chart type and color can be customized according to your preferences. Analyze your content's performance and make informed decisions to enhance its success."
+msgstr ""
+
 #. translators: %s: Name of the request parameter that failed validation.
-#: includes/class-wp-statistics-helper.php:2116
+#: includes/class-wp-statistics-helper.php:2206
 #, php-format
 msgid "Invalid hit/online request (%s)."
 msgstr ""
@@ -5290,34 +5464,34 @@ msgid "Invalid IP address or Range."
 msgstr ""
 
 #. translators: %s: string value
-#: includes/class-wp-statistics-pages.php:403
+#: includes/class-wp-statistics-pages.php:411
 #, php-format
 msgid "Home Page: %s"
 msgstr ""
 
 #. translators: %s: string value
-#: includes/class-wp-statistics-pages.php:403
+#: includes/class-wp-statistics-pages.php:411
 msgid "Home Page"
 msgstr ""
 
-#: includes/class-wp-statistics-pages.php:433
+#: includes/class-wp-statistics-pages.php:441
 msgid "Search Page"
 msgstr ""
 
 #. translators: %s: string value
-#: includes/class-wp-statistics-pages.php:437
+#: includes/class-wp-statistics-pages.php:445
 #, php-format
 msgid "404 not found (%s)"
 msgstr ""
 
 #. translators: %s: string value
-#: includes/class-wp-statistics-pages.php:446
-#: includes/class-wp-statistics-pages.php:450
+#: includes/class-wp-statistics-pages.php:454
+#: includes/class-wp-statistics-pages.php:458
 #, php-format
 msgid "Post Archive: %s"
 msgstr ""
 
-#: includes/class-wp-statistics-pages.php:454
+#: includes/class-wp-statistics-pages.php:462
 msgid "Post Archive"
 msgstr ""
 
@@ -5373,31 +5547,31 @@ msgstr ""
 msgid "Number of views must be greater than or equal to 10!"
 msgstr ""
 
-#: includes/class-wp-statistics-rest-api.php:105
+#: includes/class-wp-statistics-rest-api.php:107
 #: src/Service/Analytics/AnalyticsController.php:55
 msgid "Invalid signature"
 msgstr ""
 
-#: includes/class-wp-statistics-schedule.php:196
+#: includes/class-wp-statistics-schedule.php:197
 msgid "Bi-Weekly"
 msgstr ""
 
-#: includes/class-wp-statistics-schedule.php:210
+#: includes/class-wp-statistics-schedule.php:211
 msgid "Monthly - Random Time"
 msgstr ""
 
-#: includes/class-wp-statistics-schedule.php:274
+#: includes/class-wp-statistics-schedule.php:298
 msgid "Your WP Statistics Report"
 msgstr ""
 
 #. translators: %s: string value
-#: includes/class-wp-statistics-schedule.php:281
+#: includes/class-wp-statistics-schedule.php:305
 #, php-format
 msgid "for %s"
 msgstr ""
 
 #. translators: %1$s: string value, %2$s: string value
-#: includes/class-wp-statistics-schedule.php:284
+#: includes/class-wp-statistics-schedule.php:308
 #, php-format
 msgid "for %1$s to %2$s"
 msgstr ""
@@ -5620,28 +5794,28 @@ msgstr ""
 msgid "Permission Denied"
 msgstr ""
 
-#: src/Abstracts/BasePage.php:58
+#: src/Abstracts/BasePage.php:89
 msgid "Invalid date: provided date range is not valid."
 msgstr ""
 
-#: src/Abstracts/BasePage.php:63
+#: src/Abstracts/BasePage.php:94
 msgid "Invalid date: provided date range is not in the right format."
 msgstr ""
 
-#: src/Abstracts/BasePage.php:68
+#: src/Abstracts/BasePage.php:99
 msgid "Invalid date: starting date is greater than ending date."
 msgstr ""
 
-#: src/Abstracts/BaseTabView.php:20
+#: src/Abstracts/BaseTabView.php:28
 msgid "Invalid tab provided."
 msgstr ""
 
-#: src/Abstracts/MultiViewPage.php:67
+#: src/Abstracts/MultiViewPage.php:99
 msgid "View is not valid."
 msgstr ""
 
 #. translators: %s: string value
-#: src/Abstracts/MultiViewPage.php:75
+#: src/Abstracts/MultiViewPage.php:107
 #, php-format
 msgid "render method is not defined within %s class."
 msgstr ""
@@ -5669,8 +5843,14 @@ msgid "Failed to get success response. URL: %1$s, Method: %2$s, Status Code: %3$
 msgstr ""
 
 #: src/Components/View.php:29
-#: src/Components/View.php:43
+#: src/Components/View.php:47
 msgid "Invalid view name."
+msgstr ""
+
+#. translators: %s: view file path.
+#: src/Components/View.php:37
+#, php-format
+msgid "View file not found: %s"
 msgstr ""
 
 #: src/Decorators/NotificationDecorator.php:146
@@ -5678,43 +5858,42 @@ msgid "ago"
 msgstr ""
 
 #. translators: %s: Source name, for example "Google Ads".
-#: src/Decorators/ReferralDecorator.php:102
+#: src/Decorators/ReferralDecorator.php:119
 #, php-format
 msgid "%s (no referrer)"
 msgstr ""
 
-#: src/Decorators/ReferralDecorator.php:103
-#: views/components/tables/referrers.php:63
+#: src/Decorators/ReferralDecorator.php:120
+#: views/components/tables/referrers.php:73
 msgid "(no referrer)"
 msgstr ""
 
 #. translators: 1: Referrer domain, for example "google.com". 2: Source name, for example "Google Ads".
-#: src/Decorators/ReferralDecorator.php:115
+#: src/Decorators/ReferralDecorator.php:132
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: src/Decorators/VisitorDecorator.php:187
-#: views/components/visitor-information.php:106
-#: views/components/visitor-information.php:124
-#: views/components/visitor-information.php:212
+#: src/Decorators/VisitorDecorator.php:194
+#: views/components/visitor-information.php:104
+#: views/components/visitor-information.php:122
 msgid "Anonymous Visitor"
 msgstr ""
 
 #. translators: 1: short date ("Nov 19"), 2: time ("7:41 pm").
-#: src/Decorators/VisitorDecorator.php:455
+#: src/Decorators/VisitorDecorator.php:467
 #, php-format
 msgctxt "short date and time"
 msgid "%1$s, %2$s"
 msgstr ""
 
-#: src/Decorators/VisitorDecorator.php:605
+#: src/Decorators/VisitorDecorator.php:617
 #: src/Service/Admin/Metabox/Metaboxes/Visitors.php:204
 msgid "Online now"
 msgstr ""
 
 #. translators: %s: Title of the page the visitor is on now.
-#: src/Decorators/VisitorDecorator.php:609
+#: src/Decorators/VisitorDecorator.php:621
 #, php-format
 msgid "Online now · on %s"
 msgstr ""
@@ -5729,6 +5908,14 @@ msgstr ""
 #: src/Exception/SystemErrorException.php:13
 #, php-format
 msgid "System error: %s"
+msgstr ""
+
+#: src/Models/PostsModel.php:552
+#: views/components/tables/channels-compared.php:48
+#: views/components/tables/content-channels.php:20
+#: views/components/visitor-journey.php:79
+#: views/components/visitor-profile.php:129
+msgid "Direct"
 msgstr ""
 
 #: src/Service/Admin/AddonPageFallback.php:133
@@ -5783,11 +5970,15 @@ msgstr ""
 msgid "WordPress"
 msgstr ""
 
-#: src/Service/Admin/AjaxOptionUpdater.php:58
+#: src/Service/Admin/AjaxOptionUpdater.php:71
 msgid "This option cannot be changed here."
 msgstr ""
 
-#: src/Service/Admin/AjaxOptionUpdater.php:69
+#: src/Service/Admin/AjaxOptionUpdater.php:82
+msgid "This value cannot be set here."
+msgstr ""
+
+#: src/Service/Admin/AjaxOptionUpdater.php:87
 msgid "Update option success."
 msgstr ""
 
@@ -5826,7 +6017,7 @@ msgid "Engagement trends over time"
 msgstr ""
 
 #: src/Service/Admin/AuthorAnalytics/Views/AuthorsView.php:77
-#: src/Service/Admin/PageHeader/SingleHeaders.php:366
+#: src/Service/Admin/PageHeader/SingleHeaders.php:338
 msgid "Authors"
 msgstr ""
 
@@ -5882,6 +6073,41 @@ msgstr ""
 
 #: src/Service/Admin/CategoryAnalytics/Views/TabsView.php:99
 msgid "Custom taxonomy reports need the Data Plus add-on."
+msgstr ""
+
+#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:44
+msgid "Campaigns that brought visitors here"
+msgstr ""
+
+#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:45
+msgid "See which campaign links (UTM) brought visitors to this post."
+msgstr ""
+
+#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:48
+#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:66
+#: views/pages/referrals/overview.php:64
+#: views/pages/referrals/source-categories.php:98
+msgid "Unlock with Marketing"
+msgstr ""
+
+#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:62
+msgid "Goals after this page"
+msgstr ""
+
+#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:63
+msgid "See how many readers of this post went on to buy, sign up or book."
+msgstr ""
+
+#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:80
+msgid "Clicks and downloads on this post"
+msgstr ""
+
+#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:81
+msgid "See which links and files readers click on this post."
+msgstr ""
+
+#: src/Service/Admin/ContentAnalytics/ContentAnalyticsManager.php:84
+msgid "Unlock with Data Plus"
 msgstr ""
 
 #: src/Service/Admin/ContentAnalytics/Views/SingleResourceView.php:25
@@ -5987,7 +6213,7 @@ msgid "How visitors found you"
 msgstr ""
 
 #: src/Service/Admin/Geographic/Views/TabsView.php:105
-#: src/Service/Admin/PageHeader/SingleHeaders.php:409
+#: src/Service/Admin/PageHeader/SingleHeaders.php:381
 msgid "Countries"
 msgstr ""
 
@@ -5996,7 +6222,7 @@ msgid "Visitors by country."
 msgstr ""
 
 #: src/Service/Admin/Geographic/Views/TabsView.php:113
-#: src/Service/Admin/PageHeader/SingleHeaders.php:412
+#: src/Service/Admin/PageHeader/SingleHeaders.php:384
 msgid "Cities"
 msgstr ""
 
@@ -6005,7 +6231,7 @@ msgid "Visitors by city."
 msgstr ""
 
 #: src/Service/Admin/Geographic/Views/TabsView.php:121
-#: src/Service/Admin/PageHeader/SingleHeaders.php:412
+#: src/Service/Admin/PageHeader/SingleHeaders.php:384
 msgid "European Countries"
 msgstr ""
 
@@ -6041,26 +6267,10 @@ msgstr ""
 msgid "(no title)"
 msgstr ""
 
-#. translators: %s: number of comments
-#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:194
-#, php-format
-msgid "%s comment"
-msgid_plural "%s comments"
-msgstr[0] ""
-msgstr[1] ""
-
-#. translators: %s: number of words
-#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:199
-#, php-format
-msgid "%s word"
-msgid_plural "%s words"
-msgstr[0] ""
-msgstr[1] ""
-
 #. translators: %s: Number of views.
-#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:210
+#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:208
 #: views/components/meta-box/post-summary-row.php:31
-#: views/components/visitor-information.php:93
+#: views/components/visitor-information.php:91
 #: views/components/visitor-journey.php:66
 #, php-format
 msgid "%s view"
@@ -6069,7 +6279,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of pages
-#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:229
+#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:227
 #, php-format
 msgid "%s page published in this range"
 msgid_plural "%s pages published in this range"
@@ -6077,7 +6287,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of products
-#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:234
+#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:232
 #, php-format
 msgid "%s product published in this range"
 msgid_plural "%s products published in this range"
@@ -6085,13 +6295,13 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: post type name (plural), 2: number published
-#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:242
+#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:240
 #, php-format
 msgid "%1$s published in this range: %2$s"
 msgstr ""
 
 #. translators: %s: number of posts
-#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:247
+#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:245
 #, php-format
 msgid "%s post published in this range"
 msgid_plural "%s posts published in this range"
@@ -6099,7 +6309,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of posts, pages and other content
-#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:251
+#: src/Service/Admin/Leaderboard/LeaderboardPresenter.php:249
 #, php-format
 msgid "%s item published in this range"
 msgid_plural "%s items published in this range"
@@ -6483,6 +6693,10 @@ msgstr ""
 msgid "Install Add-ons"
 msgstr ""
 
+#: src/Service/Admin/LicenseManagement/Views/TabsView.php:262
+msgid "Your License"
+msgstr ""
+
 #. translators: %s: string value
 #: src/Service/Admin/MarketingCampaign/MarketingCampaignFetcher.php:65
 #, php-format
@@ -6601,7 +6815,7 @@ msgid "Latest visitors, the most active in the period, and who is online now."
 msgstr ""
 
 #: src/Service/Admin/Metabox/Metaboxes/Visitors.php:202
-#: views/components/visitor-journey.php:235
+#: views/components/visitor-journey.php:239
 msgid "Latest"
 msgstr ""
 
@@ -6641,62 +6855,69 @@ msgstr ""
 msgid "Invalid request."
 msgstr ""
 
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:79
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:86
 msgid "WP Statistics - Consent Integration Needs Attention"
 msgstr ""
 
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:82
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:89
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:115
+#: views/components/privacy-audit/recommend-consent-attention.php:19
+#: views/components/privacy-audit/recommend-consent-not-counted.php:50
 msgid "Review consent settings ›"
 msgstr ""
 
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:111
+msgid "WP Statistics - Some Visitors Are Not Counted"
+msgstr ""
+
 #. translators: %1$s: string value, %2$s: string value, %3$s: string value
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:153
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:186
 #, php-format
 msgid "<b>WP Statistics Notice:</b> The cache plugin %1$s is detected, please make sure the <code>%2$s</code> file is excluded from file optimization and caching, <a target=\"_blank\" href=\"%3$s\">Click here</a> for more info."
 msgstr ""
 
 #. translators: %1$s: string value, %2$s: string value
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:181
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:214
 #, php-format
 msgid "<b>WP Statistics:</b> Server-Side tracking is deprecated. Please switch to Client-Side for better accuracy. <br> <a href=\"%1$s\">Go to Tracking Settings</a> · <a href=\"%2$s\" target=\"_blank\">Read the Deprecation Guide</a>"
 msgstr ""
 
 #. translators: %1$s: Settings URL, %2$s: Optimization URL, %3$s: Documentation URL
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:220
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:253
 #, php-format
 msgid "<b>WP Statistics Notice (Database Maintenance Recommended):</b> Your database has accumulated many records, which could slow down your site. To improve performance, go to <a href=\"%1$s\">Settings → Data Management</a> to enable the option that stops recording old visitor data, and visit the <a href=\"%2$s\">Optimization page</a> to clean up your database. This process only removes detailed old visitor logs but retains aggregated data. Your other data and overall statistics will remain unchanged. For more details, <a href=\"%3$s\" target=\"_blank\">click here</a>."
 msgstr ""
 
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:258
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:291
 msgid "Your server memory limit is too low. Please contact your hosting provider to increase the memory limit."
 msgstr ""
 
 #. translators: %1$s: string value
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:295
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:328
 #, php-format
 msgid "Please update your email report schedule due to new changes in our latest release: <a href=\"%1$s\">Update Settings</a>."
 msgstr ""
 
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:335
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:368
 msgid "You're using Cloudflare. For better performance, you can switch to using Cloudflare's Geolocation feature instead of MaxMind's GeoIP database. Enable this option in WP Statistics settings."
 msgstr ""
 
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:343
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:376
 msgid "Go to WP Statistics Advanced Settings"
 msgstr ""
 
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:345
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:378
 msgid "Enable this option"
 msgstr ""
 
 #. translators: %1$s: string value
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:383
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:416
 #, php-format
 msgid "<b>WP Statistics:</b> Your database needs a quick update. <a href=\"%1$s\">Run the Database Maintenance tool</a> to keep your stats accurate."
 msgstr ""
 
 #. translators: %1$s: date and time of the last recorded visit, %2$s: Tracker Debugger URL, %3$s: link text
-#: src/Service/Admin/NoticeHandler/GeneralNotices.php:421
+#: src/Service/Admin/NoticeHandler/GeneralNotices.php:454
 #, php-format
 msgid "<b>WP Statistics:</b> No visits have been recorded since %1$s, but your site usually gets visitors. <a href=\"%2$s\">%3$s</a> to find out why."
 msgstr ""
@@ -6777,109 +6998,115 @@ msgstr ""
 msgid "No notifications were found. The API returned an empty response from the following URL: %s"
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:58
+#: src/Service/Admin/Optimization/OptimizationActions.php:59
 msgid "The number of days to purge must be at least 30."
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:86
+#: src/Service/Admin/Optimization/OptimizationActions.php:87
 msgid "Please select at least one field to purge."
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:92
+#: src/Service/Admin/Optimization/OptimizationActions.php:93
 msgid "View count must be 10 or more! Please enter a valid number and try again."
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:101
+#: src/Service/Admin/Optimization/OptimizationActions.php:102
 msgid "Invalid IP address! Please enter a valid IP address and try again."
 msgstr ""
 
 #. translators: %s: string value
-#: src/Service/Admin/Optimization/OptimizationActions.php:123
+#: src/Service/Admin/Optimization/OptimizationActions.php:124
 #, php-format
 msgid "Removed %s visitors."
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:147
+#: src/Service/Admin/Optimization/OptimizationActions.php:148
 msgid "User IDs removed."
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:171
+#: src/Service/Admin/Optimization/OptimizationActions.php:172
 msgid "User agent strings removed."
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:197
+#: src/Service/Admin/Optimization/OptimizationActions.php:198
 msgid "Word count data cleared."
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:232
+#: src/Service/Admin/Optimization/OptimizationActions.php:233
 msgid "Cleaned up query parameters in saved URLs."
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:251
+#: src/Service/Admin/Optimization/OptimizationActions.php:252
 msgid "Enter a valid event name."
 msgstr ""
 
 #. translators: %s: string value
-#: src/Service/Admin/Optimization/OptimizationActions.php:262
+#: src/Service/Admin/Optimization/OptimizationActions.php:263
 #, php-format
 msgid "Event data removed for %s"
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:292
+#: src/Service/Admin/Optimization/OptimizationActions.php:293
 msgid "GeoIP update started."
 msgstr ""
 
 #. translators: %s: string value
-#: src/Service/Admin/Optimization/OptimizationActions.php:295
+#: src/Service/Admin/Optimization/OptimizationActions.php:296
 #, php-format
 msgid "GeoIP update failed: %s"
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:311
+#: src/Service/Admin/Optimization/OptimizationActions.php:312
 msgid "Source channel update started."
 msgstr ""
 
 #. translators: %s: string value
-#: src/Service/Admin/Optimization/OptimizationActions.php:314
+#: src/Service/Admin/Optimization/OptimizationActions.php:315
 #, php-format
 msgid "Source channel update failed: %s"
 msgstr ""
 
 #. translators: %d: number value
-#: src/Service/Admin/Optimization/OptimizationActions.php:332
+#: src/Service/Admin/Optimization/OptimizationActions.php:333
 #, php-format
 msgid "Anonymized `%d` IP addresses."
 msgstr ""
 
 #. translators: %s: string value
-#: src/Service/Admin/Optimization/OptimizationActions.php:335
+#: src/Service/Admin/Optimization/OptimizationActions.php:336
 #, php-format
 msgid "IP anonymization failed: %s"
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:353
+#: src/Service/Admin/Optimization/OptimizationActions.php:354
 msgid "Database issues were found. Refresh this page to show the `Repair` button."
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:356
+#: src/Service/Admin/Optimization/OptimizationActions.php:357
 msgid "Database looks good. No issues found."
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:376
-msgid "Could not repair the database. Please try again."
-msgstr ""
-
-#: src/Service/Admin/Optimization/OptimizationActions.php:379
+#: src/Service/Admin/Optimization/OptimizationActions.php:380
 msgid "Database schema issues were repaired."
 msgstr ""
 
 #. translators: %s: string value
-#: src/Service/Admin/Optimization/OptimizationActions.php:382
+#: src/Service/Admin/Optimization/OptimizationActions.php:383
 #, php-format
 msgid "Failed to repair database schema: %s"
 msgstr ""
 
-#: src/Service/Admin/Optimization/OptimizationActions.php:432
+#. translators: 1: table name, 2: database error message
+#: src/Service/Admin/Optimization/OptimizationActions.php:400
+#, php-format
+msgid "Table %1$s could not be repaired. Database said: %2$s"
+msgstr ""
+
+#: src/Service/Admin/Optimization/OptimizationActions.php:404
+msgid "Could not repair the database. Please try again."
+msgstr ""
+
+#: src/Service/Admin/Optimization/OptimizationActions.php:453
 msgid "Historical Data Successfully Updated."
 msgstr ""
 
@@ -6921,110 +7148,85 @@ msgid "Visitor Insights"
 msgstr ""
 
 #: src/Service/Admin/PageHeader/SingleHeaders.php:153
-#: views/components/visitor-information.php:235
+#: views/components/visitor-information.php:234
 msgid "Logged in"
 msgstr ""
 
 #: src/Service/Admin/PageHeader/SingleHeaders.php:153
-#: views/components/visitor-information.php:235
+#: views/components/visitor-information.php:189
+#: views/components/visitor-information.php:234
 msgid "Anonymous"
 msgstr ""
 
-#. translators: 1: Browser name, 2: Operating system name.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:171
-#: views/components/visitor-information.php:115
-#, php-format
-msgid "%1$s on %2$s"
-msgstr ""
-
 #. translators: %s: Date and time.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:181
+#: src/Service/Admin/PageHeader/SingleHeaders.php:163
 #, php-format
 msgid "Last seen %s"
 msgstr ""
 
-#. translators: %s: Short hash of the visitor's IP, e.g. #e7b398f9.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:191
-#, php-format
-msgid "%s · hashed"
-msgstr ""
-
-#. translators: %s: Short hash of the visitor's IP, e.g. #e7b398f9.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:191
-msgid "Hashed IP"
-msgstr ""
-
-#. translators: %s: Short hash of the visitor's IP, e.g. #e7b398f9.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:192
-#: views/components/session-details.php:26
-#: views/components/visitor-information.php:130
-#: views/components/visitor-information.php:294
-msgid "IP hidden"
-msgstr ""
-
-#: src/Service/Admin/PageHeader/SingleHeaders.php:243
+#: src/Service/Admin/PageHeader/SingleHeaders.php:215
 #: views/components/objects/new-tab-link.php:21
 msgid "Open page in a new tab"
 msgstr ""
 
 #. translators: %s: Date.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:262
+#: src/Service/Admin/PageHeader/SingleHeaders.php:234
 #, php-format
 msgid "Updated %s"
 msgstr ""
 
 #. translators: %s: Number of more terms.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:296
+#: src/Service/Admin/PageHeader/SingleHeaders.php:268
 #, php-format
 msgid "+%s more"
 msgstr ""
 
 #. translators: %s: Number of posts.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:349
+#: src/Service/Admin/PageHeader/SingleHeaders.php:321
 #, php-format
 msgid "%s post"
 msgid_plural "%s posts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Service/Admin/PageHeader/SingleHeaders.php:368
+#: src/Service/Admin/PageHeader/SingleHeaders.php:340
 #: views/components/headers/author-analytics.php:19
 msgid "Unknown User"
 msgstr ""
 
 #. translators: %s: Date.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:385
+#: src/Service/Admin/PageHeader/SingleHeaders.php:357
 #, php-format
 msgid "Joined %s"
 msgstr ""
 
-#: src/Service/Admin/PageHeader/SingleHeaders.php:388
+#: src/Service/Admin/PageHeader/SingleHeaders.php:360
 msgid "Profile"
 msgstr ""
 
 #. translators: %s: City name.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:423
+#: src/Service/Admin/PageHeader/SingleHeaders.php:395
 #, php-format
 msgid "Top city %s"
 msgstr ""
 
 #. translators: %s: Number of browser versions.
-#: src/Service/Admin/PageHeader/SingleHeaders.php:448
+#: src/Service/Admin/PageHeader/SingleHeaders.php:420
 #, php-format
 msgid "%s version"
 msgid_plural "%s versions"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Service/Admin/PageHeader/SingleHeaders.php:452
+#: src/Service/Admin/PageHeader/SingleHeaders.php:424
 msgid "See visitors"
 msgstr ""
 
-#: src/Service/Admin/PageHeader/SingleHeaders.php:467
+#: src/Service/Admin/PageHeader/SingleHeaders.php:439
 msgid "Download"
 msgstr ""
 
-#: src/Service/Admin/PageHeader/SingleHeaders.php:467
+#: src/Service/Admin/PageHeader/SingleHeaders.php:439
 msgid "Link"
 msgstr ""
 
@@ -7035,19 +7237,20 @@ msgstr ""
 
 #: src/Service/Admin/PageInsights/PageInsightsPage.php:76
 #: views/components/tables/404.php:19
+#: views/pages/page-insights/overview.php:164
 msgid "URL"
 msgstr ""
 
 #: src/Service/Admin/PageInsights/PageInsightsPage.php:94
-#: src/Service/Admin/Referrals/ReferralsPage.php:105
-#: src/Service/Admin/Referrals/ReferralsPage.php:198
+#: src/Service/Admin/Referrals/ReferralsPage.php:106
+#: src/Service/Admin/Referrals/ReferralsPage.php:200
 #: src/Service/Admin/VisitorInsights/VisitorInsightsPage.php:105
 #: views/components/objects/header-filter-button.php:2
 msgid "Filter"
 msgstr ""
 
 #: src/Service/Admin/PageInsights/Views/TabsView.php:136
-msgid "Visitors, views and word count for each item."
+msgid "Visitors, views, entrances and exit rate for each page."
 msgstr ""
 
 #: src/Service/Admin/PageInsights/Views/TabsView.php:143
@@ -7088,7 +7291,8 @@ msgstr ""
 msgid "Exit Pages"
 msgstr ""
 
-#: src/Service/Admin/Posts/HitColumnHandler.php:419
+#: src/Service/Admin/Posts/HitColumnHandler.php:563
+#: views/components/lock-sections/locked-card.php:35
 msgid "Unlock"
 msgstr ""
 
@@ -7105,43 +7309,75 @@ msgid "Resolve"
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/AnonymizeIpAddress.php:15
-msgid "The “Anonymize IP Addresses” feature is currently enabled on your website."
+msgid "The \"Anonymize IP Addresses\" feature is currently enabled on your website."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/AnonymizeIpAddress.php:23
-msgid "The “Anonymize IP Addresses” feature is currently disabled on your website."
+msgid "The \"Anonymize IP Addresses\" feature is currently disabled on your website."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/HashIpAddress.php:15
-msgid "The “Hash IP Addresses” feature is currently enabled on your website."
+msgid "The \"Hash IP Addresses\" feature is currently enabled on your website."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/HashIpAddress.php:23
-msgid "The “Hash IP Addresses” feature is currently disabled on your website."
+msgid "The \"Hash IP Addresses\" feature is currently disabled on your website."
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:28
-msgid "Consent Plugin Successfully Integrated"
+#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:88
+msgid "Consent Plugin Connected"
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:37
+#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:104
+msgid "Consent Integration Needs Attention"
+msgstr ""
+
+#. translators: %s: consent plugin name, for example "Real Cookie Banner".
+#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:116
+#, php-format
+msgid "%s Does Not Ask About WP Statistics"
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:128
 msgid "Review Consent Requirements"
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:46
-msgid "Respect Visitor Privacy with Consent Plugins"
+#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:140
+msgid "Some Visitors Are Not Counted"
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:150
+msgid "Optional: Connect a Consent Plugin"
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:167
+msgid "Real Cookie Banner does not ask visitors about WP Statistics (there is no WP Statistics service, or the banner is off), so every visitor is counted. Your settings do not record full IP addresses, user agents or user IDs, so this is fine."
+msgstr ""
+
+#. translators: %s: consent plugin name, for example "WP Consent API".
+#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:171
+#, php-format
+msgid "WP Statistics follows each visitor's choice in %s."
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:174
+msgid "Your banner is opt-out, so visitors are counted until they decline statistics cookies."
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Audits/RecommendConsent.php:177
+msgid "Every visitor can be counted."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/RecordUserPageVisits.php:21
-msgid "The “Track Logged-In User Activity” feature is currently disabled on your website."
+msgid "The \"Track Logged-In User Activity\" feature is currently disabled on your website."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/RecordUserPageVisits.php:29
-msgid "The “Track Logged-In User Activity” feature is currently enabled on your website."
+msgid "The \"Track Logged-In User Activity\" feature is currently enabled on your website."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/StoredUserAgentStringData.php:29
-msgid "Previous Use of “Store Entire User Agent String” Detected"
+msgid "Previous Use of \"Store Entire User Agent String\" Detected"
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/StoredUserIdData.php:29
@@ -7149,35 +7385,78 @@ msgid "Previous Recording of User IDs Detected"
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/StoreUserAgentString.php:21
-msgid "The “Store Entire User Agent String” feature is currently disabled on your website."
+msgid "The \"Store Entire User Agent String\" feature is currently disabled on your website."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/StoreUserAgentString.php:29
-msgid "The “Store Entire User Agent String” feature is currently enabled on your website."
+msgid "The \"Store Entire User Agent String\" feature is currently enabled on your website."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Audits/UnhashedIpAddress.php:29
 msgid "Unhashed IP Addresses Detected"
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:15
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:18
 msgid "Does WP Statistics require consent?"
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:23
-msgid "User Consent Not Required."
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:22
+msgid "Your consent setup makes WP Statistics record every visit anonymously: no full IP address, no user agent string and no user ID is kept. Under these settings WP Statistics does not record names, emails or full IP addresses."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:24
-msgid "<p>Based on your current configuration, WP Statistics is not recording any personal data. Consequently, under these settings, your use of WP Statistics does not require obtaining user consent. This approach aligns with privacy-focused analytics, minimizing compliance burdens while respecting user privacy.</p>"
+msgid "With your current settings, WP Statistics does not record full IP addresses, user agents or user IDs, so in many countries it does not need visitor consent. Page addresses keep their campaign tags (utm_) and search terms, so avoid links that put personal details in them. Check the laws that apply to your site if you are unsure."
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:30
-msgid "User Consent Required."
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:27
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:27
+#: views/components/privacy-audit/recommend-consent-not-asked.php:27
+#: views/components/privacy-audit/recommend-consent-not-counted.php:32
+msgid "These settings make WP Statistics record personal data:"
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:31
-msgid "<p>Your current settings indicate that WP Statistics is configured to collect personal data. In this case, it is essential to obtain user consent to comply with privacy laws and regulations. For detailed information on which settings may necessitate user consent and how to adjust them, please refer to the <b>Privacy Audit</b> section of this page.</p><p>To have consent for WP Statistics on your site, read <a target=\"_blank\" href=\"https://wp-statistics.com/resources/integrating-wp-statistics-with-consent-management-plugins/?utm_source=wp-statistics&utm_medium=link&utm_campaign=privacy\">Integrating WP Statistics with Consent Management Plugins</a>.</p>"
+msgid "Visitor consent may be required where your site operates. Change these settings to stop recording personal data, or use a consent plugin to ask visitors first."
+msgstr ""
+
+#. translators: %s: consent plugin name, for example "WP Consent API".
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:37
+#, php-format
+msgid "WP Statistics already follows the visitor's choice in %s."
+msgstr ""
+
+#. translators: 1: link to the privacy settings, 2: link to the consent guide.
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:44
+#, php-format
+msgid "Change them in %1$s. To set up consent, read %2$s."
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:46
+msgid "Integrating WP Statistics with Consent Management Plugins"
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:54
+msgid "User Consent Not Required."
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:61
+msgid "User Consent May Be Required."
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:92
+msgid "Hash IP Addresses is off."
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:96
+msgid "Anonymize IP Addresses is off."
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:100
+msgid "Store Entire User Agent String is on."
+msgstr ""
+
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireConsent.php:104
+msgid "Track Logged-In User Activity is on."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Faqs/RequireCookieBanner.php:20
@@ -7188,26 +7467,26 @@ msgstr ""
 msgid "WP Statistics does not set cookies itself. Your site may still need a cookie banner for other technologies, and analytics consent requirements depend on your settings and applicable laws."
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:15
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:10
 msgid "Do I need to mention WP Statistics in my privacy policy?"
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:24
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:19
 msgid "Mentioning Not Strictly Necessary"
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:25
-msgid "<p>According to your current setup, WP Statistics is not configured to record any personal data. This means that technically, you do not need to mention WP Statistics in your privacy policy. However, to foster an environment of utmost transparency with your users, we still encourage mentioning the use of WP Statistics. This helps inform users about the analytics tools employed by your site, reinforcing trust through transparency.</p>"
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:20
+msgid "With your current settings, WP Statistics does not record full IP addresses, user agents or user IDs, so you may not have to mention it. Mentioning it anyway tells visitors which analytics tool your site uses."
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:31
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:26
 msgid "Mentioning Required"
 msgstr ""
 
-#. translators: %s: string value
-#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:33
+#. translators: %s: link to the WordPress Privacy Policy Guide.
+#: src/Service/Admin/PrivacyAudit/Faqs/RequireMention.php:32
 #, php-format
-msgid "Your current WP Statistics setup records data that can be considered personal. You should add WP Statistics to your privacy policy and explain what data is collected, why it is collected, and how it is stored. A helper text that matches your configuration is available in <b>WP Admin > Settings > Privacy > </b> <a href=\"%s\">Privacy Guide</a> and can be copied into your policy. For tips on reducing data collection, see the <b>Privacy Audit</b> section of this page."
+msgid "Add WP Statistics to your privacy policy and say what it collects and why. <b>Settings > Privacy > </b> <a href=\"%s\">Policy Guide</a> has text that matches your settings, ready to copy."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Faqs/TransferData.php:18
@@ -7219,24 +7498,36 @@ msgid "<b>No</b>, WP Statistics is designed to store all analytics data directly
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/Faqs/TransferData.php:20
-msgid "<p>This means that the data resides on the same server as your website, following the same data storage practices. Since WP Statistics does not transfer data outside of your database, the location of your data is determined by your web hosting service. If your hosting servers are located within the EU, your data does not leave the EU. It is essential to be aware of your hosting provider’s data center locations to understand where your website’s data, including that collected by WP Statistics, is physically stored.</p>"
+msgid "This means that the data resides on the same server as your website, following the same data storage practices. Since WP Statistics does not transfer data outside of your database, the location of your data is determined by your web hosting service. If your hosting servers are located within the EU, your data does not leave the EU. It is essential to be aware of your hosting provider's data center locations to understand where your website's data, including that collected by WP Statistics, is physically stored."
+msgstr ""
+
+#. translators: 1: audit method name, 2: audit name.
+#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:65
+#, php-format
+msgid "%1$s method is not defined for %2$s"
 msgstr ""
 
 #. translators: %1$s: string value, %2$s: string value
-#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:103
+#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:108
 #, php-format
 msgid "<p>The settings in your WP Statistics account comply with the privacy regulations. Visit the <a target=\"_blank\" href=\"%1$s\">%2$s<span aria-hidden=\"true\" class=\"dashicons dashicons-external\"></span></a> to learn more about best practices.</p>"
 msgstr ""
 
-#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:105
-#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:116
+#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:110
+#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:121
 msgid "Privacy Audit page"
 msgstr ""
 
 #. translators: %1$s: string value, %2$s: string value
-#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:114
+#: src/Service/Admin/PrivacyAudit/PrivacyAuditController.php:119
 #, php-format
 msgid "<p>Your WP Statistics settings do not meet the necessary privacy standards. Immediate adjustments are required to ensure compliance and protect user data. Please review and update your settings as recommended on the <a target=\"_blank\" href=\"%1$s\">%2$s<span aria-hidden=\"true\" class=\"dashicons dashicons-external\"></span></a>.</p>"
+msgstr ""
+
+#. translators: %s: audit name.
+#: src/Service/Admin/PrivacyAudit/PrivacyAuditDataProvider.php:80
+#, php-format
+msgid "%s is not a valid audit item."
 msgstr ""
 
 #: src/Service/Admin/PrivacyAudit/PrivacyAuditManager.php:103
@@ -7248,57 +7539,65 @@ msgid "Settings that may collect personal data, and how to change them."
 msgstr ""
 
 #: src/Service/Admin/Referrals/ReferralsPage.php:49
-#: src/Service/Admin/Referrals/ReferralsPage.php:227
+#: src/Service/Admin/Referrals/ReferralsPage.php:229
 msgid "UTM Source"
 msgstr ""
 
 #: src/Service/Admin/Referrals/ReferralsPage.php:52
-#: src/Service/Admin/Referrals/ReferralsPage.php:232
+#: src/Service/Admin/Referrals/ReferralsPage.php:234
 msgid "UTM Medium"
 msgstr ""
 
 #: src/Service/Admin/Referrals/ReferralsPage.php:55
-#: src/Service/Admin/Referrals/ReferralsPage.php:222
+#: src/Service/Admin/Referrals/ReferralsPage.php:224
 msgid "UTM Campaign"
 msgstr ""
 
-#: src/Service/Admin/Referrals/ReferralsPage.php:180
-#: src/Service/Admin/Referrals/Views/TabsView.php:159
-msgid "Campaigns"
+#: src/Service/Admin/Referrals/ReferralsPage.php:58
+#: views/components/session-details.php:108
+#: views/components/tables/top-entry-pages.php:19
+#: views/components/tables/visitors-top-entry-pages.php:17
+msgid "Entry Page"
 msgstr ""
 
-#: src/Service/Admin/Referrals/Views/TabsView.php:124
-#: views/pages/referrals/overview.php:74
-msgid "Referred Visitors"
-msgstr ""
-
-#: src/Service/Admin/Referrals/Views/TabsView.php:131
+#: src/Service/Admin/Referrals/ReferralsPage.php:142
+#: src/Service/Admin/Referrals/Views/TabsView.php:179
 msgid "Referrers"
 msgstr ""
 
-#: src/Service/Admin/Referrals/Views/TabsView.php:145
+#: src/Service/Admin/Referrals/ReferralsPage.php:182
+#: src/Service/Admin/Referrals/Views/TabsView.php:207
+#: views/pages/referrals/overview.php:60
+msgid "Campaigns"
+msgstr ""
+
+#: src/Service/Admin/Referrals/Views/TabsView.php:172
+msgid "Referred Visitors"
+msgstr ""
+
+#: src/Service/Admin/Referrals/Views/TabsView.php:193
 msgid "Social Media"
 msgstr ""
 
-#: src/Service/Admin/Referrals/Views/TabsView.php:152
+#: src/Service/Admin/Referrals/Views/TabsView.php:200
 msgid "Source Categories"
 msgstr ""
 
-#: src/Service/Admin/Referrals/Views/TabsView.php:162
-#: src/Service/Admin/Referrals/Views/TabsView.php:172
-#: src/Service/Admin/Referrals/Views/TabsView.php:185
+#: src/Service/Admin/Referrals/Views/TabsView.php:210
+#: src/Service/Admin/Referrals/Views/TabsView.php:220
+#: src/Service/Admin/Referrals/Views/TabsView.php:233
 msgid "This report needs the Marketing add-on."
 msgstr ""
 
-#: src/Service/Admin/Referrals/Views/TabsView.php:169
+#: src/Service/Admin/Referrals/Views/TabsView.php:217
 msgid "UTM Performance"
 msgstr ""
 
-#: src/Service/Admin/Referrals/Views/TabsView.php:179
+#: src/Service/Admin/Referrals/Views/TabsView.php:227
 msgid "Google Search"
 msgstr ""
 
-#: src/Service/Admin/Referrals/Views/TabsView.php:182
+#: src/Service/Admin/Referrals/Views/TabsView.php:230
 msgid "Search Console data updates once a day. Numbers are from the time shown."
 msgstr ""
 
@@ -7517,7 +7816,7 @@ msgid "Latest Visitors In Editor"
 msgstr ""
 
 #. translators: %s: average number of visitors per day.
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:366
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:367
 #, php-format
 msgid "about %s visitor a day"
 msgid_plural "about %s visitors a day"
@@ -7525,66 +7824,66 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of visitors.
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:370
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:371
 #, php-format
 msgid "%s visitor in the week before"
 msgid_plural "%s visitors in the week before"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:396
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:397
 msgid "Open the tracking settings"
 msgstr ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:399
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:400
 msgid "Open the Tracker Debugger"
 msgstr ""
 
 #. translators: %1$s: site name, %2$s: date of the last recorded visit.
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:435
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:436
 #, php-format
 msgid "%1$s: No visits recorded since %2$s"
 msgstr ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:438
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:439
 msgid "Last visit recorded"
 msgstr ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:439
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:440
 msgid "Usual traffic"
 msgstr ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:442
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:443
 msgid "Visits have stopped being recorded"
 msgstr ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:444
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:445
 msgid "WP Statistics has not recorded a visit for a while, but your site usually gets visitors. Something may be stopping visits from being recorded, for example a cookie banner, a cache plugin or a blocked script."
 msgstr ""
 
 #. translators: %s: site name.
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:470
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:471
 #, php-format
 msgid "%s: Visits are being recorded again"
 msgstr ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:473
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:474
 msgid "No visits recorded from"
 msgstr ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:474
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:475
 msgid "Visits recorded again"
 msgstr ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:477
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:478
 msgid "Visits are being recorded again"
 msgstr ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:479
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:480
 msgid "Good news: WP Statistics is recording visits on your site again. Visits during the gap were not recorded."
 msgstr ""
 
-#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:556
+#: src/Service/Admin/TrackerDebugger/TrackingHealth.php:557
 msgid "You get this email because \"Email me when visits stop being recorded\" is on in Statistics → Settings → Email Reports."
 msgstr ""
 
@@ -7872,10 +8171,16 @@ msgstr ""
 msgid "The value for the key \"%s\" in the event data is an array. Only strings, numbers and booleans are allowed."
 msgstr ""
 
+#. translators: %s: event machine name.
+#: src/Service/CustomEvent/CustomEventHelper.php:27
+#, php-format
+msgid "An event with `%s` machine name is not allowed."
+msgstr ""
+
 #. translators: %1$s: string value, %2$d: number value, %3$d: number value, %4$d: number value, %5$s: string value
 #: src/Service/Database/Migrations/BackgroundProcess/BackgroundProcessManager.php:384
 #, php-format
-msgid "<div id=\"wp-statistics-async-background-process-notice\">%1$s: <span class=\"percentage\">%2$d%%</span> complete (<span class=\"processed\">%3$d</span>/%4$d).<br/> %5$s</div>"
+msgid "%1$s: <span class=\"percentage\">%2$d%%</span> complete (<span class=\"processed\">%3$d</span>/%4$d).<br/> %5$s"
 msgstr ""
 
 #: src/Service/Database/Migrations/BackgroundProcess/BackgroundProcessManager.php:389
@@ -8006,7 +8311,7 @@ msgid "A data migration is needed for WP Statistics. Click <strong>Start Migrati
 msgstr ""
 
 #: src/Service/Database/Migrations/BackgroundProcess/Jobs/VisitorColumnsMigrator.php:203
-msgid "<strong>Note:</strong> If you leave this page before the migration finishes, the process will pause. You can always return later to resume."
+msgid "<strong>Note:</strong> The migration runs in the background. You can leave this page and keep using WP Statistics while it finishes."
 msgstr ""
 
 #: src/Service/Database/Migrations/BackgroundProcess/Jobs/VisitorColumnsMigrator.php:207
@@ -8118,6 +8423,23 @@ msgstr ""
 msgid "Docs"
 msgstr ""
 
+#. translators: %s: consent plugin name, for example "Borlabs Cookie".
+#: src/Service/Integrations/ConsentOnlyTracking.php:53
+#, php-format
+msgid "%1$s only loads WP Statistics for visitors who accept it, so visitors who decline or never answer the banner are not counted. To count everyone, remove the WP Statistics service in %1$s and set Consent Plugin Integration to None."
+msgstr ""
+
+#: src/Service/Integrations/ConsentOnlyTracking.php:57
+#: src/Service/Integrations/ConsentOnlyTracking.php:87
+msgid "Set Consent Plugin Integration to None"
+msgstr ""
+
+#. translators: %s: consent integration name, for example "WP Consent API".
+#: src/Service/Integrations/ConsentOnlyTracking.php:83
+#, php-format
+msgid "WP Statistics only counts visitors who accept statistics cookies in your cookie banner (%s). Visitors who decline or never answer the banner are not counted. If WP Statistics does not need consent on your site, set Consent Plugin Integration to None."
+msgstr ""
+
 #: src/Service/Integrations/IntegrationHelper.php:200
 msgid "WP Statistics - Consent Plugin Detected"
 msgstr ""
@@ -8125,7 +8447,7 @@ msgstr ""
 #. translators: %s: string value
 #: src/Service/Integrations/IntegrationHelper.php:205
 #, php-format
-msgid "We’ve detected <b>%s</b> on your site. To ensure WP Statistics respects visitor consent preferences, you can enable integration with this plugin."
+msgid "WP Statistics detected <b>%s</b> on your site. To ensure WP Statistics respects visitor consent preferences, you can enable integration with this plugin."
 msgstr ""
 
 #: src/Service/Integrations/IntegrationHelper.php:208
@@ -8244,18 +8566,18 @@ msgid "The request does not come from the admin dashboard or is invalid."
 msgstr ""
 
 #. translators: %s: string value
-#: src/Utils/Query.php:376
+#: src/Utils/Query.php:484
 #, php-format
 msgid "Unsupported operator: %s"
 msgstr ""
 
-#: src/Utils/Query.php:564
-#: src/Utils/Query.php:586
+#: src/Utils/Query.php:706
+#: src/Utils/Query.php:728
 msgid "Invalid join clause"
 msgstr ""
 
 #. translators: %s: string value
-#: src/Utils/Query.php:674
+#: src/Utils/Query.php:849
 #, php-format
 msgid "%s method is not defined."
 msgstr ""
@@ -8324,12 +8646,20 @@ msgstr ""
 msgid "Update License"
 msgstr ""
 
+#: views/components/addon-download-card.php:36
+msgid "Installed · Update"
+msgstr ""
+
 #: views/components/addon-download-card.php:38
 msgid "Not included"
 msgstr ""
 
 #: views/components/addon-download-card.php:42
-msgid "Select to download and install addon"
+msgid "Select to update add-on"
+msgstr ""
+
+#: views/components/addon-download-card.php:42
+msgid "Select to download and install add-on"
 msgstr ""
 
 #: views/components/audit-card.php:18
@@ -8924,7 +9254,7 @@ msgid "m"
 msgstr ""
 
 #: views/components/notification/card.php:39
-#: views/components/visitor-information.php:217
+#: views/components/visitor-information.php:216
 msgid "Copied"
 msgstr ""
 
@@ -8968,26 +9298,109 @@ msgstr ""
 msgid "No activity yet."
 msgstr ""
 
+#: views/components/objects/came-from.php:17
+msgid "No visit data for this URL in the selected dates"
+msgstr ""
+
+#: views/components/objects/came-from.php:23
+msgid "inside link"
+msgstr ""
+
+#: views/components/objects/came-from.php:24
+msgid "campaign"
+msgstr ""
+
+#. translators: 1: visits from the top source, 2: all visits to the URL
+#: views/components/objects/came-from.php:36
+#, php-format
+msgid "%1$s of %2$s visits came from here"
+msgstr ""
+
+#. translators: 1: visits from this source, 2: all visits to the URL
+#: views/components/objects/came-from.php:58
+#, php-format
+msgid "%1$s of %2$s visits"
+msgstr ""
+
+#: views/components/objects/campaign-label.php:44
+#: views/components/tables/referrers.php:40
+#: views/components/visitor-profile.php:127
+#: views/pages/referrals/source-categories.php:37
+msgid "Source"
+msgstr ""
+
+#: views/components/objects/campaign-label.php:45
+msgid "Medium"
+msgstr ""
+
+#: views/components/objects/campaign-label.php:47
+msgid "Term"
+msgstr ""
+
+#. translators: %s: number of tags in the page address
+#: views/components/objects/campaign-label.php:86
+#, php-format
+msgid "%s link tag"
+msgid_plural "%s link tags"
+msgstr[0] ""
+msgstr[1] ""
+
+#: views/components/objects/campaign-label.php:105
+msgid "Link tags"
+msgstr ""
+
+#: views/components/objects/campaign-label.php:115
+msgid "Campaign report"
+msgstr ""
+
+#: views/components/objects/campaign-label.php:117
+msgid "Campaign reports need the Marketing add-on"
+msgstr ""
+
+#: views/components/objects/campaign-label.php:119
+msgid "Report in Marketing"
+msgstr ""
+
+#: views/components/objects/campaign-label.php:142
+msgid "Campaign:"
+msgstr ""
+
+#. translators: %s: change in percentage points, e.g. 2.7
+#: views/components/objects/change-chip.php:50
+#, php-format
+msgid "%s pts"
+msgstr ""
+
 #. translators: %s: change value, e.g. 12.3%
-#: views/components/objects/change-chip.php:49
+#: views/components/objects/change-chip.php:57
 #, php-format
 msgid "Up %s compared to the previous period"
 msgstr ""
 
 #. translators: %s: change value, e.g. 12.3%
-#: views/components/objects/change-chip.php:52
+#: views/components/objects/change-chip.php:60
 #, php-format
 msgid "Down %s compared to the previous period"
 msgstr ""
 
-#: views/components/objects/change-chip.php:54
+#: views/components/objects/change-chip.php:62
 msgid "No change compared to the previous period"
 msgstr ""
 
-#: views/components/objects/change-chip.php:59
-#: views/components/objects/glance-card.php:88
+#: views/components/objects/change-chip.php:67
+#: views/components/objects/glance-card.php:96
 msgid "Lower is better"
 msgstr ""
+
+#: views/components/objects/channel-switch.php:20
+msgid "Traffic type"
+msgstr ""
+
+#: views/components/objects/channel-switch.php:34
+msgid "visitor"
+msgid_plural "visitors"
+msgstr[0] ""
+msgstr[1] ""
 
 #: views/components/objects/export-button.php:15
 msgid "Choose a format"
@@ -9017,11 +9430,11 @@ msgstr ""
 msgid "PDF"
 msgstr ""
 
-#: views/components/objects/glance-card.php:17
+#: views/components/objects/glance-card.php:21
 msgid "At a Glance"
 msgstr ""
 
-#: views/components/objects/glance-card.php:93
+#: views/components/objects/glance-card.php:101
 msgid "No metrics available."
 msgstr ""
 
@@ -9058,35 +9471,33 @@ msgid "Enable Share Anonymous Data"
 msgstr ""
 
 #: views/components/objects/share-list.php:101
+#: views/components/tables/referrers.php:70
+#: views/components/tables/top-referrers.php:40
 msgid "Open site in a new tab"
 msgstr ""
 
-#: views/components/objects/visitor-pages.php:68
+#: views/components/objects/visitor-pages.php:67
 msgid "Entry page"
 msgstr ""
 
-#: views/components/objects/visitor-pages.php:69
+#: views/components/objects/visitor-pages.php:68
 msgid "Exit page"
 msgstr ""
 
-#: views/components/objects/visitor-pages.php:84
+#: views/components/objects/visitor-pages.php:81
 msgid "Not recorded"
 msgstr ""
 
-#: views/components/objects/visitor-pages.php:99
-msgid "Campaign:"
-msgstr ""
-
-#: views/components/objects/visitor-pages.php:102
+#: views/components/objects/visitor-pages.php:100
 msgid "Left after one page"
 msgstr ""
 
-#: views/components/objects/visitor-pages.php:102
+#: views/components/objects/visitor-pages.php:100
 msgctxt "visitor left after one page"
 msgid "Bounced"
 msgstr ""
 
-#: views/components/objects/visitor-pages.php:112
+#: views/components/objects/visitor-pages.php:110
 msgid "Back to start"
 msgstr ""
 
@@ -9155,7 +9566,7 @@ msgid "Advanced Reporting add-on. Email reports with your own branding."
 msgstr ""
 
 #: views/components/premium-showcase.php:30
-msgid "REST API add-on. Read your statistics from other tools and apps, and connect ChatGPT, Claude and other AI agents with MCP."
+msgid "API & MCP add-on. Read your statistics from other tools and apps, and connect ChatGPT, Claude and other AI agents with MCP."
 msgstr ""
 
 #: views/components/premium-showcase.php:31
@@ -9248,7 +9659,7 @@ msgid "Recommendations"
 msgstr ""
 
 #: views/components/privacy-audit/anonymize-ips-unpassed.php:16
-msgid "<b>Enable Anonymization:</b> We recommend enabling the “Anonymize IP Addresses” feature to enhance user privacy and align with privacy laws and best practices."
+msgid "<b>Enable Anonymization:</b> We recommend enabling the \"Anonymize IP Addresses\" feature to enhance user privacy and align with privacy laws and best practices."
 msgstr ""
 
 #: views/components/privacy-audit/anonymize-ips-unpassed.php:17
@@ -9282,7 +9693,7 @@ msgid "<b>IPv6 Anonymization:</b> An IPv6 address like 2001:0db8:85a3:0000:0000:
 msgstr ""
 
 #: views/components/privacy-audit/anonymize-ips.php:9
-msgid "<b>Enhanced Privacy:</b> After anonymization, a hashing process is applied to the IP address, further securing user data and making re-identification through IP addresses highly unlikely."
+msgid "<b>Enhanced Privacy:</b> When Hash IP Addresses is also on, the masked IP address is hashed too, so the stored value cannot be reversed to an IP address. It still matches the same visitor within a day."
 msgstr ""
 
 #: views/components/privacy-audit/anonymize-ips.php:14
@@ -9298,7 +9709,7 @@ msgid "<b>Transparency:</b> Ensure your privacy policy reflects this practice, e
 msgstr ""
 
 #: views/components/privacy-audit/cookie-banner.php:2
-msgid "WP Statistics counts unique visitors without cookies or storing identifiers on visitors’ devices. Cookieless tracking reduces data stored in the browser, but it does not by itself determine whether consent is required."
+msgid "WP Statistics counts unique visitors without cookies or storing identifiers on visitors' devices. Cookieless tracking reduces data stored in the browser, but it does not by itself determine whether consent is required."
 msgstr ""
 
 #: views/components/privacy-audit/cookie-banner.php:4
@@ -9320,7 +9731,7 @@ msgid "For a comprehensive understanding of how WP Statistics counts unique visi
 msgstr ""
 
 #: views/components/privacy-audit/hash-ips-unpassed.php:2
-msgid "With this setting deactivated, IP addresses are not subjected to the secure, irreversible hashing process and may be stored in their original form. This could potentially allow for the identification of individual users, impacting user privacy and your site’s compliance with privacy laws."
+msgid "With this setting deactivated, IP addresses are not subjected to the secure, irreversible hashing process and may be stored in their original form. This could potentially allow for the identification of individual users, impacting user privacy and your site's compliance with privacy laws."
 msgstr ""
 
 #: views/components/privacy-audit/hash-ips-unpassed.php:7
@@ -9328,11 +9739,11 @@ msgid "<b>Reduced Privacy:</b> Disabling hashing reduces the level of privacy pr
 msgstr ""
 
 #: views/components/privacy-audit/hash-ips-unpassed.php:8
-msgid "<b>Compliance Risks:</b> Operating without this layer of data protection may affect your website’s alignment with privacy regulations, necessitating additional safeguards or disclosures."
+msgid "<b>Compliance Risks:</b> Operating without this layer of data protection may affect your website's alignment with privacy regulations, necessitating additional safeguards or disclosures."
 msgstr ""
 
 #: views/components/privacy-audit/hash-ips-unpassed.php:16
-msgid "<b>Consider Re-Enabling:</b> To enhance user privacy and ensure compliance with privacy laws, it is advisable to re-enable the “Hash IP Addresses” feature."
+msgid "<b>Consider Re-Enabling:</b> To enhance user privacy and ensure compliance with privacy laws, it is advisable to re-enable the \"Hash IP Addresses\" feature."
 msgstr ""
 
 #: views/components/privacy-audit/hash-ips-unpassed.php:17
@@ -9348,11 +9759,11 @@ msgid "This setting applies a secure, irreversible hashing process to IP address
 msgstr ""
 
 #: views/components/privacy-audit/hash-ips.php:10
-msgid "<b>Unique Visitor Counting:</b> The system counts unique visitors by hashing a combination of the IP address, User-Agent string, and a daily-changing salt. This ensures each visitor’s identifier is unique and secure for that day."
+msgid "<b>Unique Visitor Counting:</b> The system counts unique visitors by hashing a combination of the IP address, User-Agent string, and a daily-changing salt. This ensures each visitor's identifier is unique and secure for that day."
 msgstr ""
 
 #: views/components/privacy-audit/hash-ips.php:14
-msgid "<b>Privacy Enhancement:</b> Through this process, WP Statistics supports privacy compliance by anonymizing visitor data, thus aligning with stringent privacy regulations."
+msgid "<b>Privacy Enhancement:</b> Through this process, WP Statistics protects visitor privacy by pseudonymizing IP addresses with a salt that changes every day."
 msgstr ""
 
 #: views/components/privacy-audit/hash-ips.php:28
@@ -9363,85 +9774,117 @@ msgstr ""
 msgid "<b>Retroactive Hashing:</b> For users seeking to enhance privacy for previously stored data, WP Statistics offers guidance on converting existing IP addresses to hashes, further strengthening privacy measures."
 msgstr ""
 
+#: views/components/privacy-audit/recommend-consent-attention.php:16
+#: views/components/privacy-audit/recommend-consent-not-asked.php:36
+#: views/components/privacy-audit/recommend-consent-not-counted.php:44
+msgid "How to Fix"
+msgstr ""
+
+#: views/components/privacy-audit/recommend-consent-attention.php:18
+msgid "Activate and set up the consent plugin, or choose another option in Consent Plugin Integration."
+msgstr ""
+
 #: views/components/privacy-audit/recommend-consent-info.php:10
-msgid "WP Statistics does not record any Personally Identifiable Information (PII) by default, so consent is not required. However, to further respect your visitors’ privacy and align with the highest standards, we recommend integrating a consent plugin."
+msgid "With your current settings, WP Statistics does not record full IP addresses, user agents or user IDs, so it counts every visitor without a consent plugin."
 msgstr ""
 
 #: views/components/privacy-audit/recommend-consent-info.php:12
-#: views/components/privacy-audit/recommend-consent-unpassed.php:12
-#: views/components/privacy-audit/recommend-consent.php:4
-msgid "Why is This Important?"
+msgid "Do I Need One?"
 msgstr ""
 
 #: views/components/privacy-audit/recommend-consent-info.php:14
-#: views/components/privacy-audit/recommend-consent.php:6
-msgid "While WP Statistics operates without requiring consent, enabling a consent plugin builds user trust and demonstrates your commitment to privacy."
+msgid "Only if the laws that apply to your site call for consent anyway. If you connect one with an opt-in banner, only visitors who accept are counted."
 msgstr ""
 
 #: views/components/privacy-audit/recommend-consent-info.php:20
-#: views/components/privacy-audit/recommend-consent-unpassed.php:20
+#: views/components/privacy-audit/recommend-consent-unpassed.php:32
 msgid "Consent Integration Available"
 msgstr ""
 
 #: views/components/privacy-audit/recommend-consent-info.php:28
-#: views/components/privacy-audit/recommend-consent-unpassed.php:28
+#: views/components/privacy-audit/recommend-consent-unpassed.php:40
 msgid "Need Help?"
 msgstr ""
 
-#. translators: %1$s: string value, %2$s: string value
-#: views/components/privacy-audit/recommend-consent-info.php:33
-#, php-format
-msgid "<p>Learn %1$s with your preferred consent management solution. Explore the %2$s to find the right fit for your site.</p>"
-msgstr ""
-
+#. translators: %1$s: link to the consent plugin integration guide, %2$s: link to the list of compatible consent plugins.
 #: views/components/privacy-audit/recommend-consent-info.php:34
-msgid "how to integrate a consent plugin"
+#, php-format
+msgid "Learn %1$s with your preferred consent management solution. Explore the %2$s to find the right fit for your site."
 msgstr ""
 
 #: views/components/privacy-audit/recommend-consent-info.php:35
-#: views/components/privacy-audit/recommend-consent.php:16
+msgid "how to integrate a consent plugin"
+msgstr ""
+
+#: views/components/privacy-audit/recommend-consent-info.php:36
 msgid "list of compatible consent plugins"
 msgstr ""
 
-#: views/components/privacy-audit/recommend-consent-unpassed.php:10
-msgid "WP Statistics can operate without recording Personally Identifiable Information (PII). One of your enabled settings collects PII, so review whether the laws that apply to your site require visitor consent before tracking."
-msgstr ""
-
-#: views/components/privacy-audit/recommend-consent-unpassed.php:14
-msgid "When consent is required, a compatible consent plugin can help WP Statistics respect each visitor’s choice before collecting PII."
-msgstr ""
-
-#. translators: %1$s: string value, %2$s: string value
-#: views/components/privacy-audit/recommend-consent-unpassed.php:33
+#. translators: %s: consent plugin name, for example "Real Cookie Banner".
+#: views/components/privacy-audit/recommend-consent-not-asked.php:19
 #, php-format
-msgid "<p>Check out our %1$s for instructions on configuring a compatible plugin. You can also explore various third-party solutions to ensure compliance and a smooth integration. Browse our list of %2$s to find the best fit for your site.</p>"
+msgid "%s has no WP Statistics service (or its banner is off), so visitors are counted without being asked."
 msgstr ""
 
-#: views/components/privacy-audit/recommend-consent-unpassed.php:34
+#: views/components/privacy-audit/recommend-consent-not-asked.php:25
+msgid "Why This Matters"
+msgstr ""
+
+#. translators: %s: consent plugin name.
+#: views/components/privacy-audit/recommend-consent-not-asked.php:42
+#, php-format
+msgid "Add the WP Statistics service in %s, or change the settings above."
+msgstr ""
+
+#: views/components/privacy-audit/recommend-consent-not-asked.php:47
+msgid "Open privacy settings ›"
+msgstr ""
+
+#: views/components/privacy-audit/recommend-consent-not-counted.php:30
+msgid "Keep Asking for Consent for Now"
+msgstr ""
+
+#: views/components/privacy-audit/recommend-consent-not-counted.php:38
+msgid "To count every visitor, change these settings first, then set Consent Plugin Integration to None."
+msgstr ""
+
+#: views/components/privacy-audit/recommend-consent-unpassed.php:17
+msgid "These settings make WP Statistics record personal data, and no consent plugin is connected:"
+msgstr ""
+
+#: views/components/privacy-audit/recommend-consent-unpassed.php:24
+msgid "What to Do"
+msgstr ""
+
+#: views/components/privacy-audit/recommend-consent-unpassed.php:26
+msgid "Change these settings so WP Statistics stops recording personal data, or connect a consent plugin if the laws that apply to your site require consent."
+msgstr ""
+
+#. translators: %1$s: link to the consent integration guide, %2$s: link to the supported consent plugins.
+#: views/components/privacy-audit/recommend-consent-unpassed.php:46
+#, php-format
+msgid "Read the %1$s, or see the list of %2$s."
+msgstr ""
+
+#: views/components/privacy-audit/recommend-consent-unpassed.php:47
 msgid "consent integration guide"
 msgstr ""
 
-#: views/components/privacy-audit/recommend-consent-unpassed.php:35
+#: views/components/privacy-audit/recommend-consent-unpassed.php:48
 msgid "supported consent plugins"
 msgstr ""
 
-#: views/components/privacy-audit/recommend-consent.php:2
-msgid "By integrating a consent plugin, WP Statistics aligns with user consent choices, safeguards privacy, and strengthens trust with your visitors."
-msgstr ""
-
-#: views/components/privacy-audit/recommend-consent.php:10
-msgid "What’s Next?"
-msgstr ""
-
-#. translators: %s: string value
 #: views/components/privacy-audit/recommend-consent.php:15
-#, php-format
-msgid "Ensure your consent preferences are aligned with your settings and stay up to date with supported plugins. Check the %s to explore options or confirm your integration."
+msgid "Good to Know"
+msgstr ""
+
+#: views/components/privacy-audit/recommend-consent.php:17
+msgid "If you switch your banner to opt-in, only visitors who accept are counted."
 msgstr ""
 
 #: views/components/privacy-audit/store-ua.php:2
 #: views/components/privacy-audit/stored-user-agent.php:2
-msgid "This default setting ensures that extensive details about your visitors’ browsing environments are not recorded, aligning with best practices for user privacy and data minimization."
+msgid "This default setting ensures that extensive details about your visitors' browsing environments are not recorded, aligning with best practices for user privacy and data minimization."
 msgstr ""
 
 #: views/components/privacy-audit/store-ua.php:4
@@ -9465,7 +9908,7 @@ msgstr ""
 
 #: views/components/privacy-audit/store-ua.php:16
 #: views/components/privacy-audit/stored-user-agent.php:23
-msgid "<b>Considerations for Enabling:</b> Should you need to enable this feature for debugging or optimization purposes, ensure it’s used judiciously and for a limited time only."
+msgid "<b>Considerations for Enabling:</b> Should you need to enable this feature for debugging or optimization purposes, ensure it's used judiciously and for a limited time only."
 msgstr ""
 
 #: views/components/privacy-audit/store-ua.php:17
@@ -9482,7 +9925,7 @@ msgid "Privacy Considerations"
 msgstr ""
 
 #: views/components/privacy-audit/stored-user-agent-unpassed.php:7
-msgid "<b>Temporary Activation:</b> Intended for short-term diagnostic purposes, it’s recommended to disable this feature once specific issues have been resolved to minimize the collection of extensive user data."
+msgid "<b>Temporary Activation:</b> Intended for short-term diagnostic purposes, it's recommended to disable this feature once specific issues have been resolved to minimize the collection of extensive user data."
 msgstr ""
 
 #: views/components/privacy-audit/stored-user-agent-unpassed.php:8
@@ -9519,7 +9962,7 @@ msgid "Recommendations for Use:"
 msgstr ""
 
 #: views/components/privacy-audit/stored-user-id.php:2
-msgid "Our system has found that User IDs have previously been recorded in your database, which may have occurred while the “Record User Page Visits” feature was active. To ensure the privacy and security of your users, we recommend removing these User IDs from your database."
+msgid "WP Statistics found that User IDs have previously been recorded in your database, which may have occurred while the \"Track Logged-In User Activity\" feature was on. To ensure the privacy and security of your users, removing these User IDs is recommended from your database."
 msgstr ""
 
 #: views/components/privacy-audit/stored-user-id.php:4
@@ -9529,7 +9972,7 @@ msgstr ""
 #: views/components/privacy-audit/stored-user-id.php:6
 msgid ""
 "<ol>\n"
-"                <li>Go to the <b>Optimization</b> tab in the WP Statistics settings.</li>\n"
+"                <li>Go to <b>Optimization</b> in the WP Statistics menu.</li>\n"
 "                <li>Click on <b>Data Cleanup</b>.</li>\n"
 "                <li>Select <b>Remove User IDs</b> to start the removal process.</li>\n"
 "            </ol>\n"
@@ -9546,7 +9989,7 @@ msgid "<p>For step-by-step instructions and additional details on the importance
 msgstr ""
 
 #: views/components/privacy-audit/unhashed-ip.php:2
-msgid "Our system has identified that raw IP addresses are stored in your database, likely due to the “Hash IP Addresses” feature being disabled in the past. To enhance data protection and align with privacy best practices, converting these IP addresses to a hashed format is strongly recommended."
+msgid "WP Statistics found that raw IP addresses are stored in your database, likely due to the \"Hash IP Addresses\" feature being disabled in the past. To enhance data protection and align with privacy best practices, converting these IP addresses to a hashed format is strongly recommended."
 msgstr ""
 
 #: views/components/privacy-audit/unhashed-ip.php:4
@@ -9560,7 +10003,7 @@ msgid ""
 "                <li>Select <b>Plugin Maintenance</b>.</li>\n"
 "                <li>Choose <b>Convert IP Addresses to Hash</b> to start the conversion process.</li>\n"
 "            </ol>\n"
-"            <p>This step will transform all existing raw IP addresses in your database into hashed formats, significantly improving user privacy and your website’s compliance with data protection regulations.</p>"
+"            <p>This step will transform all existing raw IP addresses in your database into hashed formats, significantly improving user privacy and your website's compliance with data protection regulations.</p>"
 msgstr ""
 
 #: views/components/privacy-audit/unhashed-ip.php:17
@@ -9568,7 +10011,7 @@ msgid "<p>For a comprehensive guide on this process and to understand the benefi
 msgstr ""
 
 #: views/components/privacy-audit/visitors-log-unpassed.php:2
-msgid "This status means that individual user page views and WordPress user IDs are being actively tracked. While this functionality provides valuable insights into user behavior, it’s important to handle the collected data responsibly."
+msgid "This status means that individual user page views and WordPress user IDs are being actively tracked. While this functionality provides valuable insights into user behavior, it's important to handle the collected data responsibly."
 msgstr ""
 
 #: views/components/privacy-audit/visitors-log-unpassed.php:4
@@ -9576,11 +10019,11 @@ msgid "Why is this important?"
 msgstr ""
 
 #: views/components/privacy-audit/visitors-log-unpassed.php:6
-msgid "<p>Enabling this feature necessitates a careful approach to privacy and data protection. To maintain compliance with privacy laws such as GDPR and CCPA, and to uphold user trust, please ensure the following:</p>"
+msgid "Enabling this feature necessitates a careful approach to privacy and data protection. To maintain compliance with privacy laws such as GDPR and CCPA, and to uphold user trust, please ensure the following:"
 msgstr ""
 
 #: views/components/privacy-audit/visitors-log-unpassed.php:8
-msgid "<b>Transparency:</b> Your website’s privacy policy should clearly describe the data collection practices, including the specific types of data collected and their intended use."
+msgid "<b>Transparency:</b> Your website's privacy policy should clearly describe the data collection practices, including the specific types of data collected and their intended use."
 msgstr ""
 
 #: views/components/privacy-audit/visitors-log-unpassed.php:9
@@ -9596,22 +10039,43 @@ msgid "To disable this feature, navigate to Settings -> General and uncheck \"Tr
 msgstr ""
 
 #: views/components/privacy-audit/visitors-log.php:2
-msgid "<p>This status indicates that individual user page views and WordPress user IDs are not being tracked. Your privacy settings are configured to prioritize user privacy in alignment with applicable laws and regulations.</p><p><b>Why is this important?</b></p><p>Keeping this feature disabled ensures that your website minimally impacts user privacy, aligning with best practices for data protection and compliance with privacy laws such as GDPR and CCPA. If your operational or analytical needs change, please review our Guide to <a target=\"_blank\" href=\"https://wp-statistics.com/resources/avoiding-pii-data-collection/?utm_source=wp-statistics&utm_medium=link&utm_campaign=privacy\">Avoiding PII Data Collection</a> to ensure compliance and user transparency before enabling this feature.</p>"
+msgid "<p>This status indicates that page views of logged-in users are not linked to their WordPress account. Your privacy settings are configured to prioritize user privacy in alignment with applicable laws and regulations.</p><p><b>Why is this important?</b></p><p>Keeping this feature disabled ensures that your website minimally impacts user privacy, aligning with best practices for data protection and compliance with privacy laws such as GDPR and CCPA. If your operational or analytical needs change, please review our Guide to <a target=\"_blank\" href=\"https://wp-statistics.com/resources/avoiding-pii-data-collection/?utm_source=wp-statistics&utm_medium=link&utm_campaign=privacy\">Avoiding PII Data Collection</a> to ensure compliance and user transparency before enabling this feature.</p>"
 msgstr ""
 
 #: views/components/session-details.php:17
 msgid "Visitor Hash"
 msgstr ""
 
+#: views/components/session-details.php:26
+#: views/components/visitor-information.php:136
+#: views/components/visitor-information.php:293
+#: views/components/visitor-profile.php:100
+msgid "IP hidden"
+msgstr ""
+
 #: views/components/session-details.php:101
 msgid "First View"
 msgstr ""
 
-#: views/components/session-details.php:145
+#: views/components/session-details.php:129
+msgid "Exit Page"
+msgstr ""
+
+#: views/components/session-details.php:147
 #: views/components/tables/referred-visitors.php:15
 #: views/components/tables/top-visitors.php:15
 #: views/components/tables/visitors.php:25
 msgid "Views in one day. Visitors get a new ID each day, so each day counts on its own."
+msgstr ""
+
+#: views/components/tables/404.php:27
+#: views/pages/page-insights/overview.php:170
+msgid "The page visitors saw just before, or the site or campaign that sent them."
+msgstr ""
+
+#: views/components/tables/404.php:27
+#: views/pages/page-insights/overview.php:170
+msgid "Came from"
 msgstr ""
 
 #: views/components/tables/author-pages.php:16
@@ -9619,12 +10083,12 @@ msgid "This table displays author analytics, including author names, their page 
 msgstr ""
 
 #: views/components/tables/author-pages.php:28
-#: views/pages/page-insights/overview.php:204
-msgid "Author's Page Views"
+#: views/pages/page-insights/overview.php:222
+msgid "Author page views"
 msgstr ""
 
 #: views/components/tables/author-pages.php:47
-#: views/pages/page-insights/overview.php:216
+#: views/pages/page-insights/overview.php:234
 msgid "Open author page in a new tab"
 msgstr ""
 
@@ -9634,9 +10098,124 @@ msgstr ""
 msgid "%s Page Views"
 msgstr ""
 
-#: views/components/tables/category-pages.php:28
-msgid "Total Published Contents"
+#: views/components/tables/channels-compared.php:36
+msgid "Organic search"
 msgstr ""
+
+#: views/components/tables/channels-compared.php:37
+msgid "Organic social"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:38
+msgid "Video"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:39
+msgid "Paid search"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:40
+msgid "Paid social"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:41
+msgid "Paid video"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:42
+msgid "Paid shopping"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:43
+msgid "Other paid"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:44
+#: views/components/tables/content-channels.php:22
+msgid "AI assistants"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:47
+#: views/components/tables/content-channels.php:25
+msgid "Other sites"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:49
+#: views/components/tables/content-channels.php:26
+msgid "Not known"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:56
+msgid "vs previous period"
+msgstr ""
+
+#. translators: 1: visitors from other sites, 2: Direct visitors
+#: views/components/tables/channels-compared.php:59
+#, php-format
+msgid "Adds up to %1$s. Direct (typed or bookmarked): %2$s, not counted here."
+msgstr ""
+
+#: views/components/tables/channels-compared.php:63
+#: views/components/tables/content-channels.php:59
+msgid "Channels"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:64
+msgid "Where visitors from other sites came from in the chosen dates, compared to the previous period. Direct visits are not counted."
+msgstr ""
+
+#: views/components/tables/channels-compared.php:74
+msgid "Channel"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:76
+#: views/pages/network/overview.php:117
+msgid "Change"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:78
+msgid "Top source"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:105
+msgid "No visitors from this channel in the previous period."
+msgstr ""
+
+#: views/components/tables/channels-compared.php:105
+#: views/pages/network/overview.php:31
+msgid "New"
+msgstr ""
+
+#: views/components/tables/channels-compared.php:131
+msgid "All channels"
+msgstr ""
+
+#: views/components/tables/content-channels.php:19
+#: views/components/tables/top-sites.php:21
+msgid "Search"
+msgstr ""
+
+#: views/components/tables/content-channels.php:21
+#: views/components/tables/top-sites.php:22
+msgid "Social"
+msgstr ""
+
+#: views/components/tables/content-channels.php:24
+#: views/components/tables/referrers.php:95
+msgid "Paid"
+msgstr ""
+
+#: views/components/tables/content-channels.php:60
+msgid "How visitors found this page: visits that started here, by where they came from."
+msgstr ""
+
+#. translators: %s: number of visits, e.g. "431"
+#: views/components/tables/content-channels.php:68
+#, php-format
+msgid "%s visit started on this page"
+msgid_plural "%s visits started on this page"
+msgstr[0] ""
+msgstr[1] ""
 
 #: views/components/tables/geographic-top-cities.php:12
 msgid "Top Cities"
@@ -9649,6 +10228,28 @@ msgstr ""
 #: views/components/tables/geographic-top-countries.php:78
 #: views/pages/visitor-insights/overview.php:74
 msgid "View Countries"
+msgstr ""
+
+#: views/components/tables/next-pages.php:28
+msgid "Where readers go next"
+msgstr ""
+
+#: views/components/tables/next-pages.php:29
+msgid "Pages visitors opened right after this one."
+msgstr ""
+
+#. translators: %s: percentage of readers, e.g. "42%"
+#: views/components/tables/next-pages.php:37
+#, php-format
+msgid "%s of readers left after this page"
+msgstr ""
+
+#: views/components/tables/next-pages.php:47
+msgid "Next Page"
+msgstr ""
+
+#: views/components/tables/next-pages.php:76
+msgid "See the top 10 with Data Plus"
 msgstr ""
 
 #: views/components/tables/online.php:15
@@ -9681,46 +10282,77 @@ msgstr ""
 msgid "Action"
 msgstr ""
 
-#: views/components/tables/referrers.php:25
+#: views/components/tables/referrers.php:26
 msgid "Share of all referrals"
 msgstr ""
 
-#: views/components/tables/referrers.php:38
-msgid "Source Name"
+#: views/components/tables/referrers.php:37
+#: views/components/tables/top-referrers.php:18
+#: views/components/tables/top-referring.php:26
+msgid "Website"
 msgstr ""
 
-#: views/components/tables/referrers.php:41
-#: views/components/tables/top-referring.php:29
-#: views/pages/referrals/source-categories.php:40
-msgid "Number of Referrals"
+#: views/components/tables/referrers.php:95
+msgid "Organic"
 msgstr ""
 
-#: views/components/tables/top-entry-pages.php:22
-#: views/components/tables/visitors-top-entry-pages.php:20
-msgid "Unique Entrances"
+#: views/components/tables/top-report.php:43
+msgid "Visitors who started their visit on this page."
 msgstr ""
 
-#: views/components/tables/top-entry-pages.php:28
-msgid "Publish Date"
+#: views/components/tables/top-report.php:51
+msgid "Share of visitors of this page whose visit ended here."
 msgstr ""
 
-#: views/components/tables/top-report.php:52
-msgid "Published Date"
+#: views/components/tables/top-report.php:56
+msgid "Updated"
 msgstr ""
 
-#: views/components/tables/top-report.php:89
+#: views/components/tables/top-report.php:104
+#: views/components/tables/top-report.php:112
 #: views/metabox/most-visited-pages.php:42
 #: views/pages/page-insights/overview.php:59
 msgid "No visitor landed on this page first"
 msgstr ""
 
+#: views/components/tables/top-sites.php:20
+msgid "All sites"
+msgstr ""
+
+#: views/components/tables/top-sites.php:21
+msgid "All search engines"
+msgstr ""
+
+#: views/components/tables/top-sites.php:22
+msgid "All social sites"
+msgstr ""
+
+#: views/components/tables/top-sites.php:27
+msgid "Type of site"
+msgstr ""
+
+#: views/components/tables/top-sites.php:37
+msgid "Top sites"
+msgstr ""
+
+#: views/components/tables/top-sites.php:38
+msgid "Sites that sent the most visitors in the chosen dates. Paid clicks (Ads) are listed apart from free ones."
+msgstr ""
+
+#. translators: %s: site, for example "google.com"
+#: views/components/tables/top-sites.php:62
+#, php-format
+msgid "%s (Ads)"
+msgstr ""
+
 #: views/components/tables/views.php:18
-msgid "View Time"
+#: views/components/tables/visitor-table.php:81
+#: views/pages/tracker-debugger/tracker-debugger.php:485
+msgid "Visitor"
 msgstr ""
 
 #: views/components/tables/views.php:21
-#: views/pages/tracker-debugger/tracker-debugger.php:471
-msgid "Visitor Information"
+msgid "View Time"
 msgstr ""
 
 #: views/components/tables/views.php:60
@@ -9729,10 +10361,6 @@ msgstr ""
 
 #: views/components/tables/visitor-table.php:55
 msgid "Last view"
-msgstr ""
-
-#: views/components/tables/visitor-table.php:81
-msgid "Visitor"
 msgstr ""
 
 #: views/components/tables/visitor-table.php:84
@@ -9760,93 +10388,111 @@ msgid "14-day money-back guarantee"
 msgstr ""
 
 #. translators: %s: User ID.
-#: views/components/visitor-information.php:101
+#: views/components/visitor-information.php:99
 #, php-format
 msgid "user #%s"
 msgstr ""
 
-#: views/components/visitor-information.php:112
-#: views/components/visitor-information.php:251
+#: views/components/visitor-information.php:110
+#: views/components/visitor-information.php:250
 msgid "Location unknown"
 msgstr ""
 
+#. translators: 1: Browser name, 2: Operating system name.
+#: views/components/visitor-information.php:113
+#, php-format
+msgid "%1$s on %2$s"
+msgstr ""
+
 #. translators: %s: User display name.
-#: views/components/visitor-information.php:122
+#: views/components/visitor-information.php:120
 #, php-format
 msgid "Logged-in user: %s"
 msgstr ""
 
+#. translators: %s: IP address.
 #: views/components/visitor-information.php:130
+#, php-format
+msgid "IP %s"
+msgstr ""
+
+#. translators: %s: short hashed IP, for example #e7b398f9.
+#: views/components/visitor-information.php:133
+#, php-format
+msgid "Hashed IP %s"
+msgstr ""
+
+#: views/components/visitor-information.php:136
 msgid "IP anonymized"
 msgstr ""
 
 #. translators: %s: Short visitor summary (place, browser, device).
-#: views/components/visitor-information.php:133
+#: views/components/visitor-information.php:139
 #, php-format
 msgid "Visitor details: %s"
 msgstr ""
 
-#: views/components/visitor-information.php:217
+#: views/components/visitor-information.php:216
 msgid "Visitor details"
 msgstr ""
 
-#: views/components/visitor-information.php:249
+#: views/components/visitor-information.php:248
 msgid "Location:"
 msgstr ""
 
-#: views/components/visitor-information.php:260
+#: views/components/visitor-information.php:259
 msgid "Browser:"
 msgstr ""
 
-#: views/components/visitor-information.php:267
+#: views/components/visitor-information.php:266
 msgid "Operating system:"
 msgstr ""
 
-#: views/components/visitor-information.php:277
+#: views/components/visitor-information.php:276
 msgid "Device:"
 msgstr ""
 
-#: views/components/visitor-information.php:283
+#: views/components/visitor-information.php:282
 msgid "IP:"
 msgstr ""
 
-#: views/components/visitor-information.php:285
+#: views/components/visitor-information.php:284
 msgid "anonymized"
 msgstr ""
 
-#: views/components/visitor-information.php:292
+#: views/components/visitor-information.php:291
 msgid "Hashed IP:"
 msgstr ""
 
-#: views/components/visitor-information.php:292
+#: views/components/visitor-information.php:291
 msgid "hashed"
 msgstr ""
 
-#: views/components/visitor-information.php:294
+#: views/components/visitor-information.php:293
 msgid "IP hidden (hashed)"
 msgstr ""
 
-#: views/components/visitor-information.php:294
+#: views/components/visitor-information.php:293
 msgid "IP not stored"
 msgstr ""
 
-#: views/components/visitor-information.php:301
+#: views/components/visitor-information.php:300
 msgid "Email:"
 msgstr ""
 
-#: views/components/visitor-information.php:309
+#: views/components/visitor-information.php:320
 msgid "Copy IP"
 msgstr ""
 
-#: views/components/visitor-information.php:310
+#: views/components/visitor-information.php:321
 msgid "Filter by IP"
 msgstr ""
 
-#: views/components/visitor-information.php:312
+#: views/components/visitor-information.php:323
 msgid "Filter by country"
 msgstr ""
 
-#: views/components/visitor-information.php:314
+#: views/components/visitor-information.php:325
 msgid "Visitor Journey"
 msgstr ""
 
@@ -9857,11 +10503,6 @@ msgid "%s action"
 msgid_plural "%s actions"
 msgstr[0] ""
 msgstr[1] ""
-
-#: views/components/visitor-journey.php:79
-#: views/components/visitor-profile.php:132
-msgid "Direct"
-msgstr ""
 
 #: views/components/visitor-journey.php:106
 msgid "Open link in a new tab"
@@ -9875,72 +10516,72 @@ msgstr ""
 msgid "Entry"
 msgstr ""
 
-#: views/components/visitor-journey.php:145
+#: views/components/visitor-journey.php:148
 msgid "Exit"
 msgstr ""
 
-#: views/components/visitor-journey.php:148
+#: views/components/visitor-journey.php:151
 msgid "Time on page"
 msgstr ""
 
 #. translators: %s: Referrer domain or source name.
-#: views/components/visitor-journey.php:165
+#: views/components/visitor-journey.php:168
 #, php-format
 msgid "From %s"
 msgstr ""
 
-#: views/components/visitor-journey.php:172
+#: views/components/visitor-journey.php:176
 msgid "Direct visit, no referrer"
 msgstr ""
 
 #. translators: 1: number of page views listed, 2: page views of the visit.
-#: views/components/visitor-journey.php:180
+#: views/components/visitor-journey.php:184
 #, php-format
 msgid "Showing the latest %1$s of %2$s page views in this visit."
 msgstr ""
 
-#: views/components/visitor-journey.php:184
+#: views/components/visitor-journey.php:188
 msgid "The pages of this visit were not recorded."
 msgstr ""
 
-#: views/components/visitor-journey.php:199
+#: views/components/visitor-journey.php:203
 msgid "Open this visit"
 msgstr ""
 
-#: views/components/visitor-journey.php:222
+#: views/components/visitor-journey.php:226
 msgid "Journey"
 msgstr ""
 
-#: views/components/visitor-journey.php:223
+#: views/components/visitor-journey.php:227
 msgid "Every visit from this IP or user, newest first. Time on page runs to the next view, so exit pages have none."
 msgstr ""
 
-#: views/components/visitor-journey.php:228
+#: views/components/visitor-journey.php:232
 msgid "No pages were recorded for this visitor."
 msgstr ""
 
-#: views/components/visitor-journey.php:235
+#: views/components/visitor-journey.php:239
 msgid "This visit"
 msgstr ""
 
-#: views/components/visitor-journey.php:249
+#: views/components/visitor-journey.php:253
 msgid "Clicks and downloads show up here with Data Plus."
 msgstr ""
 
 #. translators: %s: Number of older visits.
-#: views/components/visitor-journey.php:272
+#: views/components/visitor-journey.php:276
 #, php-format
 msgid "%s older visit"
 msgid_plural "%s older visits"
 msgstr[0] ""
 msgstr[1] ""
 
-#: views/components/visitor-journey.php:274
+#: views/components/visitor-journey.php:278
 msgid "Show all"
 msgstr ""
 
 #. translators: %s: Number of visits.
-#: views/components/visitor-profile.php:45
+#: views/components/visitor-profile.php:48
 #, php-format
 msgid "%s from this user"
 msgid_plural "%s from this user"
@@ -9948,60 +10589,41 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: Number of visits.
-#: views/components/visitor-profile.php:50
+#: views/components/visitor-profile.php:53
 #, php-format
 msgid "%s from this IP"
 msgid_plural "%s from this IP"
 msgstr[0] ""
 msgstr[1] ""
 
-#: views/components/visitor-profile.php:72
-msgid "Logged-in user"
+#. translators: %s: Short hash of the visitor's IP, e.g. #e7b398f9.
+#: views/components/visitor-profile.php:98
+#, php-format
+msgid "%s · hashed"
 msgstr ""
 
-#: views/components/visitor-profile.php:79
-msgid "Anonymous Visitor · hashed IP"
+#. translators: %s: Short hash of the visitor's IP, e.g. #e7b398f9.
+#: views/components/visitor-profile.php:98
+msgid "Hashed IP"
 msgstr ""
 
-#: views/components/visitor-profile.php:79
-msgid "Anonymous Visitor · not logged in"
-msgstr ""
-
-#: views/components/visitor-profile.php:79
-msgid "Not logged in · IP hidden"
-msgstr ""
-
-#: views/components/visitor-profile.php:126
+#: views/components/visitor-profile.php:112
 msgid "Hash"
 msgstr ""
 
-#: views/components/visitor-profile.php:126
+#: views/components/visitor-profile.php:112
 msgid "IP"
 msgstr ""
 
-#: views/components/visitor-profile.php:131
-msgid "Source"
-msgstr ""
-
-#: views/components/visitor-profile.php:148
+#: views/components/visitor-profile.php:154
 msgid "Visits"
 msgstr ""
 
-#. translators: %s: Number of views.
-#: views/components/visitor-profile.php:155
-#, php-format
-msgid "%s in total"
-msgstr ""
-
-#: views/components/visitor-profile.php:160
+#: views/components/visitor-profile.php:159
 msgid "First seen"
 msgstr ""
 
 #: views/components/visitor-profile.php:166
-msgid "Last seen"
-msgstr ""
-
-#: views/components/visitor-profile.php:173
 msgid "IP addresses are hashed with a key that changes every day, so visits on other days cannot be linked to this one."
 msgstr ""
 
@@ -10163,7 +10785,7 @@ msgid "Select All"
 msgstr ""
 
 #: views/pages/license-manager/downloads.php:51
-msgid "Download & Install Selected Add-ons"
+msgid "Install or Update Selected Add-ons"
 msgstr ""
 
 #: views/pages/license-manager/get-started.php:22
@@ -10214,10 +10836,6 @@ msgstr ""
 msgid "No visitors in the 7 days before"
 msgstr ""
 
-#: views/pages/network/overview.php:31
-msgid "New"
-msgstr ""
-
 #: views/pages/network/overview.php:94
 msgid "All sites, last 7 days compared to the 7 days before."
 msgstr ""
@@ -10233,10 +10851,6 @@ msgstr ""
 
 #: views/pages/network/overview.php:110
 msgid "Visitors and views of each site in the last 7 days"
-msgstr ""
-
-#: views/pages/network/overview.php:117
-msgid "Change"
 msgstr ""
 
 #: views/pages/network/overview.php:120
@@ -10334,34 +10948,36 @@ msgid "Entry pages and search terms"
 msgstr ""
 
 #: views/pages/page-insights/overview.php:84
-msgid "Recent Pages"
+msgid "Newly published"
 msgstr ""
 
-#: views/pages/page-insights/overview.php:127
-msgid "View Recent Pages"
+#: views/pages/page-insights/overview.php:85
+msgid "Your newest published content that got views in the selected dates."
 msgstr ""
 
-#: views/pages/page-insights/overview.php:142
+#. translators: %s: time since publishing, e.g. "2 days"
+#: views/pages/page-insights/overview.php:121
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: views/pages/page-insights/overview.php:139
+msgid "View newly published"
+msgstr ""
+
+#: views/pages/page-insights/overview.php:154
 msgid "Top 404 Pages"
 msgstr ""
 
-#: views/pages/page-insights/overview.php:152
-msgid "URL "
-msgstr ""
-
-#: views/pages/page-insights/overview.php:181
+#: views/pages/page-insights/overview.php:199
 msgid "View 404 Pages"
 msgstr ""
 
-#: views/pages/page-insights/overview.php:191
-msgid "Top Author Pages "
+#: views/pages/page-insights/overview.php:209
+msgid "Top Author Pages"
 msgstr ""
 
-#: views/pages/page-insights/overview.php:201
-msgid "Author "
-msgstr ""
-
-#: views/pages/page-insights/overview.php:232
+#: views/pages/page-insights/overview.php:250
 msgid "View Author Pages"
 msgstr ""
 
@@ -10381,78 +10997,81 @@ msgstr ""
 msgid "Campaign reports and goals too"
 msgstr ""
 
-#: views/pages/referrals/overview.php:18
-#: views/pages/visitor-insights/overview.php:35
-msgid "Top Referrer"
-msgstr ""
-
-#: views/pages/referrals/overview.php:27
-msgid "Top Browser"
-msgstr ""
-
-#: views/pages/referrals/overview.php:31
-msgid "Top Search Engine"
+#: views/pages/referrals/overview.php:34
+msgid "Visitors from other sites"
 msgstr ""
 
 #: views/pages/referrals/overview.php:35
-#: views/pages/referrals/overview.php:92
-msgid "Top Social Media"
+msgid "Visitors who came from another site, a search engine, social media, an AI assistant or a campaign, and their views. Direct visits (typed or bookmarked) are not counted."
 msgstr ""
 
-#: views/pages/referrals/overview.php:46
-msgid "Referred Traffic"
+#: views/pages/referrals/overview.php:36
+msgid "Not counting Direct visits"
 msgstr ""
 
-#: views/pages/referrals/overview.php:46
-msgid "Visitors who came from another site or a campaign (not Direct), and their views."
+#: views/pages/referrals/overview.php:39
+msgid "See referred visitors"
 msgstr ""
 
-#: views/pages/referrals/overview.php:49
-#: views/pages/visitor-insights/overview.php:81
-msgid "Top Referrers"
+#: views/pages/referrals/overview.php:41
+msgid "Want each visit one by one?"
 msgstr ""
 
-#: views/pages/referrals/overview.php:51
-#: views/pages/visitor-insights/overview.php:87
-msgid "View Referrers"
-msgstr ""
-
-#: views/pages/referrals/overview.php:66
-msgid "Device Type"
-msgstr ""
-
-#: views/pages/referrals/overview.php:83
-msgid "Top Search Engines"
-msgstr ""
-
-#: views/pages/referrals/overview.php:85
-msgid "View Search Engines"
-msgstr ""
-
-#: views/pages/referrals/overview.php:94
-msgid "View Social Media"
-msgstr ""
-
-#: views/pages/referrals/overview.php:102
-msgid "Latest Referrals"
-msgstr ""
-
-#: views/pages/referrals/overview.php:106
-msgid "View Referred Visitors"
+#: views/pages/referrals/overview.php:61
+msgid "See which campaigns (links with UTM tags) bring visitors and goals."
 msgstr ""
 
 #: views/pages/referrals/search-engines.php:13
 #: views/pages/referrals/social-media.php:13
 #: views/pages/referrals/source-categories.php:17
-msgid "Incoming Visitor Chart"
+msgid "Visitors over time"
 msgstr ""
 
-#: views/pages/referrals/search-engines.php:30
+#: views/pages/referrals/search-engines.php:21
+#: views/pages/referrals/social-media.php:21
+msgid "Free total"
+msgstr ""
+
+#: views/pages/referrals/search-engines.php:22
+#: views/pages/referrals/social-media.php:22
+msgid "Paid total"
+msgstr ""
+
+#: views/pages/referrals/search-engines.php:27
+msgid "Free search"
+msgstr ""
+
+#: views/pages/referrals/search-engines.php:28
+#: views/pages/referrals/social-media.php:28
+msgid "Paid ads"
+msgstr ""
+
+#: views/pages/referrals/search-engines.php:32
+msgid "Search traffic type"
+msgstr ""
+
+#: views/pages/referrals/search-engines.php:50
 msgid "Share of search engine referrals"
 msgstr ""
 
-#: views/pages/referrals/social-media.php:30
+#: views/pages/referrals/social-media.php:27
+msgid "Free social"
+msgstr ""
+
+#: views/pages/referrals/social-media.php:32
+msgid "Social traffic type"
+msgstr ""
+
+#: views/pages/referrals/social-media.php:50
 msgid "Share of social media referrals"
+msgstr ""
+
+#: views/pages/referrals/source-categories.php:94
+msgid "Goals per source"
+msgstr ""
+
+#: views/pages/referrals/source-categories.php:95
+msgid "See which source brings sign-ups, sales and donations, not only visitors."
 msgstr ""
 
 #: views/pages/referrals/utm-performance.php:11
@@ -10467,377 +11086,377 @@ msgstr ""
 msgid "Build UTM links and see their results"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:37
+#: views/pages/tracker-debugger/tracker-debugger.php:38
 msgid "Tracker.js Diagnostics Tool"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:38
+#: views/pages/tracker-debugger/tracker-debugger.php:39
 msgid "Use this tool to identify and resolve issues affecting tracker.js. Below, you'll find diagnostics results, real-time data, and suggestions to ensure your visitor tracking is functioning properly."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:43
+#: views/pages/tracker-debugger/tracker-debugger.php:44
 msgid "Potential Issues"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:57
+#: views/pages/tracker-debugger/tracker-debugger.php:58
 msgid "Visit Recording: No Visits Yet"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:58
+#: views/pages/tracker-debugger/tracker-debugger.php:59
 msgid "No visit has been recorded on this site yet."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:59
+#: views/pages/tracker-debugger/tracker-debugger.php:60
 msgid "Open your site in a private window and visit a few pages, then reload this page."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:66
+#: views/pages/tracker-debugger/tracker-debugger.php:67
 msgid "Visit Recording: Could Not Check"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:67
+#: views/pages/tracker-debugger/tracker-debugger.php:68
 msgid "The visitor table could not be read."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:68
+#: views/pages/tracker-debugger/tracker-debugger.php:69
 msgid "The debugger could not read the visitor table, so it cannot tell when the last visit was recorded. Check Statistics → Optimization for database problems."
 msgstr ""
 
 #. translators: %s: how long ago, for example "5 mins" or "8 days".
-#: views/pages/tracker-debugger/tracker-debugger.php:73
+#: views/pages/tracker-debugger/tracker-debugger.php:74
 #, php-format
 msgid "Last visit recorded %s ago."
 msgstr ""
 
 #. translators: %s: number of visitors.
-#: views/pages/tracker-debugger/tracker-debugger.php:75
+#: views/pages/tracker-debugger/tracker-debugger.php:76
 #, php-format
 msgid "%s visitor in the last 24 hours."
 msgid_plural "%s visitors in the last 24 hours."
 msgstr[0] ""
 msgstr[1] ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:83
+#: views/pages/tracker-debugger/tracker-debugger.php:84
 msgid "Visit Recording: Working"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:89
+#: views/pages/tracker-debugger/tracker-debugger.php:90
 msgid "If your site usually gets visitors every day, something is stopping visits from being recorded. Check the other items on this page."
 msgstr ""
 
 #. translators: %s: consent plugin name, for example "CookieYes".
-#: views/pages/tracker-debugger/tracker-debugger.php:93
+#: views/pages/tracker-debugger/tracker-debugger.php:94
 #, php-format
 msgid "Consent Plugin Integration is set to %s, so a visit is only recorded after the visitor gives consent. If visitors accept the banner and are still not recorded, set Consent Plugin Integration to None to confirm, and contact us."
 msgstr ""
 
 #. translators: %s: number of visitors.
-#: views/pages/tracker-debugger/tracker-debugger.php:102
+#: views/pages/tracker-debugger/tracker-debugger.php:103
 #, php-format
 msgid "Your site had %s visitor in the week before, so a day without visits can be normal."
 msgid_plural "Your site had %s visitors in the week before, so a day without visits can be normal."
 msgstr[0] ""
 msgstr[1] ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:107
+#: views/pages/tracker-debugger/tracker-debugger.php:108
 msgid "Visit Recording: No Recent Visits"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:110
+#: views/pages/tracker-debugger/tracker-debugger.php:111
 msgid "Open your site in a private window, accept the cookie banner if there is one, visit a few pages, then reload this page."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:120
+#: views/pages/tracker-debugger/tracker-debugger.php:121
 msgid "Tracker.js Not Found"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:121
 #: views/pages/tracker-debugger/tracker-debugger.php:122
+#: views/pages/tracker-debugger/tracker-debugger.php:123
 msgid "The tracker.js file is missing or incorrectly placed."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:122
-msgid "Oops! We couldn't find your tracker.js file. This means it might be missing or the path is incorrect."
+#: views/pages/tracker-debugger/tracker-debugger.php:123
+msgid "WP Statistics couldn't find your tracker.js file. This means it might be missing or the path is incorrect."
 msgstr ""
 
 #. translators: %s: string value
-#: views/pages/tracker-debugger/tracker-debugger.php:124
+#: views/pages/tracker-debugger/tracker-debugger.php:125
 #, php-format
 msgid "Please ensure that the tracker.js file exists in the correct directory. Refer to our <a href=\"%s\" target=\"_blank\" rel=\"noopener\">documentation</a> for guidance."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:133
+#: views/pages/tracker-debugger/tracker-debugger.php:134
 msgid "Tracker.js Status: Cached Frontend URL Failed"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:134
+#: views/pages/tracker-debugger/tracker-debugger.php:135
 msgid "The tracker URL served on your public site is unavailable."
 msgstr ""
 
 #. translators: %d: HTTP response status code.
-#: views/pages/tracker-debugger/tracker-debugger.php:136
+#: views/pages/tracker-debugger/tracker-debugger.php:137
 #, php-format
 msgid "The public page is loading a tracker.js URL that returns HTTP %d, so visits from cached pages may not be recorded."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:137
+#: views/pages/tracker-debugger/tracker-debugger.php:138
 msgid "Purge all page and CDN caches. If the problem returns after a plugin update, update WP Statistics to a version that supports cached tracker URLs from older releases."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:143
+#: views/pages/tracker-debugger/tracker-debugger.php:144
 msgid "Tracker.js Frontend Check: Inconclusive"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:144
+#: views/pages/tracker-debugger/tracker-debugger.php:145
 msgid "The debugger could not verify the tracker URL served on your public site."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:145
+#: views/pages/tracker-debugger/tracker-debugger.php:146
 msgid "The current tracker file may be available, but the public frontend tracker URL could not be confirmed."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:146
+#: views/pages/tracker-debugger/tracker-debugger.php:147
 msgid "Check the public page source and browser network requests, then retry after confirming that loopback requests are allowed."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:152
+#: views/pages/tracker-debugger/tracker-debugger.php:153
 msgid "Tracker.js Status: Loaded Successfully"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:154
+#: views/pages/tracker-debugger/tracker-debugger.php:155
 msgid "Your tracker.js file is loading correctly with a status code of 200. No issues detected here."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:163
+#: views/pages/tracker-debugger/tracker-debugger.php:164
 msgid "Hit Endpoint Status: Successful"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:165
+#: views/pages/tracker-debugger/tracker-debugger.php:166
 msgid "The hit endpoint accepted a test visit sent the same way tracker.js sends one. The test visit is not saved in your statistics."
 msgstr ""
 
 #. translators: %d: HTTP response status code.
-#: views/pages/tracker-debugger/tracker-debugger.php:176
+#: views/pages/tracker-debugger/tracker-debugger.php:177
 #, php-format
 msgid "The endpoint answered with HTTP %d."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:177
+#: views/pages/tracker-debugger/tracker-debugger.php:178
 msgid "The endpoint did not answer."
 msgstr ""
 
 #. translators: %s: error message returned by the hit endpoint.
-#: views/pages/tracker-debugger/tracker-debugger.php:181
+#: views/pages/tracker-debugger/tracker-debugger.php:182
 #, php-format
 msgid "Message: %s"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:186
+#: views/pages/tracker-debugger/tracker-debugger.php:187
 msgid "Hit Endpoint Status: Unexpected Response"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:187
-#: views/pages/tracker-debugger/tracker-debugger.php:190
+#: views/pages/tracker-debugger/tracker-debugger.php:188
+#: views/pages/tracker-debugger/tracker-debugger.php:191
 msgid "The hit endpoint did not accept a test visit, so visits may not be recorded."
 msgstr ""
 
 #. translators: %1$s: string value
-#: views/pages/tracker-debugger/tracker-debugger.php:196
+#: views/pages/tracker-debugger/tracker-debugger.php:197
 #, php-format
 msgid "Please check your security plugins, firewall settings, or any third-party services that might be affecting the request. You may need to review your configuration or whitelist the endpoint. For more information, please visit our %1$s."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:197
+#: views/pages/tracker-debugger/tracker-debugger.php:198
 msgid "troubleshooting guide"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:211
+#: views/pages/tracker-debugger/tracker-debugger.php:212
 msgid "Helpful Notes"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:223
+#: views/pages/tracker-debugger/tracker-debugger.php:224
 msgid "Do Not Track (DNT) is Enabled"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:224
 #: views/pages/tracker-debugger/tracker-debugger.php:225
+#: views/pages/tracker-debugger/tracker-debugger.php:226
 msgid "Some visitors are excluded from tracking based on their browser settings."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:225
+#: views/pages/tracker-debugger/tracker-debugger.php:226
 msgid "Your site respects visitors' browser settings to not track their web activity. This may result in a lower number of tracked visitors."
 msgstr ""
 
 #. translators: %s: string value
-#: views/pages/tracker-debugger/tracker-debugger.php:227
+#: views/pages/tracker-debugger/tracker-debugger.php:228
 #, php-format
 msgid "For more details, visit our DNT feature <a href=\"%s\" target=\"_blank\" rel=\"noopener\">documentation</a>."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:234
+#: views/pages/tracker-debugger/tracker-debugger.php:235
 msgid "Do Not Track (DNT) is Disabled"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:236
+#: views/pages/tracker-debugger/tracker-debugger.php:237
 msgid "All visitors will be tracked regardless of their browser's DNT settings."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:249
+#: views/pages/tracker-debugger/tracker-debugger.php:250
 msgid "Consent Management is Disabled"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:251
+#: views/pages/tracker-debugger/tracker-debugger.php:252
 msgid "Tracker.js runs for all visitors immediately. If you require consent management, please enable it in the settings."
 msgstr ""
 
 #. translators: %s: string value
-#: views/pages/tracker-debugger/tracker-debugger.php:258
+#: views/pages/tracker-debugger/tracker-debugger.php:259
 #, php-format
 msgid "Learn more in our <a target=\"_blank\" href=\"%s\">Consent Integration guide</a>."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:263
+#: views/pages/tracker-debugger/tracker-debugger.php:264
 msgid "Visitors who have not given consent are recorded anonymously."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:264
+#: views/pages/tracker-debugger/tracker-debugger.php:265
 msgid "Visitors who have not given consent are not recorded."
 msgstr ""
 
 #. translators: %s: consent plugin name.
-#: views/pages/tracker-debugger/tracker-debugger.php:268
+#: views/pages/tracker-debugger/tracker-debugger.php:269
 #, php-format
 msgid "%s decides in the browser, so consent in your browser cannot be checked from here."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:270
+#: views/pages/tracker-debugger/tracker-debugger.php:271
 msgid "Consent is given in this browser."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:272
+#: views/pages/tracker-debugger/tracker-debugger.php:273
 msgid "Consent is not given in this browser. If you already accepted the cookie banner on your site in this browser, WP Statistics cannot read your consent plugin, and visitors who accept are not recorded either."
 msgstr ""
 
 #. translators: %s: consent plugin name, for example "CookieYes".
-#: views/pages/tracker-debugger/tracker-debugger.php:276
+#: views/pages/tracker-debugger/tracker-debugger.php:277
 #, php-format
 msgid "Consent Plugin Integration: %s"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:300
+#: views/pages/tracker-debugger/tracker-debugger.php:317
 msgid "Verified Items"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:311
+#: views/pages/tracker-debugger/tracker-debugger.php:328
 msgid "Ad-blocker Bypass is Disabled"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:312
-#: views/pages/tracker-debugger/tracker-debugger.php:313
+#: views/pages/tracker-debugger/tracker-debugger.php:329
+#: views/pages/tracker-debugger/tracker-debugger.php:330
 msgid "Visitors using ad-blockers may prevent tracker.js from loading, affecting your analytics data."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:314
+#: views/pages/tracker-debugger/tracker-debugger.php:331
 msgid "Enable the \"Bypass Ad-blocker\" option to ensure tracker.js loads for all visitors. Refer to our Ad-blocker Bypass guide for instructions."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:321
+#: views/pages/tracker-debugger/tracker-debugger.php:338
 msgid "Ad-blocker Bypass is Enabled"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:322
-#: views/pages/tracker-debugger/tracker-debugger.php:323
+#: views/pages/tracker-debugger/tracker-debugger.php:339
+#: views/pages/tracker-debugger/tracker-debugger.php:340
 msgid "Tracker.js is working for all visitors, including those using ad-blockers."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:323
+#: views/pages/tracker-debugger/tracker-debugger.php:340
 msgid "Tracker.js is configured to load even for visitors using ad-blockers."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:341
+#: views/pages/tracker-debugger/tracker-debugger.php:358
 msgid "No Known Caching Plugins Detected"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:342
-#: views/pages/tracker-debugger/tracker-debugger.php:343
+#: views/pages/tracker-debugger/tracker-debugger.php:359
+#: views/pages/tracker-debugger/tracker-debugger.php:360
 msgid "No recognized caching plugins were detected."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:343
-msgid "We didn't detect any known caching plugins. If you're using a caching solution that's not recognized, it might still affect tracker.js."
-msgstr ""
-
-#: views/pages/tracker-debugger/tracker-debugger.php:344
-msgid "Review your caching settings and consult our Caching guide for more information."
+#: views/pages/tracker-debugger/tracker-debugger.php:360
+msgid "WP Statistics didn't detect any known caching plugins. If you're using a caching solution that's not recognized, it might still affect tracker.js."
 msgstr ""
 
 #: views/pages/tracker-debugger/tracker-debugger.php:361
+msgid "Review your caching settings and consult our Caching guide for more information."
+msgstr ""
+
+#: views/pages/tracker-debugger/tracker-debugger.php:378
 msgid "Caching Plugins Detected"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:362
-#: views/pages/tracker-debugger/tracker-debugger.php:365
-msgid "We have detected the following caching plugin(s) active on your site:"
+#: views/pages/tracker-debugger/tracker-debugger.php:379
+#: views/pages/tracker-debugger/tracker-debugger.php:382
+msgid "WP Statistics detected the following caching plugin(s) on your site:"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:367
+#: views/pages/tracker-debugger/tracker-debugger.php:384
 msgid "Caching may interfere with tracker.js loading properly."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:369
+#: views/pages/tracker-debugger/tracker-debugger.php:386
 msgid "Configure your caching plugin to exclude tracker.js from being cached. See our Caching Compatibility guide for detailed steps."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:380
+#: views/pages/tracker-debugger/tracker-debugger.php:397
 msgid "IP Addresses"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:387
+#: views/pages/tracker-debugger/tracker-debugger.php:404
 msgid "Roles"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:408
+#: views/pages/tracker-debugger/tracker-debugger.php:425
 msgid "URLs"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:423
+#: views/pages/tracker-debugger/tracker-debugger.php:440
 msgid "No Filters or Exceptions are Applied"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:424
-#: views/pages/tracker-debugger/tracker-debugger.php:427
+#: views/pages/tracker-debugger/tracker-debugger.php:441
+#: views/pages/tracker-debugger/tracker-debugger.php:444
 msgid "All visitors are being tracked without exclusions."
 msgstr ""
 
 #. translators: %s: string value
-#: views/pages/tracker-debugger/tracker-debugger.php:431
-#: views/pages/tracker-debugger/tracker-debugger.php:445
+#: views/pages/tracker-debugger/tracker-debugger.php:448
+#: views/pages/tracker-debugger/tracker-debugger.php:462
 #, php-format
 msgid "Review these filters in Settings > Filtering & Exceptions. Update if necessary. <a target=\"_blank\" href=\"%s\">Learn more</a>."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:440
+#: views/pages/tracker-debugger/tracker-debugger.php:457
 msgid "Filters or Exceptions are Applied"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:459
+#: views/pages/tracker-debugger/tracker-debugger.php:476
 msgid "Recent Tracker Activity"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:460
+#: views/pages/tracker-debugger/tracker-debugger.php:477
 msgid "Get detailed logs of recent user visits for accurate debugging."
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:468
+#: views/pages/tracker-debugger/tracker-debugger.php:488
 msgid "Timestamp"
 msgstr ""
 
-#: views/pages/tracker-debugger/tracker-debugger.php:513
+#: views/pages/tracker-debugger/tracker-debugger.php:533
 msgid "Need More Help?"
 msgstr ""
 
 #. translators: %1$s: string value, %2$s: string value
-#: views/pages/tracker-debugger/tracker-debugger.php:518
+#: views/pages/tracker-debugger/tracker-debugger.php:538
 #, php-format
 msgid "If tracker.js is still not working, visit our <a target=\"_blank\" href=\"%1$s\">troubleshooting guide</a> for detailed steps or <a target=\"_blank\" href=\"%2$s\">contact our support team</a> for assistance."
 msgstr ""
@@ -10851,12 +11470,28 @@ msgstr ""
 msgid "Share of visits with only one page view. A visit is one visitor on one day; a reload counts as a view."
 msgstr ""
 
+#: views/pages/visitor-insights/overview.php:35
+msgid "Top Referrer"
+msgstr ""
+
 #: views/pages/visitor-insights/overview.php:40
 msgid "Logged-in Share"
 msgstr ""
 
 #: views/pages/visitor-insights/overview.php:61
 msgid "View Logged-in Users"
+msgstr ""
+
+#: views/pages/visitor-insights/overview.php:67
+msgid "Device type"
+msgstr ""
+
+#: views/pages/visitor-insights/overview.php:81
+msgid "Top Referrers"
+msgstr ""
+
+#: views/pages/visitor-insights/overview.php:87
+msgid "View Referrers"
 msgstr ""
 
 #: views/pages/visitor-insights/overview.php:114
@@ -10889,4 +11524,8 @@ msgstr ""
 
 #: views/pages/visitor-insights/single-visitor.php:26
 msgid "Account Information"
+msgstr ""
+
+#: views/pages/visitor-insights/views.php:29
+msgid "One row each time a visitor opens a new page. Reloading the same page again adds a view to the chart but no new row, so the chart can show more views than this list."
 msgstr ""
