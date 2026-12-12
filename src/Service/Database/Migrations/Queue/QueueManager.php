@@ -198,13 +198,20 @@ class QueueManager extends BaseMigrationManager
      */
     private function handleRedirect()
     {
-        $redirectUrl = $_POST['current_page'] ?? $_GET['current_page'] ?? '';
+        // The nonce is verified in handleQueueMigration() before this runs.
+        $redirectUrl = '';
+
+        if (isset($_POST['current_page'])) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+            $redirectUrl = wp_unslash($_POST['current_page']); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+        } elseif (isset($_GET['current_page'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+            $redirectUrl = wp_unslash($_GET['current_page']); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        }
 
         if (empty($redirectUrl)) {
             $redirectUrl = home_url();
         }
 
-        wp_redirect(esc_url_raw($redirectUrl));
+        wp_safe_redirect(esc_url_raw($redirectUrl), 302, 'WP Statistics');
         exit;
     }
 }

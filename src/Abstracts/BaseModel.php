@@ -8,6 +8,9 @@ use WP_Statistics\Components\DateTime;
 use WP_Statistics\Models\HistoricalModel;
 use WP_STATISTICS\Option;
 
+/**
+ * Base class for models. Provides shared argument parsing for date, paging and filters.
+ */
 abstract class BaseModel
 {
     /**
@@ -243,6 +246,12 @@ abstract class BaseModel
         return $args;
     }
 
+    /**
+     * Applies the user's selected date range when the arguments have no date.
+     *
+     * @param array $args Query arguments.
+     * @return array Query arguments with a 'date' value, unless 'ignore_date' is set.
+     */
     private function parseDateArg($args)
     {
         if (empty($args['date']) && empty($args['ignore_date'])) {
@@ -252,6 +261,14 @@ abstract class BaseModel
         return $args;
     }
 
+    /**
+     * Adjusts paging for exports.
+     *
+     * Exports start at page 1 and use the row limit from the Advanced Reporting add-on.
+     *
+     * @param array $args Query arguments.
+     * @return array Query arguments.
+     */
     private function parsePerPage($args)
     {
         // On export, ignore default per_page and get data based on the advanced reporting option

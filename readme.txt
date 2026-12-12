@@ -4,7 +4,7 @@ Donate link: https://wp-statistics.com/donate/
 Tags: analytics, google analytics, gdpr, stats, cookieless
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 14.17.2
+Stable tag: 14.17.3
 Requires PHP: 7.4
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -145,6 +145,12 @@ WP Statistics supports WordPress Multi-Site/Network installations. In the networ
 25. Optimization: Clean old data and keep your database small.
 
 == Changelog ==
+= 14.17.3 - 2026-12-12 =
+- **Security:** Hardened admin redirects, request checks and file access.
+- **Fix:** The Consent Plugin Integration setting is no longer locked after Borlabs Cookie is removed ([#1300](https://github.com/wp-statistics/wp-statistics/pull/1300)).
+- **Fix:** More texts are translatable, and translated weekly email tips no longer break ([#1295](https://github.com/wp-statistics/wp-statistics/pull/1295), [#1303](https://github.com/wp-statistics/wp-statistics/pull/1303)).
+- **Fix:** The Traffic Overview widget no longer stays on loading when another plugin loads Chart.js ([#1305](https://github.com/wp-statistics/wp-statistics/issues/1305)).
+
 = 14.17.2 - 2026-12-01 =
 - **New:** See which campaign brought each visit. Visits with UTM tags get a campaign label.
 - **New:** Redesigned Referrals overview with clear cards, matching totals and a Free / Paid switch.

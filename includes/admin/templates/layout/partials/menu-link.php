@@ -4,16 +4,12 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 $class = '';
 if (isset($_GET['page'])) {
-    $full_slug = $_GET['page'];
+    $full_slug = sanitize_text_field(wp_unslash($_GET['page'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     if (isset($_GET['tab'])) {
-        $full_slug .= '&tab=' . $_GET['tab'];
+        $full_slug .= '&tab=' . sanitize_text_field(wp_unslash($_GET['tab'])); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
     }
 
     if ($slug === $full_slug) {
-        $class = 'active';
-    }
-} else {
-    if ($_GET['page'] === $slug) {
         $class = 'active';
     }
 }
