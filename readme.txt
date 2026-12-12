@@ -146,11 +146,10 @@ WP Statistics supports WordPress Multi-Site/Network installations. In the networ
 
 == Changelog ==
 = 14.17.3 - 2026-12-12 =
-- **Security:** Hardened admin redirects, request input checks and direct file access.
-- **Fix:** The Consent Plugin Integration setting is no longer locked after the Borlabs Cookie service is removed ([#1300](https://github.com/wp-statistics/wp-statistics/pull/1300)).
-- **Fix:** Settings hints, the Privacy guide links, the "a year / 2 years" time labels and the weekly email tips are now fully translatable, with links and layout kept out of the strings ([#1295](https://github.com/wp-statistics/wp-statistics/pull/1295)).
-- **Fix:** A translated lead sentence can no longer break the weekly email tips ([#1303](https://github.com/wp-statistics/wp-statistics/pull/1303)).
-- **Fix:** The dashboard Traffic Overview widget no longer stays on loading when another plugin loads its own Chart.js on the same screen ([#1305](https://github.com/wp-statistics/wp-statistics/issues/1305)).
+- **Security:** Hardened admin redirects, request checks and file access.
+- **Fix:** The Consent Plugin Integration setting is no longer locked after Borlabs Cookie is removed ([#1300](https://github.com/wp-statistics/wp-statistics/pull/1300)).
+- **Fix:** More texts are translatable, and translated weekly email tips no longer break ([#1295](https://github.com/wp-statistics/wp-statistics/pull/1295), [#1303](https://github.com/wp-statistics/wp-statistics/pull/1303)).
+- **Fix:** The Traffic Overview widget no longer stays on loading when another plugin loads Chart.js ([#1305](https://github.com/wp-statistics/wp-statistics/issues/1305)).
 
 = 14.17.2 - 2026-12-01 =
 - **New:** See which campaign brought each visit. Visits with UTM tags get a campaign label.
