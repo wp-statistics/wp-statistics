@@ -145,7 +145,7 @@ WP Statistics supports WordPress Multi-Site/Network installations. In the networ
 25. Optimization: Clean old data and keep your database small.
 
 == Changelog ==
-= 14.17.3 - 2026-12-09 =
+= 14.17.3 - 2026-12-12 =
 - **Security:** Hardened admin redirects, request input checks and direct file access.
 - **Fix:** The Consent Plugin Integration setting is no longer locked after the Borlabs Cookie service is removed ([#1300](https://github.com/wp-statistics/wp-statistics/pull/1300)).
 - **Fix:** Settings hints, the Privacy guide links, the "a year / 2 years" time labels and the weekly email tips are now fully translatable, with links and layout kept out of the strings ([#1295](https://github.com/wp-statistics/wp-statistics/pull/1295)).
