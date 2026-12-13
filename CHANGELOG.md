@@ -1,4 +1,4 @@
-14.17.3 - 2026-12-12
+14.17.3 - 2026-12-13
 - **Security:** Hardened admin redirects, request checks and file access.
 - **Fix:** The Consent Plugin Integration setting is no longer locked after Borlabs Cookie is removed ([#1300](https://github.com/wp-statistics/wp-statistics/pull/1300)).
 - **Fix:** More texts are translatable, and translated weekly email tips no longer break ([#1295](https://github.com/wp-statistics/wp-statistics/pull/1295), [#1303](https://github.com/wp-statistics/wp-statistics/pull/1303)).
