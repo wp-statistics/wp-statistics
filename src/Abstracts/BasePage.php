@@ -11,10 +11,21 @@ use WP_Statistics\Components\Singleton;
 use WP_Statistics\Service\Admin\NoticeHandler\Notice;
 use WP_Statistics\Utils\Request;
 
+/**
+ * Base class for the admin pages of WP Statistics.
+ *
+ * A page is initialized only when it is the one being viewed. Child classes set $pageSlug
+ * and implement render().
+ */
 abstract class BasePage extends Singleton
 {
     protected $pageSlug;
 
+    /**
+     * Initializes the page when it is the one currently being viewed.
+     *
+     * @return void
+     */
     public function __construct()
     {
         if (Menus::in_page($this->pageSlug)) {
@@ -22,20 +33,40 @@ abstract class BasePage extends Singleton
         }
     }
 
+    /**
+     * Runs when the page is viewed. Override it to register page specific hooks.
+     *
+     * @return void
+     */
     protected function init()
     {
     }
 
+    /**
+     * Hides the Screen Options tab on this page.
+     *
+     * @return void
+     */
     protected function disableScreenOption()
     {
         add_filter('screen_options_show_screen', '__return_false');
     }
 
+    /**
+     * Returns the slug of this page.
+     *
+     * @return string Page slug.
+     */
     public function getPageSlug()
     {
         return $this->pageSlug;
     }
 
+    /**
+     * Outputs the page content. Override it in the page class.
+     *
+     * @return void
+     */
     public function render()
     {
     }
@@ -69,6 +100,11 @@ abstract class BasePage extends Singleton
         }
     }
 
+    /**
+     * Validates the date range and renders the page, showing an error notice on failure.
+     *
+     * @return void
+     */
     public function view()
     {
         try {

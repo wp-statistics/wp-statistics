@@ -55,7 +55,7 @@ class OverviewPage extends BasePage
                 update_option('wp_statistics_dismissed_widgets', $dismissedWidgets);
             }
 
-            wp_redirect(remove_query_arg(['nonce', 'action', 'widget_id']));
+            wp_safe_redirect(remove_query_arg(['nonce', 'action', 'widget_id']));
             exit;
         }
     }

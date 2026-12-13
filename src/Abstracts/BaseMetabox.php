@@ -8,6 +8,9 @@ use WP_Statistics\Service\Admin\Metabox\MetaboxDataProvider;
 use WP_STATISTICS\User;
 use WP_Statistics\Utils\Request;
 
+/**
+ * Base class for the dashboard metaboxes of WP Statistics.
+ */
 abstract class BaseMetabox
 {
     protected $key;
@@ -17,6 +20,11 @@ abstract class BaseMetabox
     protected $dismissible = false;
     protected $dataProvider;
 
+    /**
+     * Creates the metabox and its data provider.
+     *
+     * @return void
+     */
     public function __construct()
     {
         $this->dataProvider = new MetaboxDataProvider();

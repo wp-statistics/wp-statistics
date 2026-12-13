@@ -19,7 +19,7 @@ class TopReferring extends BaseMetabox
 
     public function getDescription()
     {
-        return esc_html__('', 'wp-statistics');
+        return '';
     }
 
     public function getOptions()

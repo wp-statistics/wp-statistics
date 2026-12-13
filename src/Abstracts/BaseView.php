@@ -6,10 +6,18 @@ use WP_STATISTICS\Menus;
 use WP_Statistics\Utils\Request;
 
 
+/**
+ * Base class for views. Provides the current page and tab from the request.
+ */
 abstract class BaseView
 {
     protected $dataProvider;
 
+    /**
+     * Outputs the view. Implement it in the view class.
+     *
+     * @return void
+     */
     abstract protected function render();
 
     /**

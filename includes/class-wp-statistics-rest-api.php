@@ -4,6 +4,8 @@ namespace WP_STATISTICS;
 
 use WP_Statistics\Utils\Signature;
 
+if (!defined('ABSPATH')) exit; // Exit if accessed directly
+
 class RestAPI
 {
     /**

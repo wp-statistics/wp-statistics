@@ -75,7 +75,11 @@ class PrivacyAuditDataProvider
         $audits = $this->getAudits();
 
         if (!isset($audits[$auditName])) {
-            throw new InvalidArgumentException(esc_html__(sprintf("%s is not a valid audit item.", $auditName), 'wp-statistics'));
+            throw new InvalidArgumentException(sprintf(
+                    /* translators: %s: audit name. */
+                    esc_html__('%s is not a valid audit item.', 'wp-statistics'),
+                    esc_html($auditName)
+                ));
         }
 
         return $audits[$auditName];

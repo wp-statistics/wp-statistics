@@ -60,7 +60,12 @@ class PrivacyAuditController
 
             // If action is not defined in the class, throw error
             if (!method_exists($auditClass, $auditAction)) {
-                throw new InvalidArgumentException(esc_html__(sprintf("%s method is not defined for %s", $auditAction, $auditName), 'wp-statistics'));
+                throw new InvalidArgumentException(sprintf(
+                        /* translators: 1: audit method name, 2: audit name. */
+                        esc_html__('%1$s method is not defined for %2$s', 'wp-statistics'),
+                        esc_html($auditAction),
+                        esc_html($auditName)
+                    ));
             }
 
             // Call specified action from the audit class

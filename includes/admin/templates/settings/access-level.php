@@ -107,8 +107,27 @@ global $wp_roles;
             <tr>
                 <th scope="row" colspan="2">
                     <p class="description"><?php /* translators: %s: string value */ echo sprintf(__('For a deeper understanding of user roles and capabilities in WordPress, you can refer to the <a target="_blank" href="%s">WordPress Roles and Capabilities</a> page.', 'wp-statistics'), 'https://wordpress.org/support/article/roles-and-capabilities/');  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped	 ?></p>
-                    <p class="description"><?php echo __('<b>Hints on Capabilities:</b>', 'wp-statistics');   // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped	?></p>
-                    <div style="font-weight: normal; line-height: 25px"><?php echo __('<ul><li><code>manage_network</code> corresponds to the Super Admin role in a network setup.</li><li><code>manage_options</code> is typically an Administrator capability.</li><li><code>edit_others_posts</code> is usually associated with the Editor role.</li><li><code>publish_posts</code> is a capability given to Authors.</li><li>... and so on. Remember, capabilities define what a user role can do, and roles are a collection of these capabilities.</li></ul>', 'wp-statistics')  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped	 ?></div>
+                    <p class="description"><b><?php esc_html_e('Hints on Capabilities:', 'wp-statistics'); ?></b></p>
+                    <div style="font-weight: normal; line-height: 25px">
+                        <ul>
+                            <?php
+                            $wps_capability_hints = [
+                                /* translators: %s: capability name wrapped in a code tag. */
+                                ['manage_network', __('%s corresponds to the Super Admin role in a network setup.', 'wp-statistics')],
+                                /* translators: %s: capability name wrapped in a code tag. */
+                                ['manage_options', __('%s is typically an Administrator capability.', 'wp-statistics')],
+                                /* translators: %s: capability name wrapped in a code tag. */
+                                ['edit_others_posts', __('%s is usually associated with the Editor role.', 'wp-statistics')],
+                                /* translators: %s: capability name wrapped in a code tag. */
+                                ['publish_posts', __('%s is a capability given to Authors.', 'wp-statistics')],
+                            ];
+                            foreach ($wps_capability_hints as $wps_capability_hint) {
+                                echo '<li>' . wp_kses(sprintf($wps_capability_hint[1], '<code>' . esc_html($wps_capability_hint[0]) . '</code>'), ['code' => []]) . '</li>';
+                            }
+                            ?>
+                            <li><?php esc_html_e('... and so on. Remember, capabilities define what a user role can do, and roles are a collection of these capabilities.', 'wp-statistics'); ?></li>
+                        </ul>
+                    </div>
                     <p class="description"><?php /* translators: %s: string value */ echo sprintf(__('If your needs go beyond the default capabilities and roles, or you wish for a more granular control, consider using the <a href="%s" target="_blank">Capability Manager Enhanced</a> plugin for a robust solution.', 'wp-statistics'), 'https://wordpress.org/plugins/capability-manager-enhanced/');  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped	 ?></p>
                 </th>
             </tr>

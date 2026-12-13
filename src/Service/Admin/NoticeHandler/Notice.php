@@ -144,7 +144,7 @@ class Notice
                 unset(self::$adminNotices[$noticeId]);
             }
 
-            wp_redirect(remove_query_arg(array('nonce', 'action', 'notice_id')));
+            wp_safe_redirect(remove_query_arg(array('nonce', 'action', 'notice_id')));
             exit;
         }
     }
