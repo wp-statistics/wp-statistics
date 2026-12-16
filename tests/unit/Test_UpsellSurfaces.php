@@ -78,10 +78,10 @@ class Test_UpsellSurfaces extends WP_UnitTestCase
         $this->assertStringContainsString('Connect ChatGPT, Claude and other AI agents (MCP)', $html);
         $this->assertSame(3, substr_count($html, 'wps-upsell-benefits__item'));
         $this->assertStringContainsString('Included in Premium with all 8 add-ons', $html);
-        $this->assertStringContainsString('14-day money-back guarantee', $html);
+        $this->assertStringContainsString('30-day money-back guarantee', $html);
         $this->assertStringContainsString('utm_campaign=rest-api', $html);
         // Guarantee first, then "Included in Premium" (owner change).
-        $this->assertLessThan(strpos($html, 'Included in Premium with all 8 add-ons'), strpos($html, '14-day money-back guarantee'));
+        $this->assertLessThan(strpos($html, 'Included in Premium with all 8 add-ons'), strpos($html, '30-day money-back guarantee'));
 
         // "Upgrade to Premium" = pricing page, "Learn more" = add-on page, both new tab; no popup on a settings card.
         $this->assertMatchesRegularExpression('#<a class="wps-upsell-btn wps-upsell-btn--primary" href="https://wp-statistics.com/pricing/\?utm_source=wp-statistics&\#038;utm_medium=settings-card&\#038;utm_campaign=rest-api&\#038;utm_content=upgrade" target="_blank" rel="noopener">Upgrade to Premium</a>#', $html);
@@ -157,8 +157,8 @@ class Test_UpsellSurfaces extends WP_UnitTestCase
         $this->assertSame(1, substr_count($html, '>Upgrade to Premium<'));
         $this->assertSame(1, substr_count($html, '>Learn more<'));
         $this->assertSame(1, substr_count($html, 'Included in Premium with all 8 add-ons'));
-        $this->assertSame(1, substr_count($html, '14-day money-back guarantee'));
-        $this->assertLessThan(strpos($html, 'Included in Premium with all 8 add-ons'), strpos($html, '14-day money-back guarantee'));
+        $this->assertSame(1, substr_count($html, '30-day money-back guarantee'));
+        $this->assertLessThan(strpos($html, 'Included in Premium with all 8 add-ons'), strpos($html, '30-day money-back guarantee'));
         $this->assertSame(2, substr_count($html, 'wps-slider__slide'));
         $this->assertStringNotContainsString('wps-lock-page__head--second', $html);
     }
@@ -205,7 +205,7 @@ class Test_UpsellSurfaces extends WP_UnitTestCase
         $this->assertStringContainsString('Get More with Premium Analytics', $html);
         $this->assertMatchesRegularExpression('#<a class="[^"]*js-wps-openPremiumModal[^"]*" href="https://wp-statistics.com/add-ons/\?[^"]*utm_medium=go-premium-box[^"]*" data-target="first-step" data-surface="go-premium-box">See what&\#039;s included</a>#', $html);
         $this->assertStringNotContainsString('target="_blank"', $html);
-        $this->assertStringContainsString('14-day money-back guarantee', $html);
+        $this->assertStringContainsString('30-day money-back guarantee', $html);
         $this->assertStringContainsString('wp_statistics_dismiss_widget', $html);
     }
 
