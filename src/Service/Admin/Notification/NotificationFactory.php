@@ -3,6 +3,7 @@
 namespace WP_Statistics\Service\Admin\Notification;
 
 use WP_Statistics\Service\Admin\LicenseManagement\LicenseHelper;
+use WP_Statistics\Service\Admin\LicenseManagement\LicenseNotice;
 
 class NotificationFactory
 {
@@ -72,20 +73,28 @@ class NotificationFactory
      */
     private static function getLicenseNotification()
     {
-        if (!LicenseHelper::canManageLicenses()) {
+        // A free site has nothing to say about licenses, and must not ask for the add-on list to find that out.
+        if (!LicenseHelper::canManageLicenses() || LicenseHelper::isFreeOnly()) {
             return null;
         }
 
         $summary = LicenseHelper::getLicenseSummary();
 
         if (empty($summary['attention'])) {
-            return self::getExpiringSoonNotification();
+            return self::getRefusedKeyNotification() ?: self::getExpiringSoonNotification();
         }
+
+        $renewal = null;
 
         if ($summary['expired'] > 0) {
             /* translators: %d: number of add-ons */
             $title = sprintf(_n('%d add-on has an expired license', '%d add-ons have an expired license', $summary['expired'], 'wp-statistics'), $summary['expired']);
             $text  = __('Renew or enter a new license key to keep getting updates and support.', 'wp-statistics');
+
+            // One expired key: its own renewal link and offer fit here. Several: each key carries its own on the Add-ons page.
+            $expiredKeys = LicenseHelper::getLicenses('license_expired');
+            $renewal     = count($expiredKeys) === 1 ? (reset($expiredKeys)['renewal'] ?? null) : null;
+            $text        = trim($text . ' ' . LicenseNotice::offerLine($renewal));
         } else {
             /* translators: %d: number of add-ons */
             $title = sprintf(_n('%d add-on has no license yet', '%d add-ons have no license yet', $summary['attention'], 'wp-statistics'), $summary['attention']);
@@ -97,8 +106,12 @@ class NotificationFactory
             'title'            => $title,
             'icon'             => wp_json_encode('🔑'),
             'description'      => wp_json_encode($text),
-            'primary_button'   => ['title' => __('Enter license', 'wp-statistics'), 'url' => admin_url('admin.php?page=wps_plugins_page&tab=add-license')],
-            'secondary_button' => ['title' => '', 'url' => ''],
+            'primary_button'   => !empty($renewal['renew_url'])
+                ? ['title' => __('Renew license', 'wp-statistics'), 'url' => $renewal['renew_url']]
+                : ['title' => __('Enter license', 'wp-statistics'), 'url' => admin_url('admin.php?page=wps_plugins_page&tab=add-license')],
+            'secondary_button' => !empty($renewal['renew_url'])
+                ? ['title' => __('Manage licenses', 'wp-statistics'), 'url' => admin_url('admin.php?page=wps_plugins_page')]
+                : ['title' => '', 'url' => ''],
             'background_color' => 'warning',
             'plugin_name'      => 'WP Statistics',
             'activated_at'     => current_time('Y-m-d\TH:i'),
@@ -108,26 +121,60 @@ class NotificationFactory
     }
 
     /**
-     * A quiet card for the key that runs out first, when it is 30 days away or less.
+     * A card for a saved key the server refused: no free seat for this site, or a key it does not know.
+     * It clears itself with the next good answer, so it has no Dismiss button.
+     *
+     * @return array|null
+     */
+    private static function getRefusedKeyNotification()
+    {
+        if (LicenseHelper::areAddonPromptsHidden()) {
+            return null;
+        }
+
+        foreach (LicenseHelper::getLicenses('valid') as $key => $license) {
+            $notice = LicenseNotice::forLicense($key, $license);
+
+            if (!$notice) {
+                continue;
+            }
+
+            return [
+                'id'               => 'license-refused',
+                'title'            => $notice['title'],
+                'icon'             => wp_json_encode('🔑'),
+                'description'      => wp_json_encode(implode(' ', $notice['text'])),
+                'primary_button'   => ['title' => __('Manage licenses', 'wp-statistics'), 'url' => admin_url('admin.php?page=wps_plugins_page')],
+                'secondary_button' => ['title' => '', 'url' => ''],
+                'background_color' => 'warning',
+                'plugin_name'      => 'WP Statistics',
+                'activated_at'     => current_time('Y-m-d\TH:i'),
+                'dismiss'          => false,
+                'local'            => true,
+            ];
+        }
+
+        return null;
+    }
+
+    /**
+     * A quiet card for the key that runs out first, inside the store's reminder window.
+     * A key that renews by itself needs nothing, so it never shows one.
      * It clears itself once the key is renewed, so it has no Dismiss button.
      *
      * @return array|null
      */
     private static function getExpiringSoonNotification()
     {
-        $days = null;
+        $days     = null;
+        $renewUrl = '';
 
         foreach (LicenseHelper::getLicenses('valid') as $license) {
-            $time = !empty($license['valid_until']) ? strtotime($license['valid_until']) : false;
+            $left = LicenseHelper::daysUntilExpiry($license);
 
-            if ($time === false) {
-                continue;
-            }
-
-            $left = (int) ceil(($time - time()) / DAY_IN_SECONDS);
-
-            if ($left >= 0 && $left <= 30 && ($days === null || $left < $days)) {
-                $days = $left;
+            if (LicenseHelper::expiresSoon($license) && ($days === null || $left < $days)) {
+                $days     = $left;
+                $renewUrl = $license['renewal']['renew_url'] ?? '';
             }
         }
 
@@ -143,8 +190,12 @@ class NotificationFactory
             'title'            => $title,
             'icon'             => wp_json_encode('⏳'),
             'description'      => wp_json_encode(__('Renew to keep updates and support.', 'wp-statistics')),
-            'primary_button'   => ['title' => __('Renew license', 'wp-statistics'), 'url' => 'https://wp-statistics.com/my-account/subscriptions/?utm_source=wp-statistics&utm_medium=link&utm_campaign=license-soon'],
-            'secondary_button' => ['title' => __('Manage licenses', 'wp-statistics'), 'url' => admin_url('admin.php?page=wps_plugins_page')],
+            'primary_button'   => $renewUrl
+                ? ['title' => __('Renew license', 'wp-statistics'), 'url' => $renewUrl]
+                : ['title' => __('Manage licenses', 'wp-statistics'), 'url' => admin_url('admin.php?page=wps_plugins_page')],
+            'secondary_button' => $renewUrl
+                ? ['title' => __('Manage licenses', 'wp-statistics'), 'url' => admin_url('admin.php?page=wps_plugins_page')]
+                : ['title' => '', 'url' => ''],
             'background_color' => 'warning',
             'plugin_name'      => 'WP Statistics',
             'activated_at'     => current_time('Y-m-d\TH:i'),

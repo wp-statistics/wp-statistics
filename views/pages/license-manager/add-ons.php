@@ -31,10 +31,13 @@ $isFreeTour = $type === 'no_license' && empty($data['active_addons']);
         View::load('components/notices/license-removed', ['data' => $data]);
     }
 
+    foreach ($data['license_notices'] as $notice) {
+        View::load('components/notices/license-status', ['notice' => $notice]);
+    }
+
     switch ($type) {
         case 'expired_license':
-            View::load('components/notices/expired-license', ['data' => $data]);
-            break;
+            break; // said above, once per key
         case 'no_license_for_addons':
             View::load('components/notices/no-license-for-addons', ['data' => $data]);
             break;

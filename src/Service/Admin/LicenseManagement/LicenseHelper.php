@@ -14,6 +14,18 @@ class LicenseHelper
     const LICENSE_OPTION_KEY = 'licenses';
 
     /**
+     * Refusal codes of the license server.
+     */
+    const REFUSAL_NO_SEAT     = 1001;
+    const REFUSAL_STOPPED     = 1002;
+    const REFUSAL_UNKNOWN_KEY = 1003;
+
+    /**
+     * How many days before the end a key counts as "expiring soon" when the server names no number.
+     */
+    const EXPIRING_SOON_DAYS = 30;
+
+    /**
      * Returns license stored in the WordPress database. By default only valid licenses are returned.
      *
      * @param string $status param to filter licenses by status. Could be: `valid`, `license_expired` or `all`
@@ -155,9 +167,112 @@ class LicenseHelper
             'valid_until' => $licenseData->license_details->valid_until ?? null,
             'user'        => $licenseData->license_details->user ?? null,
             'products'    => isset($licenseData->products) ? wp_list_pluck($licenseData->products, 'slug') : null,
+            'renewal'     => self::normalizeRenewal($licenseData->renewal ?? null),
         ];
 
         Option::saveOptionGroup($licenseKey, $data, self::LICENSE_OPTION_KEY);
+    }
+
+    /**
+     * The renewal details worth keeping: link, offer, price and whether the key renews by itself.
+     *
+     * @param object|array|null $renewal The `renewal` block of the license server's answer.
+     *
+     * @return array|null
+     */
+    public static function normalizeRenewal($renewal)
+    {
+        $renewal = json_decode((string)wp_json_encode($renewal), true);
+
+        if (!is_array($renewal)) {
+            return null;
+        }
+
+        $offer = $renewal['offer'] ?? null;
+        $price = $renewal['price'] ?? null;
+
+        return [
+            'renew_url'     => self::cleanUrl($renewal['renew_url'] ?? ''),
+            'auto_renews'   => !empty($renewal['auto_renews']),
+            'reminder_days' => max(0, (int)($renewal['reminder_days'] ?? 0)),
+            'offer'         => is_array($offer) ? [
+                'discount_type'  => sanitize_text_field($offer['discount_type'] ?? ''),
+                'discount_value' => (float)($offer['discount_value'] ?? 0),
+                'expires_at'     => sanitize_text_field($offer['expires_at'] ?? ''),
+            ] : null,
+            'price'         => is_array($price) ? [
+                'currency'     => strtoupper(sanitize_text_field($price['currency'] ?? '')),
+                'full'         => sanitize_text_field($price['full'] ?? ''),
+                'with_offer'   => sanitize_text_field($price['with_offer'] ?? ''),
+                'tax_included' => !empty($price['tax_included']),
+            ] : null,
+        ];
+    }
+
+    /**
+     * Reads a refusal of the license server into plain fields.
+     *
+     * @param mixed $response Decoded answer; anything that is not an answer about a key gives [].
+     *
+     * @return array code, reason (first sentence of the message, no HTML), support_url, manage_url, upgrade_url, renewal
+     */
+    public static function parseRefusal($response)
+    {
+        $code = is_object($response) ? (int)($response->code ?? 0) : 0;
+
+        if (!in_array($code, [self::REFUSAL_NO_SEAT, self::REFUSAL_STOPPED, self::REFUSAL_UNKNOWN_KEY], true)) {
+            return [];
+        }
+
+        // The server follows its reason with links ("You can renew this licence or contact support."); they become buttons here.
+        $message = trim(wp_strip_all_tags((string)($response->message ?? '')));
+        $reason  = preg_match('/^.+?\.(?=\s|$)/us', $message, $match) ? $match[0] : $message;
+
+        return [
+            'code'        => $code,
+            'reason'      => sanitize_text_field($reason),
+            'support_url' => self::cleanUrl($response->support_url ?? ''),
+            'manage_url'  => self::cleanUrl($response->manage_url ?? ''),
+            'upgrade_url' => self::cleanUrl($response->upgrade_url ?? ''),
+            'renewal'     => self::normalizeRenewal($response->renewal ?? null),
+        ];
+    }
+
+    private static function cleanUrl($url)
+    {
+        return is_string($url) ? esc_url_raw($url, ['https', 'mailto']) : '';
+    }
+
+    /**
+     * Whole days until a key runs out, or null when it has no end date or renews by itself.
+     *
+     * @param array $license Saved license data.
+     *
+     * @return int|null Negative once the date has passed.
+     */
+    public static function daysUntilExpiry($license)
+    {
+        $time = !empty($license['valid_until']) ? strtotime($license['valid_until']) : false;
+
+        if ($time === false || !empty($license['renewal']['auto_renews'])) {
+            return null;
+        }
+
+        return (int)ceil(($time - time()) / DAY_IN_SECONDS);
+    }
+
+    /**
+     * Is a valid key close enough to its end to say so? The store's own reminder window decides.
+     *
+     * @param array $license Saved license data.
+     *
+     * @return bool
+     */
+    public static function expiresSoon($license)
+    {
+        $days = self::daysUntilExpiry($license);
+
+        return $days !== null && $days >= 0 && $days <= (($license['renewal']['reminder_days'] ?? 0) ?: self::EXPIRING_SOON_DAYS);
     }
 
     /**
@@ -230,7 +345,25 @@ class LicenseHelper
      */
     public static function isFreeOnly()
     {
-        return self::canManageLicenses() && empty(self::getLicenses('all')) && empty(self::getLicenseSummary()['installed']);
+        return self::canManageLicenses() && empty(self::getLicenses('all')) && !self::hasInstalledAddon();
+    }
+
+    /**
+     * Is any known add-on on this site? Read from the disk, so a free site never asks the server for the add-on list.
+     *
+     * @return bool
+     */
+    public static function hasInstalledAddon()
+    {
+        $pluginHandler = new PluginHandler();
+
+        foreach (array_keys(PluginHelper::$plugins) as $slug) {
+            if ($pluginHandler->isPluginInstalled($slug)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
@@ -459,12 +592,29 @@ class LicenseHelper
                 $licenseData = $apiCommunicator->validateLicense($key);
                 LicenseHelper::storeLicense($key, $licenseData);
             } catch (LicenseException $e) {
-                // If status is empty, do nothing (probably server error, or connection issue)
-                if (!$e->getStatus()) return;
+                $refusal = $e->getRefusal();
+
+                // No answer about the key (server error or connection issue): change nothing, and do not wait on the same server again.
+                if (!$e->getStatus() && !$refusal) return;
+
+                // The key stays as it is; only the reason is kept, for the notice. The next good answer clears it.
+                if ($refusal) {
+                    if (!empty($refusal['renewal'])) {
+                        $data['renewal'] = $refusal['renewal'];
+                    } elseif ($refusal['code'] === self::REFUSAL_STOPPED) {
+                        $data['renewal'] = null; // nothing to renew, so an older link must not stay
+                    }
+
+                    unset($refusal['renewal']);
+                    $data['problem'] = $refusal;
+                }
 
                 // If license is expired, update the status
                 if ($e->getStatus() === 'license_expired') {
                     $data['status'] = $e->getStatus();
+                }
+
+                if ($refusal || $e->getStatus() === 'license_expired') {
                     LicenseHelper::updateLicense($key, $data);
                     continue; // keep checking the other keys
                 }
