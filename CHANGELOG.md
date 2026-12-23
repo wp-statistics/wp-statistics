@@ -1,4 +1,4 @@
-Unreleased
+14.17.4 - 2026-12-23
 - **Enhancement:** When a license stops working on a site, the Add-ons page now says why, with links to upgrade it, manage its sites, renew it or contact support.
 - **Enhancement:** Renewal reminders show your renewal discount when there is one, and are hidden for licenses that renew by themselves.
 - **Fix:** One refused license key no longer stops the other keys from being checked.
