@@ -12,6 +12,7 @@ use WP_Statistics\Abstracts\BaseTabView;
 use WP_Statistics\Exception\SystemErrorException;
 use WP_Statistics\Service\Admin\LicenseManagement\ApiCommunicator;
 use WP_Statistics\Service\Admin\LicenseManagement\LicenseHelper;
+use WP_Statistics\Service\Admin\LicenseManagement\LicenseNotice;
 use WP_Statistics\Service\Admin\LicenseManagement\Plugin\PluginHelper;
 use WP_Statistics\Service\Admin\NoticeHandler\Notice;
 use WP_Statistics\Service\Admin\LicenseManagement\LicenseManagerDataProvider;
@@ -152,6 +153,11 @@ class TabsView extends BaseTabView
                 'sku'     => $license['sku'] ?? '',
                 'covers'  => is_array($license['products'] ?? null) ? count($license['products']) : 0,
                 'valid_until' => $license['valid_until'] ?? null,
+                'days_left'   => LicenseHelper::daysUntilExpiry($license),
+                'soon'        => LicenseHelper::expiresSoon($license),
+                'renew_url'   => $license['renewal']['renew_url'] ?? '',
+                'problem'     => (int)($license['problem']['code'] ?? 0),
+                'reason'      => LicenseNotice::forLicense($key, $license)['title'] ?? '',
                 'max_domains' => $license['max_domains'] ?? null,
             ];
         }
@@ -170,7 +176,7 @@ class TabsView extends BaseTabView
         $addOnsData['has_any_license']              = $this->dataProvider->hasAnyLicense();
         $addOnsData['missing_add_ons']              = $this->dataProvider->getMissingAddOnsForPremiumLicense();
         $addOnsData['has_valid_premium_license']    = $this->dataProvider->hasValidPremiumLicense();
-        $addOnsData['invalid_licenses']             = $this->dataProvider->getInvalidLicenses();
+        $addOnsData['license_notices']              = LicenseHelper::canManageLicenses() ? $this->dataProvider->getLicenseNotices() : [];
         $addOnsData['unlicensed_installed_add_ons'] = $this->dataProvider->getInstalledAddOnsWithoutLicense();
         $addOnsData['inactive_installed_add_ons']   = $this->dataProvider->getInactiveInstalledAddOns();
         $addOnsData['license_notice_type']          = $this->dataProvider->getLicenseNoticeType();

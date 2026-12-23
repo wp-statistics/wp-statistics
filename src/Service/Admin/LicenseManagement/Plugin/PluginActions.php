@@ -14,6 +14,11 @@ use WP_STATISTICS\User;
  */
 class PluginActions
 {
+    /**
+     * Set for a minute after a working key was removed from this site.
+     */
+    const REMOVED_KEY_HELD_SEAT = 'wp_statistics_removed_license_held_seat';
+
     private $apiCommunicator;
     private $pluginHandler;
 
@@ -155,7 +160,17 @@ class PluginActions
                 throw new Exception(esc_html__('This license was not found on this site.', 'wp-statistics'));
             }
 
+            $license  = LicenseHelper::getLicenseInfo($licenseKey);
+            $heldSeat = ($license['status'] ?? '') === 'valid' && empty($license['problem']);
+
             LicenseHelper::removeLicense($licenseKey);
+
+            // The page that opens next says the seat is still taken, only when this site had one.
+            if ($heldSeat) {
+                set_transient(self::REMOVED_KEY_HELD_SEAT, 1, MINUTE_IN_SECONDS);
+            } else {
+                delete_transient(self::REMOVED_KEY_HELD_SEAT);
+            }
 
             wp_send_json_success([
                 'message' => __('License removed from this site.', 'wp-statistics'),
