@@ -173,6 +173,10 @@ class Schedule
         $monthly      = clone $datetime;
         $monthly->modify('first day of next month')->setTime(8, 0);
 
+        // Resolve the calendar month in the site's timezone, before formatting dates.
+        $monthStart = DateTime::get('first day of previous month');
+        $monthEnd   = DateTime::get('last day of previous month');
+
         // Random monthly schedule
         $randomMonthly      = clone $datetime;
         $randomMonthly->modify('first day of next month')->setTime($randomHour, $randomMinute);
@@ -202,15 +206,15 @@ class Schedule
             'monthly'        => [
                 'interval'      => MONTH_IN_SECONDS,
                 'display'       => __('Monthly', 'wp-statistics'),
-                'start'         => wp_date('Y-m-d', strtotime('First day of previous month')),
-                'end'           => wp_date('Y-m-d', strtotime('Last day of previous month')),
+                'start'         => $monthStart,
+                'end'           => $monthEnd,
                 'next_schedule' => $monthly->getTimestamp()
             ],
             'random_monthly' => [
                 'interval'      => MONTH_IN_SECONDS,
                 'display'       => __('Monthly - Random Time', 'wp-statistics'),
-                'start'         => wp_date('Y-m-d', strtotime('First day of previous month')),
-                'end'           => wp_date('Y-m-d', strtotime('Last day of previous month')),
+                'start'         => $monthStart,
+                'end'           => $monthEnd,
                 'next_schedule' => $randomMonthly->getTimestamp()
             ]
         ];

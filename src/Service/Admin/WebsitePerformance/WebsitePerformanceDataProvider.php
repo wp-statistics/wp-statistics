@@ -3,6 +3,7 @@
 namespace WP_Statistics\Service\Admin\WebsitePerformance;
 
 use WP_STATISTICS\Helper;
+use WP_Statistics\Components\DateTime;
 use WP_Statistics\Models\AuthorsModel;
 use WP_Statistics\Models\PostsModel;
 use WP_Statistics\Models\TaxonomyModel;
@@ -131,13 +132,13 @@ class WebsitePerformanceDataProvider
         } else if ($fromDate == TimeZone::getTimeAgo(14)) {
             // Current period: From 2 weeks ago to yesterday - Previous period: From 4 weeks ago to 15 days ago
             $this->setCurrentAndPreviousPeriods(TimeZone::getTimeAgo(14), TimeZone::getTimeAgo(), TimeZone::getTimeAgo(28), TimeZone::getTimeAgo(15));
-        } else if ($fromDate == gmdate('Y-m-d', strtotime('First day of previous month'))) {
+        } else if ($fromDate == DateTime::get('first day of previous month')) {
             // Current period: Last month - Previous period: Previous month
             $this->setCurrentAndPreviousPeriods(
-                gmdate('Y-m-d', strtotime('First day of previous month')),
-                gmdate('Y-m-d', strtotime('Last day of previous month')),
-                gmdate('Y-m-d', strtotime('First day of -2 months')),
-                gmdate('Y-m-d', strtotime('Last day of -2 months'))
+                $fromDate,
+                DateTime::get('last day of previous month'),
+                DateTime::get('first day of -2 months'),
+                DateTime::get('last day of -2 months')
             );
         } else if (!empty($fromDate)) {
             // Current period: From the `$fromDate` to `$toDate` - Previous period: From twice the `$fromDate` to one day before the `$fromDate`
