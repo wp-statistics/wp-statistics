@@ -4,6 +4,7 @@ namespace WP_Statistics\Tests;
 
 use WP_STATISTICS\Option;
 use WP_STATISTICS\Schedule;
+use WP_Statistics\Service\Admin\WebsitePerformance\WebsitePerformanceDataProvider;
 use WP_UnitTestCase;
 
 class Test_Schedule extends WP_UnitTestCase
@@ -37,6 +38,36 @@ class Test_Schedule extends WP_UnitTestCase
         Option::update('time_report', $this->originalTimeReport);
 
         parent::tearDown();
+    }
+
+    public function test_monthly_reports_follow_the_site_calendar()
+    {
+        // Pick a site whose local date differs from UTC whatever time CI runs.
+        $timezone = (int) gmdate('G') < 12 ? 'Etc/GMT+12' : 'Pacific/Kiritimati';
+        $original = get_option('timezone_string');
+        update_option('timezone_string', $timezone);
+
+        try {
+            $start = current_datetime()->modify('first day of this month');
+            $last  = $start->modify('-1 month');
+            $from  = $last->format('Y-m-d');
+            $to    = $start->modify('-1 day')->format('Y-m-d');
+            $schedules = Schedule::getSchedules();
+
+            foreach (['monthly', 'random_monthly'] as $key) {
+                $this->assertSame($from, $schedules[$key]['start']);
+                $this->assertSame($to, $schedules[$key]['end']);
+            }
+
+            $report = new WebsitePerformanceDataProvider($from, $to);
+            $this->assertSame(['from' => $from, 'to' => $to], $report->getCurrentPeriod());
+            $this->assertSame([
+                'from' => $last->modify('-1 month')->format('Y-m-d'),
+                'to'   => $last->modify('-1 day')->format('Y-m-d'),
+            ], $report->getPreviousPeriod());
+        } finally {
+            update_option('timezone_string', $original);
+        }
     }
 
     public function test_report_event_is_rescheduled_when_frequency_changes()
