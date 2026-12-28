@@ -1,4 +1,5 @@
 Unreleased
+- **Security:** Hardened the input checks on tracking requests.
 - **Fix:** The admin bar counts daily visitors without loading every visitor row, preventing memory exhaustion on busy sites.
 
 14.17.4 - 2026-12-23

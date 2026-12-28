@@ -7,6 +7,11 @@ use WP_STATISTICS\Helper;
 class Request
 {
     /**
+     * Longest value the invalid_pattern checks will run on.
+     */
+    const PATTERN_CHECK_MAX_LENGTH = 65536;
+
+    /**
      * Retrieves a value from the $_REQUEST array based on the given parameter.
      *
      * @param string $param The parameter to retrieve from the $_REQUEST array.
@@ -216,6 +221,11 @@ class Request
 
             // Invalid pattern
             if (isset($validation['invalid_pattern'])) {
+                // Never run pattern checks on oversized input, it can keep a PHP worker busy.
+                if (is_string($paramValue) && strlen($paramValue) > self::PATTERN_CHECK_MAX_LENGTH) {
+                    return false;
+                }
+
                 if (is_string($validation['invalid_pattern'])) {
                     if (preg_match($validation['invalid_pattern'], $paramValue)) {
                         return false;
