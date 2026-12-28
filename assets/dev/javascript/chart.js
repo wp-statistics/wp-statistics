@@ -483,25 +483,31 @@ const setMonthDateRange = (startDate, endDate, momentDateFormat) => {
     return `${moment(startDate).format(startDateFormat)} ${wps_js._('to_range')} ${moment(endDate).format(startDateFormat)}`;
 }
 
-// Today's date (YYYY-MM-DD) in the site's time zone, so "future" matches the server's day.
-const wpsChartToday = () => {
+// Read the day and hour together so they agree at midnight in the site's time zone.
+const wpsChartNow = () => {
+    const now = new Date();
     const tz = (typeof wps_js !== 'undefined' && wps_js.isset && wps_js.isset(wps_js.global, 'options', 'wp_timezone')) ? wps_js.global['options']['wp_timezone'] : null;
     if (tz) {
         try {
             if (/^(UTC)?[+-]\d/.test(tz)) {
-                return moment().utcOffset(tz.replace('UTC', '')).format('YYYY-MM-DD');
+                const local = moment(now).utcOffset(tz.replace('UTC', ''));
+                return {date: local.format('YYYY-MM-DD'), hour: local.hour()};
             }
-            const parts = new Intl.DateTimeFormat('en-CA', {timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date());
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23'
+            }).formatToParts(now);
             const get = type => (parts.find(p => p.type === type) || {}).value;
-            if (get('year') && get('month') && get('day')) {
-                return `${get('year')}-${get('month')}-${get('day')}`;
+            if (get('year') && get('month') && get('day') && get('hour')) {
+                return {date: `${get('year')}-${get('month')}-${get('day')}`, hour: Number(get('hour'))};
             }
         } catch (e) {
-            // Unknown zone name: fall back to the browser's day.
+            // Unknown zone name: fall back to the browser's clock.
         }
     }
-    return moment().format('YYYY-MM-DD');
-}
+    return {date: moment(now).format('YYYY-MM-DD'), hour: now.getHours()};
+};
+
+const wpsChartToday = () => wpsChartNow().date;
 
 const aggregateData = (labels, datasets, unit, momentDateFormat, isInsideDashboardWidgets) => {
     if (!labels || !labels.length || !datasets || !datasets.length) {

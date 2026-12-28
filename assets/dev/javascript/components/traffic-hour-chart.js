@@ -10,8 +10,8 @@ wps_js.TrafficHourCharts=function(data){
         const dataIndex = tooltip.dataPoints[0].dataIndex;
         const datasets = chart.data.datasets;
         const label = (data.data.labels || [])[dataIndex] || {};
-        const isToday = !!label.date && label.date === wpsChartToday();
-        const currentHour = new Date().getHours();
+        const {date: today, hour: currentHour} = wpsChartNow();
+        const isToday = !!label.date && label.date === today;
         const future = isToday && dataIndex > currentHour;
         const strings = wpsTooltipStrings();
         const hasPrevious = !!data.previousData;
