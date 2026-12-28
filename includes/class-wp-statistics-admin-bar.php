@@ -121,8 +121,8 @@ class AdminBar
             $menu_title .= sprintf('Online: %s', number_format($onlineUsers));
 
             // Reuse this render's metrics in both the menu and add-on data.
-            $todayVisitors = wp_statistics_visitor('today');
-            $yesterdayVisitors = wp_statistics_visitor('yesterday');
+            $todayVisitors = wp_statistics_visitor('today', null, true);
+            $yesterdayVisitors = wp_statistics_visitor('yesterday', null, true);
             $todayVisits = wp_statistics_visit('today');
             $yesterdayVisits = wp_statistics_visit('yesterday');
 
