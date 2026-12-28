@@ -70,6 +70,26 @@ class Test_Schedule extends WP_UnitTestCase
         }
     }
 
+    public function test_custom_report_starting_on_month_boundary_keeps_its_end_date()
+    {
+        $start = current_datetime()->modify('first day of previous month');
+        $from  = $start->format('Y-m-d');
+        $to    = $start->modify('+14 days')->format('Y-m-d');
+
+        $report = new WebsitePerformanceDataProvider($from, $to);
+        $this->assertSame(['from' => $from, 'to' => $to], $report->getCurrentPeriod());
+        $this->assertSame([
+            'from' => $start->modify('-15 days')->format('Y-m-d'),
+            'to'   => $start->modify('-1 day')->format('Y-m-d'),
+        ], $report->getPreviousPeriod());
+
+        $report->setArgs($from, $from);
+        $this->assertSame(['from' => $from, 'to' => $from], $report->getCurrentPeriod());
+
+        $report->setArgs($from);
+        $this->assertSame($start->modify('last day of this month')->format('Y-m-d'), $report->getCurrentPeriod()['to']);
+    }
+
     public function test_report_event_is_rescheduled_when_frequency_changes()
     {
         Option::update('time_report', 'weekly');

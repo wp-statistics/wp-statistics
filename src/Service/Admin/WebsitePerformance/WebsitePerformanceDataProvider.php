@@ -116,10 +116,11 @@ class WebsitePerformanceDataProvider
      */
     private function setPeriods($fromDate, $toDate = '')
     {
+        $hasEndDate = TimeZone::isValidDate($toDate);
         if (!TimeZone::isValidDate($fromDate)) {
             $fromDate = TimeZone::getTimeAgo(7);
             $toDate   = TimeZone::getTimeAgo();
-        } else if (!TimeZone::isValidDate($toDate)) {
+        } else if (!$hasEndDate) {
             $toDate = TimeZone::getTimeAgo();
         }
 
@@ -133,10 +134,24 @@ class WebsitePerformanceDataProvider
             // Current period: From 2 weeks ago to yesterday - Previous period: From 4 weeks ago to 15 days ago
             $this->setCurrentAndPreviousPeriods(TimeZone::getTimeAgo(14), TimeZone::getTimeAgo(), TimeZone::getTimeAgo(28), TimeZone::getTimeAgo(15));
         } else if ($fromDate == DateTime::get('first day of previous month')) {
+            $monthEnd = DateTime::get('last day of previous month');
+            if ($hasEndDate && $toDate !== $monthEnd && $toDate >= $fromDate) {
+                // A custom schedule can start on the first without covering the whole month.
+                $start = new \DateTimeImmutable($fromDate);
+                $days  = $start->diff(new \DateTimeImmutable($toDate))->days + 1;
+                $this->setCurrentAndPreviousPeriods(
+                    $fromDate,
+                    $toDate,
+                    $start->modify("-{$days} days")->format('Y-m-d'),
+                    $start->modify('-1 day')->format('Y-m-d')
+                );
+                return;
+            }
+
             // Current period: Last month - Previous period: Previous month
             $this->setCurrentAndPreviousPeriods(
                 $fromDate,
-                DateTime::get('last day of previous month'),
+                $monthEnd,
                 DateTime::get('first day of -2 months'),
                 DateTime::get('last day of -2 months')
             );
