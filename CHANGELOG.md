@@ -1,6 +1,7 @@
-Unreleased
-- **Security:** Hardened the input checks on tracking requests.
-- **Fix:** The admin bar counts daily visitors without loading every visitor row, preventing memory exhaustion on busy sites.
+14.17.5 - 2026-12-29
+- **Security:** General security hardening.
+- **Fix:** The admin bar counts daily visitors without loading every visitor row, preventing memory exhaustion on busy sites ([#1317](https://github.com/wp-statistics/wp-statistics/issues/1317)).
+- **Fix:** Monthly email reports and their comparison periods follow the site's timezone, so the report covers the right month on the first day of the month ([#1316](https://github.com/wp-statistics/wp-statistics/pull/1316)).
 
 14.17.4 - 2026-12-23
 - **Enhancement:** When a license stops working on a site, the Add-ons page now says why, with links to upgrade it, manage its sites, renew it or contact support.
