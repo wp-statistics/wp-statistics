@@ -1,5 +1,5 @@
 14.17.5 - 2026-12-29
-- **Security:** General security hardening.
+- **Enhancement:** Hardened input handling on tracking requests.
 - **Fix:** The admin bar counts daily visitors without loading every visitor row, preventing memory exhaustion on busy sites ([#1317](https://github.com/wp-statistics/wp-statistics/issues/1317)).
 - **Fix:** Monthly email reports and their comparison periods follow the site's timezone, so the report covers the right month on the first day of the month ([#1316](https://github.com/wp-statistics/wp-statistics/pull/1316)).
 
