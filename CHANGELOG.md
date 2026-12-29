@@ -1,3 +1,6 @@
+Unreleased
+- **Fix:** The hourly traffic chart uses the site's time zone to mark the current hour and hide future values, even when the browser is in a different time zone.
+
 14.17.5 - 2026-12-29
 - **Enhancement:** Hardened input handling on tracking requests.
 - **Fix:** The admin bar counts daily visitors without loading every visitor row, preventing memory exhaustion on busy sites ([#1317](https://github.com/wp-statistics/wp-statistics/issues/1317)).

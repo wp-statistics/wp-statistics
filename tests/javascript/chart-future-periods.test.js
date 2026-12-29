@@ -40,7 +40,7 @@ function loadChart(nowIso, timezone = 'UTC') {
     };
     vm.createContext(context);
     vm.runInContext(momentSource, context);
-    vm.runInContext(`${chartSource}\n;globalThis.__wpsChart = {aggregateData, wpsChartToday};`, context);
+    vm.runInContext(`${chartSource}\n;globalThis.__wpsChart = {aggregateData, wpsChartToday, wpsChartNow};`, context);
     return context;
 }
 
@@ -112,6 +112,17 @@ test('A range in the past (Last 30 days) is unchanged', () => {
         assert.ok(result.aggregatedData[0].every(v => v !== null), `${unit}: no null points`);
         assert.equal(sum(result.aggregatedData[0]), 30, `${unit}: total unchanged`);
     }
+});
+
+test('The hourly chart uses the site clock across midnight and daylight saving changes', () => {
+    const clock = (iso, zone) => loadChart(iso, zone).__wpsChart.wpsChartNow();
+    for (const zone of ['Asia/Tehran', '+03:30', 'UTC+03:30']) {
+        const midnight = clock('2026-11-21T20:30:00Z', zone);
+        assert.equal(midnight.date, '2026-11-22');
+        assert.equal(midnight.hour, 0);
+    }
+    assert.equal(clock('2026-03-08T06:59:00Z', 'America/New_York').hour, 1);
+    assert.equal(clock('2026-03-08T07:00:00Z', 'America/New_York').hour, 3);
 });
 
 test('"Today" follows the site time zone, not the browser', () => {
