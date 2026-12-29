@@ -99,7 +99,8 @@ class CookieHold extends AbstractIntegration
 
     /**
      * Whether CookieHold is staying quiet on visitor pages while the owner migrates
-     * from another active banner plugin (`CookieHold\Import\OtherBanners::heldForSetup()`).
+     * from another active banner plugin (`cookiehold_is_paused()` /
+     * `CookieHold\Import\OtherBanners::heldForSetup()`).
      *
      * @return bool
      */
@@ -109,7 +110,27 @@ class CookieHold extends AbstractIntegration
             return false;
         }
 
+        $paused = $this->queryCookieHoldPaused();
+        if ($paused !== null) {
+            return $paused;
+        }
+
         return !$this->isSetupDone() && self::activeImportableBanner() !== null;
+    }
+
+    /**
+     * Queries CookieHold's promised pause helper when available, or returns null
+     * so older CookieHold versions fall back to reading CookieHold's setup option.
+     *
+     * @return bool|null
+     */
+    protected function queryCookieHoldPaused()
+    {
+        if (function_exists('cookiehold_is_paused')) {
+            return (bool) cookiehold_is_paused();
+        }
+
+        return null;
     }
 
     /**

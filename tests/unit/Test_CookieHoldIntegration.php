@@ -279,6 +279,34 @@ class Test_CookieHoldIntegration extends WP_UnitTestCase
         $this->assertTrue($integration->isAvailable());
     }
 
+    public function test_held_for_setup_defers_to_cookiehold_is_paused_helper_when_available()
+    {
+        update_option('active_plugins', [self::COOKIEHOLD, self::COOKIEBOT]);
+
+        $paused = new class extends CookieHold {
+            protected function queryCookieHoldPaused()
+            {
+                return true;
+            }
+        };
+
+        $this->assertTrue($paused->isHeldForSetup());
+        $this->assertFalse($paused->isAvailable());
+        $this->assertStringContainsString('paused while you finish importing', $paused->getConfigurationWarning());
+
+        update_option('active_plugins', [self::COOKIEHOLD, self::COMPLIANZ]);
+
+        $live = new class extends CookieHold {
+            protected function queryCookieHoldPaused()
+            {
+                return false;
+            }
+        };
+
+        $this->assertFalse($live->isHeldForSetup());
+        $this->assertTrue($live->isAvailable());
+    }
+
     public function test_exited_setup_is_not_treated_as_done()
     {
         update_option('cookiehold_setup', ['done' => true, 'via' => 'exited']);
