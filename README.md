@@ -34,7 +34,7 @@ WP Statistics is privacy-friendly by default. Whether you need consent depends o
 - Export and delete data for GDPR requests
 - Optional Do Not Track (DNT) support
 - Privacy Audit tool to review your settings
-- Works with CookieYes, Real Cookie Banner, Borlabs Cookie and any plugin that supports WP Consent API, such as Complianz and Cookiebot
+- Works with CookieHold, CookieYes, Real Cookie Banner, Borlabs Cookie and any plugin that supports WP Consent API, such as Complianz and Cookiebot
 
 More in "[What we collect](https://wp-statistics.com/resources/what-we-collect/?utm_source=github&utm_medium=link&utm_campaign=doc)".
 
