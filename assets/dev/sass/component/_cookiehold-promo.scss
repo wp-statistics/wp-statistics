@@ -187,42 +187,68 @@
   }
 }
 
-// Keep uniform 36px button height and text colors against .wps-wrap__main a.wps-button rules.
-.wps-wrap__main .wps-cookiehold-promo .wps-cookiehold-promo__btn,
-.wps-wrap.wp-statistics-settings .wps-cookiehold-promo .wps-cookiehold-promo__btn,
-.wps-wrap__main .wps-cookiehold-notice .wps-cookiehold-notice__action,
-.wps-wrap.wp-statistics-settings .wps-cookiehold-notice .wps-cookiehold-notice__action {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 36px;
-  min-height: 36px;
-  padding: 0 14px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  text-decoration: none;
-}
+// Defeat legacy `.wps-wrap table tbody tr td a / p / span` rules so every button and description
+// inside Settings -> Privacy keeps exact flex alignment, font weight, and color.
+.wps-wrap table tbody tr td .wps-cookiehold-promo,
+.wps-wrap__main .wps-cookiehold-promo,
+.wps-cookiehold-promo {
+  .wps-cookiehold-promo__desc {
+    margin: 0 !important;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: $wps-text-muted;
+  }
 
-.wps-wrap.wp-statistics-settings table tbody tr td .wps-cookiehold-promo a.wps-button--primary,
-.wps-cookiehold-promo a.wps-button--primary {
-  color: #fff;
+  .wps-cookiehold-promo__highlight {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: $wps-text-muted;
+  }
 
-  &:hover,
-  &:focus {
-    color: #fff;
+  a.wps-cookiehold-promo__btn,
+  button.wps-cookiehold-promo__btn {
+    box-sizing: border-box;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    line-height: 1;
+    text-decoration: none;
+
+    span {
+      display: inline !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+      font-size: inherit !important;
+      line-height: 1;
+    }
+  }
+
+  a.wps-button--primary,
+  button.wps-button--primary {
+    color: #fff !important;
+
+    &:hover,
+    &:focus {
+      color: #fff !important;
+    }
+  }
+
+  a.wps-button--default {
+    color: $wps-text-strong !important;
+    text-decoration: none;
   }
 }
 
-.wps-wrap.wp-statistics-settings table tbody tr td .wps-cookiehold-promo a.wps-button--default,
-.wps-wrap.wp-statistics-settings table tbody tr td .wps-cookiehold-notice a.wps-button--default,
-.wps-cookiehold-promo a.wps-button--default,
-.wps-cookiehold-notice a.wps-button--default {
-  color: $wps-text-strong;
-  text-decoration: none;
-}
-
+.wps-wrap table tbody tr td .wps-cookiehold-connected,
+.wps-wrap__main .wps-cookiehold-connected,
 .wps-cookiehold-connected {
   display: flex;
   flex-wrap: wrap;
@@ -236,7 +262,7 @@
   background: linear-gradient(180deg, #F4FCF7 0%, #FAFDFB 100%);
   box-shadow: 0 1px 2px rgba(15, 81, 50, 0.04);
 
-  &__icon {
+  .wps-cookiehold-connected__icon {
     width: 36px;
     height: 36px;
     flex: none;
@@ -251,26 +277,26 @@
     }
   }
 
-  &__body {
+  .wps-cookiehold-connected__body {
     flex: 1 1 260px;
     min-width: 0;
   }
 
-  &__title-row {
+  .wps-cookiehold-connected__title-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 8px;
   }
 
-  &__title {
+  .wps-cookiehold-connected__title {
     font-size: 14px;
     font-weight: 600;
     line-height: 20px;
     color: #0F3D25;
   }
 
-  &__pill {
+  .wps-cookiehold-connected__pill {
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -283,7 +309,7 @@
     line-height: 16px;
   }
 
-  &__desc {
+  .wps-cookiehold-connected__desc {
     margin: 3px 0 0 !important;
     font-size: 13px;
     font-weight: 400;
@@ -291,10 +317,10 @@
     color: #3B5B4A;
   }
 
-  &__btn {
+  a.wps-cookiehold-connected__btn {
     box-sizing: border-box;
     flex: none;
-    display: inline-flex;
+    display: inline-flex !important;
     align-items: center;
     justify-content: center;
     gap: 6px;
@@ -311,6 +337,19 @@
     white-space: nowrap;
     box-shadow: 0 1px 2px rgba(15, 81, 50, 0.05);
     transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    span {
+      display: inline !important;
+      color: inherit !important;
+      font-weight: inherit !important;
+      font-size: inherit !important;
+      line-height: 1;
+    }
+
+    svg {
+      display: block;
+      flex: none;
+    }
 
     &:hover,
     &:focus {
