@@ -2133,9 +2133,9 @@ class Helper
 
             // XSS patterns
             '/<script\b[^>]*>(.*?)<\/script>/is',               // <script>...</script>
-            // The tag part is bounded so a long run of "on" cannot cause heavy backtracking.
-            '/<[^>]{0,1024}[\s\/"\']on[a-z]{2,30}\s*=\s*"[^"]*"/i',    // <tag onEvent="...">
-            '/<[^>]{0,1024}[\s\/"\']on[a-z]{2,30}\s*=\s*\'[^\']*\'/i', // <tag onEvent='...'>
+            // The tag part is bounded by the longest hit parameter the tracker accepts, so no handler can sit beyond it.
+            '/<[^>]{0,8192}[\s\/"\']on[a-z]{2,30}\s*=\s*"[^"]*"/i',    // <tag onEvent="...">
+            '/<[^>]{0,8192}[\s\/"\']on[a-z]{2,30}\s*=\s*\'[^\']*\'/i', // <tag onEvent='...'>
 
             // URL-encoded attacks
             '/(?:%27|%22|%28)(?:\s|%20)*UNION(?:\s|%20)*SELECT/i',     // %27 %22 %28 UNION SELECT

@@ -155,7 +155,7 @@ class TabsView extends BaseTabView
                 'valid_until' => $license['valid_until'] ?? null,
                 'days_left'   => LicenseHelper::daysUntilExpiry($license),
                 'soon'        => LicenseHelper::expiresSoon($license),
-                'renew_url'   => $license['renewal']['renew_url'] ?? '',
+                'renew_url'   => ($license['renewal']['renew_url'] ?? '') ?: LicenseHelper::legacyRenewUrl($license),
                 'problem'     => (int)($license['problem']['code'] ?? 0),
                 'reason'      => LicenseNotice::forLicense($key, $license)['title'] ?? '',
                 'max_domains' => $license['max_domains'] ?? null,

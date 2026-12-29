@@ -93,7 +93,11 @@ class NotificationFactory
 
             // One expired key: its own renewal link and offer fit here. Several: each key carries its own on the Add-ons page.
             $expiredKeys = LicenseHelper::getLicenses('license_expired');
-            $renewal     = count($expiredKeys) === 1 ? (reset($expiredKeys)['renewal'] ?? null) : null;
+            $only        = count($expiredKeys) === 1 ? reset($expiredKeys) : null;
+            $renewal     = $only ? ($only['renewal'] ?? null) : null;
+            if ($only && empty($renewal['renew_url'])) {
+                $renewal = ['renew_url' => LicenseHelper::legacyRenewUrl($only)] + (array)$renewal;
+            }
             $text        = trim($text . ' ' . LicenseNotice::offerLine($renewal));
         } else {
             /* translators: %d: number of add-ons */
@@ -168,13 +172,15 @@ class NotificationFactory
     {
         $days     = null;
         $renewUrl = '';
+        $offer    = '';
 
         foreach (LicenseHelper::getLicenses('valid') as $license) {
             $left = LicenseHelper::daysUntilExpiry($license);
 
             if (LicenseHelper::expiresSoon($license) && ($days === null || $left < $days)) {
                 $days     = $left;
-                $renewUrl = $license['renewal']['renew_url'] ?? '';
+                $renewUrl = ($license['renewal']['renew_url'] ?? '') ?: LicenseHelper::legacyRenewUrl($license);
+                $offer    = LicenseNotice::offerLine($license['renewal'] ?? null);
             }
         }
 
@@ -189,7 +195,7 @@ class NotificationFactory
             'id'               => 'license-soon',
             'title'            => $title,
             'icon'             => wp_json_encode('⏳'),
-            'description'      => wp_json_encode(__('Renew to keep updates and support.', 'wp-statistics')),
+            'description'      => wp_json_encode(trim(__('Renew to keep updates and support.', 'wp-statistics') . ' ' . $offer)),
             'primary_button'   => $renewUrl
                 ? ['title' => __('Renew license', 'wp-statistics'), 'url' => $renewUrl]
                 : ['title' => __('Manage licenses', 'wp-statistics'), 'url' => admin_url('admin.php?page=wps_plugins_page')],

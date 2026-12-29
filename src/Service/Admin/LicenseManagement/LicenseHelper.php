@@ -174,6 +174,24 @@ class LicenseHelper
     }
 
     /**
+     * Renew link for a key saved before the license server sent renewal details.
+     *
+     * Such a key has neither `renewal` nor `problem`; a key with either one gets its links from the server only.
+     *
+     * @param array $license Saved license data.
+     *
+     * @return string '' when the server's own details exist.
+     */
+    public static function legacyRenewUrl($license)
+    {
+        if (array_key_exists('renewal', $license) || array_key_exists('problem', $license)) {
+            return '';
+        }
+
+        return UpsellLink::tag(WP_STATISTICS_SITE_URL . '/my-account/subscriptions/', 'notice', 'premium', 'renew');
+    }
+
+    /**
      * The renewal details worth keeping: link, offer, price and whether the key renews by itself.
      *
      * @param object|array|null $renewal The `renewal` block of the license server's answer.

@@ -189,4 +189,29 @@ class Test_LicenseNotices extends WP_UnitTestCase
         $this->assertSame('', LicenseNotice::offerLine($renewal));
         $this->assertSame('', LicenseNotice::offerLine(null));
     }
+
+    public function test_a_suspension_stays_a_suspension_after_the_date_passes()
+    {
+        $license = ['status' => 'license_expired', 'valid_until' => gmdate('Y-m-d', time() - 10 * DAY_IN_SECONDS), 'problem' => ['code' => LicenseHelper::REFUSAL_STOPPED, 'reason' => 'License is suspended.']];
+
+        $this->assertSame('License is suspended', LicenseNotice::forLicense('KEY-A', $license)['title']);
+    }
+
+    public function test_a_missing_currency_gives_the_discount_only_sentence()
+    {
+        $renewal = [
+            'renew_url' => 'https://shop.example.com/renew',
+            'offer'     => ['discount_type' => 'percentage', 'discount_value' => '30', 'expires_at' => null],
+            'price'     => ['full' => '59.00', 'with_offer' => '41.30', 'currency' => '', 'tax_included' => true],
+        ];
+
+        $this->assertSame('Renew now and save 30%.', LicenseNotice::offerLine($renewal));
+    }
+
+    public function test_an_old_expired_key_without_server_details_keeps_a_renew_button()
+    {
+        $notice = LicenseNotice::forLicense('KEY-A', ['status' => 'license_expired']);
+
+        $this->assertContains('Renew license', array_column($notice['buttons'], 'label'));
+    }
 }

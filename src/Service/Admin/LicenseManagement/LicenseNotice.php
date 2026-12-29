@@ -39,11 +39,11 @@ class LicenseNotice
             $buttons = [self::enterKeyButton()];
         } elseif ($expired) {
             $renewal = is_array($license['renewal'] ?? null) ? $license['renewal'] : [];
-            $renew   = $renewal['renew_url'] ?? '';
+            $renew   = ($renewal['renew_url'] ?? '') ?: LicenseHelper::legacyRenewUrl($license);
             $reason  = rtrim($problem['reason'] ?? '', '.');
-            $lapsed  = $reason === '' || $reason === 'License has expired' || self::isPast($license['valid_until'] ?? null);
+            $lapsed  = $reason === '' || $reason === 'License has expired' || ($code !== LicenseHelper::REFUSAL_STOPPED && self::isPast($license['valid_until'] ?? null));
 
-            // The server uses one answer for every stopped key. When it did not simply run out, its own sentence says why.
+            // The server uses one answer for every stopped key. Its own sentence says why, unless it only says the key ran out.
             $title   = $lapsed ? __('Your license has expired', 'wp-statistics') : $reason;
             $text    = [__('Without a valid license, your add-ons stop getting security and compatibility updates.', 'wp-statistics'), self::offerLine($renewal)];
             $buttons = [
@@ -98,10 +98,10 @@ class LicenseNotice
             return '';
         }
 
-        if (!empty($price['with_offer']) && !empty($price['full']) && !empty($price['tax_included'])) {
-            $now  = self::money($price['with_offer'], $price['currency']);
-            $full = self::money($price['full'], $price['currency']);
+        $now  = !empty($price['with_offer']) ? self::money($price['with_offer'], $price['currency'] ?? '') : '';
+        $full = !empty($price['full']) ? self::money($price['full'], $price['currency'] ?? '') : '';
 
+        if ($now !== '' && $full !== '' && !empty($price['tax_included'])) {
             return $ends !== false
                 /* translators: 1: discount such as 30%, 2: price with the discount, 3: full price, 4: last day of the offer */
                 ? sprintf(__('Renew now and save %1$s: %2$s instead of %3$s, until %4$s.', 'wp-statistics'), $saving, $now, $full, wp_date(get_option('date_format'), $ends))
