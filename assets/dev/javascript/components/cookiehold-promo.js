@@ -92,7 +92,6 @@
 
         var resultBox = card.querySelector('.js-wps-cookiehold-result');
         var resultMessage = card.querySelector('.js-wps-cookiehold-result-message');
-        var resultLink = card.querySelector('.js-wps-cookiehold-result-link');
         var installedNote = card.querySelector('.js-wps-cookiehold-installed-note');
         var primaryBtn = card.querySelector('.js-wps-cookiehold-primary');
 
@@ -104,10 +103,8 @@
             installedNote.hidden = true;
         }
 
-        if (resultBox && resultMessage && resultLink) {
+        if (resultBox && resultMessage) {
             resultMessage.textContent = (data && data.message) ? data.message : '';
-            resultLink.textContent = actionLabel;
-            resultLink.setAttribute('href', (data && data.setup_url) ? data.setup_url : '#');
             resultBox.hidden = false;
         }
 

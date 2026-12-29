@@ -204,9 +204,11 @@ $externalSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" v
             <?php endforeach; ?>
         </ul>
 
-        <div class="wps-cookiehold-notice wps-cookiehold-notice--success js-wps-cookiehold-result" hidden>
+        <div class="wps-cookiehold-notice wps-cookiehold-notice--success js-wps-cookiehold-result" role="status" hidden>
+            <span class="wps-cookiehold-notice__icon" aria-hidden="true">
+                <?php echo $checkSvg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG ?>
+            </span>
             <span class="wps-cookiehold-notice__text js-wps-cookiehold-result-message"></span>
-            <a class="wps-button wps-button--default wps-cookiehold-notice__action js-wps-cookiehold-result-link" href="#"></a>
         </div>
 
         <?php if ($showInstalledNextStep) : ?>

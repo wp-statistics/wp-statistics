@@ -160,12 +160,30 @@ $showCookieHoldFinish    = $consentIntegration === 'cookiehold'
                     <?php endif; ?>
 
                     <?php if ($showCookieHoldFinish) : ?>
-                        <div class="wps-cookiehold-notice wps-cookiehold-notice--success">
-                            <span class="wps-cookiehold-notice__text">
-                                <?php esc_html_e('CookieHold is connected. Open CookieHold to review your banner and detected services.', 'wp-statistics'); ?>
-                            </span>
-                            <a class="wps-button wps-button--default wps-cookiehold-notice__action" href="<?php echo esc_url($cookieHoldPromo['setup_url']); ?>">
-                                <?php esc_html_e('Finish CookieHold setup', 'wp-statistics'); ?>
+                        <div class="wps-cookiehold-connected" data-slot="cookiehold-finish-setup">
+                            <div class="wps-cookiehold-connected__icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class="wps-cookiehold-logo" aria-hidden="true">
+                                    <rect width="256" height="256" rx="52" fill="#ffe044" />
+                                    <g fill="#103d32" transform="translate(128 128) scale(.814) translate(-128 -127)">
+                                        <path fill-rule="evenodd" d="M155 19A112 112 0 1 0 237 96C214 98 195 83 199 63C171 67 150 47 155 19Z M96 98A13 13 0 0 1 109 111V133A13 13 0 0 1 83 133V111A13 13 0 0 1 96 98Z M158 98A13 13 0 0 1 171 111V133A13 13 0 0 1 145 133V111A13 13 0 0 1 158 98Z" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <div class="wps-cookiehold-connected__body">
+                                <div class="wps-cookiehold-connected__title-row">
+                                    <span class="wps-cookiehold-connected__title"><?php esc_html_e('CookieHold is connected', 'wp-statistics'); ?></span>
+                                    <span class="wps-cookiehold-connected__pill">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                        <span><?php esc_html_e('Active', 'wp-statistics'); ?></span>
+                                    </span>
+                                </div>
+                                <p class="wps-cookiehold-connected__desc">
+                                    <?php esc_html_e('Open CookieHold to review your banner and detected services.', 'wp-statistics'); ?>
+                                </p>
+                            </div>
+                            <a class="wps-cookiehold-connected__btn" href="<?php echo esc_url($cookieHoldPromo['setup_url']); ?>">
+                                <span><?php esc_html_e('Finish setup', 'wp-statistics'); ?></span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="wps-cookiehold-arrow" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                             </a>
                         </div>
                     <?php endif; ?>
