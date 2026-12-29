@@ -215,12 +215,19 @@ class WpConsentApi extends AbstractIntegration
             $activePlugins = array_merge($activePlugins, array_keys((array)get_site_option('active_sitewide_plugins', [])));
         }
 
-        $ownPlugin   = plugin_basename(WP_STATISTICS_MAIN_FILE);
-        $allPlugins  = function_exists('get_plugins') ? get_plugins() : [];
-        $plugins     = [];
+        $ownPlugin         = plugin_basename(WP_STATISTICS_MAIN_FILE);
+        $allPlugins        = function_exists('get_plugins') ? get_plugins() : [];
+        $cookieHoldPaused  = (new CookieHold())->isHeldForSetup();
+        $plugins           = [];
 
         foreach (array_unique($activePlugins) as $plugin) {
             if (!is_string($plugin) || $plugin === $ownPlugin || $plugin === $this->getPath()) {
+                continue;
+            }
+
+            // While CookieHold is held for migration beside another banner, it stays silent on
+            // visitor pages even though it hooks `wp_get_consent_type` on admin requests.
+            if ($cookieHoldPaused && $plugin === CookieHold::PLUGIN_FILE) {
                 continue;
             }
 

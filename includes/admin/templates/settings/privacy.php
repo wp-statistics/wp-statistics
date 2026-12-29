@@ -3,12 +3,21 @@
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 use WP_STATISTICS\Option;
+use WP_Statistics\Components\View;
+use WP_Statistics\Service\Integrations\CookieHoldInstaller;
 use WP_Statistics\Service\Integrations\IntegrationHelper;
 
 $isWpConsentApiActive    = IntegrationHelper::getIntegration('wp_consent_api')->isActive();
 $compatiblePlugins       = IntegrationHelper::getIntegration('wp_consent_api')->getCompatiblePlugins();
 $consentIntegration      = Option::get('consent_integration');
 $consentWarning          = IntegrationHelper::getConfigurationWarning();
+$cookieHoldInstaller     = new CookieHoldInstaller();
+$cookieHoldPromo         = $cookieHoldInstaller->getPromoState();
+$showCookieHoldPromo     = $cookieHoldInstaller->shouldShowPromo($cookieHoldPromo);
+$showCookieHoldFinish    = $consentIntegration === 'cookiehold'
+    && IntegrationHelper::isIntegrationActive('cookiehold')
+    && empty($cookieHoldPromo['setup_done'])
+    && !empty($cookieHoldPromo['setup_url']);
 ?>
 
     <script type="text/javascript">
@@ -137,7 +146,7 @@ $consentWarning          = IntegrationHelper::getConfigurationWarning();
                             <option <?php disabled(!$isSelectable && $key !== $consentIntegration) ?> value="<?php echo esc_attr($key); ?>" <?php selected($consentIntegration, $key); ?>><?php echo esc_html($name); ?></option>
                         <?php endforeach; ?>
                     </select>
-                    <p class="description"><?php esc_html_e("Enable integration with supported consent management plugins, such as WP Consent API and Real Cookie Banner, to ensure WP Statistics respects user privacy preferences. When enabled, WP Statistics will only track data based on the consent settings provided by your active consent management plugin.", 'wp-statistics'); ?></p>
+                    <p class="description"><?php esc_html_e("Enable integration with supported consent management plugins, such as CookieHold, WP Consent API and Real Cookie Banner, to ensure WP Statistics respects user privacy preferences. When enabled, WP Statistics will only track data based on the consent settings provided by your active consent management plugin.", 'wp-statistics'); ?></p>
 
                     <?php if (!empty($consentWarning)) : ?>
                         <p class="description"><b><?php echo '⚠️ ' . esc_html($consentWarning); ?></b> <a target="_blank" href="https://wp-statistics.com/resources/integrating-wp-statistics-with-consent-management-plugins/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings"><?php esc_html_e('See compatible plugins', 'wp-statistics'); ?></a></p>
@@ -149,6 +158,25 @@ $consentWarning          = IntegrationHelper::getConfigurationWarning();
                         <p class="description"><?php esc_html_e("Note: To use this feature, you must install and activate one of the supported consent management plugins.", 'wp-statistics'); ?></p>
                         <p class="description"><?php echo wp_kses_post(__("For step-by-step setup, refer to our <a target='_blank' href='https://wp-statistics.com/resources/integrating-wp-statistics-with-consent-management-plugins/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings'>detailed guide</a>.", 'wp-statistics')); ?></p>
                     <?php endif; ?>
+
+                    <?php if ($showCookieHoldFinish) : ?>
+                        <div class="wps-cookiehold-notice wps-cookiehold-notice--success">
+                            <span class="wps-cookiehold-notice__text">
+                                <?php esc_html_e('CookieHold is connected. Open CookieHold to review your banner and detected services.', 'wp-statistics'); ?>
+                            </span>
+                            <a class="wps-button wps-button--default wps-cookiehold-notice__action" href="<?php echo esc_url($cookieHoldPromo['setup_url']); ?>">
+                                <?php esc_html_e('Finish CookieHold setup', 'wp-statistics'); ?>
+                            </a>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php
+                    if ($showCookieHoldPromo) {
+                        View::load('components/cookiehold-promo-card', [
+                            'promo' => $cookieHoldPromo,
+                        ]);
+                    }
+                    ?>
                 </td>
             </tr>
 

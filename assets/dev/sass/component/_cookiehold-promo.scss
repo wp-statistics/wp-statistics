@@ -1,0 +1,364 @@
+// ---------------------------------------------------------------------------
+// Contextual CookieHold setup / switch card & confirmation modal
+// Rendered in Settings -> Privacy and Privacy Audit -> Consent item.
+// ---------------------------------------------------------------------------
+
+.wps-cookiehold-promo {
+  margin-top: 16px;
+  max-width: 680px;
+  border: 1px solid $wps-card-border;
+  border-radius: $wps-card-radius;
+  background: $wps-card-bg;
+  box-shadow: 0 1px 2px rgba(12, 12, 13, 0.04);
+  overflow: hidden;
+
+  &[hidden] {
+    display: none !important;
+  }
+
+  &__inner {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__icon {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(12, 12, 13, 0.06);
+
+    &--sm {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  &__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin-bottom: 4px;
+  }
+
+  &__title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    color: $wps-text-strong;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: 1px solid $wps-card-border;
+    border-radius: 999px;
+    background: #F6F7F9;
+    color: $wps-text-muted;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+
+  &__desc {
+    margin: 0 !important;
+    font-size: 13px;
+    line-height: 1.55;
+    color: $wps-text-muted;
+  }
+
+  &__dismiss {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: -4px -4px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: $wps-text-subtle;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+
+    .rtl & {
+      margin: -4px 0 0 -4px;
+    }
+
+    &:hover {
+      background: $wps-card-rule;
+      color: $wps-text-strong;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $wps-brand;
+      outline-offset: 1px;
+    }
+  }
+
+  &__highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin: 0;
+    padding: 12px 0 0;
+    list-style: none;
+    border-top: 1px solid $wps-card-rule;
+  }
+
+  &__highlight {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 18px;
+    color: $wps-text-muted;
+
+    .wps-cookiehold-check {
+      flex: none;
+      color: $wps-good;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  &__btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    min-height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  &--compact {
+    margin-top: 16px;
+    max-width: none;
+
+    .wps-cookiehold-promo__inner {
+      padding: 14px;
+    }
+
+    .wps-cookiehold-promo__actions {
+      margin-top: 10px;
+    }
+  }
+}
+
+// Keep uniform 36px button height and text colors against .wps-wrap__main a.wps-button rules.
+.wps-wrap__main .wps-cookiehold-promo .wps-cookiehold-promo__btn,
+.wps-wrap.wp-statistics-settings .wps-cookiehold-promo .wps-cookiehold-promo__btn,
+.wps-wrap__main .wps-cookiehold-notice .wps-cookiehold-notice__action,
+.wps-wrap.wp-statistics-settings .wps-cookiehold-notice .wps-cookiehold-notice__action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.wps-wrap.wp-statistics-settings table tbody tr td .wps-cookiehold-promo a.wps-button--primary,
+.wps-cookiehold-promo a.wps-button--primary {
+  color: #fff;
+
+  &:hover,
+  &:focus {
+    color: #fff;
+  }
+}
+
+.wps-wrap.wp-statistics-settings table tbody tr td .wps-cookiehold-promo a.wps-button--default,
+.wps-wrap.wp-statistics-settings table tbody tr td .wps-cookiehold-notice a.wps-button--default,
+.wps-cookiehold-promo a.wps-button--default,
+.wps-cookiehold-notice a.wps-button--default {
+  color: $wps-text-strong;
+  text-decoration: none;
+}
+
+.wps-cookiehold-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-top: 12px;
+  max-width: 680px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  border: 1px solid $wps-card-border;
+  background: #F6F7F9;
+  font-size: 13px;
+  line-height: 1.5;
+  color: $wps-text;
+
+  &[hidden] {
+    display: none !important;
+  }
+
+  &--success {
+    border-color: #B7E3C7;
+    background: #F2FBF5;
+    color: #0F5132;
+  }
+
+  &--neutral {
+    border-color: $wps-card-border;
+    background: #F6F7F9;
+    color: $wps-text;
+  }
+
+  &__text {
+    flex: 1 1 240px;
+    min-width: 0;
+  }
+
+  &__action {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+.wps-cookiehold-modal {
+  .wps-modal__content {
+    gap: 18px;
+    width: 540px;
+  }
+
+  &__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding-inline-end: 24px;
+  }
+
+  &__icon {
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(12, 12, 13, 0.06);
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__steps {
+    margin: 0;
+    padding: 14px 16px;
+    list-style: none;
+    border: 1px solid $wps-card-border;
+    border-radius: 6px;
+    background: #F8F9FA;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  &__step {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: $wps-text-strong;
+
+    .wps-cookiehold-check {
+      flex: none;
+      margin-top: 3px;
+      color: $wps-good;
+    }
+  }
+
+  &__meta {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: $wps-text-muted;
+
+    a {
+      color: $wps-text-strong;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
+  &__error {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+    line-height: 1.45;
+
+    &[hidden] {
+      display: none !important;
+    }
+
+    a {
+      font-weight: 600;
+      text-decoration: underline;
+    }
+  }
+
+  &__confirm {
+    border: 1px solid $wps-brand;
+    background: $wps-brand;
+    color: #fff !important;
+
+    &:hover {
+      opacity: 0.92;
+    }
+  }
+}

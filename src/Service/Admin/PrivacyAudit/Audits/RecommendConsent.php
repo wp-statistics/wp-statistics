@@ -6,6 +6,7 @@ use WP_Statistics\Components\View;
 use WP_Statistics\Service\Admin\PrivacyAudit\Audits\Abstracts\RecommendedAudit;
 use WP_Statistics\Service\Admin\PrivacyAudit\Faqs\RequireConsent;
 use WP_Statistics\Service\Integrations\ConsentOnlyTracking;
+use WP_Statistics\Service\Integrations\CookieHoldInstaller;
 use WP_Statistics\Service\Integrations\IntegrationHelper;
 
 /**
@@ -83,13 +84,15 @@ class RecommendConsent extends RecommendedAudit
     {
         $integration = IntegrationHelper::getActiveIntegration();
 
+        $notes = View::load('components/privacy-audit/recommend-consent', [
+            'message'      => self::getAllCountedMessage(),
+            'showOptInTip' => !empty($integration) && $integration->getKey() === 'wp_consent_api',
+        ], true);
+
         return [
             'icon'  => self::getIcon(),
             'title' => esc_html__('Consent Plugin Connected', 'wp-statistics'),
-            'notes' => View::load('components/privacy-audit/recommend-consent', [
-                'message'      => self::getAllCountedMessage(),
-                'showOptInTip' => !empty($integration) && $integration->getKey() === 'wp_consent_api',
-            ], true),
+            'notes' => self::appendCookieHoldPromo($notes),
         ];
     }
 
@@ -99,16 +102,23 @@ class RecommendConsent extends RecommendedAudit
         $integration = IntegrationHelper::getSelectedIntegration();
 
         if ($situation === self::SITUATION_NEEDS_ATTENTION) {
+            $notes = View::load('components/privacy-audit/recommend-consent-attention', [
+                'warning' => IntegrationHelper::getConfigurationWarning(),
+            ], true);
+
             return [
                 'icon'  => self::getIcon(),
                 'title' => esc_html__('Consent Integration Needs Attention', 'wp-statistics'),
-                'notes' => View::load('components/privacy-audit/recommend-consent-attention', [
-                    'warning' => IntegrationHelper::getConfigurationWarning(),
-                ], true),
+                'notes' => self::appendCookieHoldPromo($notes),
             ];
         }
 
         if ($situation === self::SITUATION_NOT_ASKED_PERSONAL_DATA) {
+            $notes = View::load('components/privacy-audit/recommend-consent-not-asked', [
+                'pluginName' => $integration->getName(),
+                'settings'   => RequireConsent::getPersonalDataSettings(),
+            ], true);
+
             return [
                 'icon'  => self::getIcon(),
                 'title' => sprintf(
@@ -116,40 +126,63 @@ class RecommendConsent extends RecommendedAudit
                     esc_html__('%s Does Not Ask About WP Statistics', 'wp-statistics'),
                     $integration->getName()
                 ),
-                'notes' => View::load('components/privacy-audit/recommend-consent-not-asked', [
-                    'pluginName' => $integration->getName(),
-                    'settings'   => RequireConsent::getPersonalDataSettings(),
-                ], true),
+                'notes' => self::appendCookieHoldPromo($notes),
             ];
         }
+
+        $notes = View::load('components/privacy-audit/recommend-consent-unpassed', [
+            'settings' => RequireConsent::getPersonalDataSettings(),
+        ], true);
 
         return [
             'icon'  => self::getIcon(),
             'title' => esc_html__('Review Consent Requirements', 'wp-statistics'),
-            'notes' => View::load('components/privacy-audit/recommend-consent-unpassed', [
-                'settings' => RequireConsent::getPersonalDataSettings(),
-            ], true),
+            'notes' => self::appendCookieHoldPromo($notes),
         ];
     }
 
     public static function getRecommendedStateInfo()
     {
         if (self::getSituation() === self::SITUATION_CONSENT_ONLY) {
+            $notes = View::load('components/privacy-audit/recommend-consent-not-counted', [
+                'info'     => ConsentOnlyTracking::getInfo(),
+                'settings' => RequireConsent::getPersonalDataSettings(),
+            ], true);
+
             return [
                 'icon'  => self::getIcon(),
                 'title' => esc_html__('Some Visitors Are Not Counted', 'wp-statistics'),
-                'notes' => View::load('components/privacy-audit/recommend-consent-not-counted', [
-                    'info'     => ConsentOnlyTracking::getInfo(),
-                    'settings' => RequireConsent::getPersonalDataSettings(),
-                ], true),
+                'notes' => self::appendCookieHoldPromo($notes),
             ];
         }
+
+        $notes = View::load('components/privacy-audit/recommend-consent-info', [], true);
 
         return [
             'icon'  => self::getIcon(),
             'title' => esc_html__('Optional: Connect a Consent Plugin', 'wp-statistics'),
-            'notes' => View::load('components/privacy-audit/recommend-consent-info', [], true),
+            'notes' => self::appendCookieHoldPromo($notes),
         ];
+    }
+
+    /**
+     * Appends the compact contextual CookieHold suggestion card when eligible and allowed.
+     *
+     * @param string $notes Existing HTML notes.
+     * @return string
+     */
+    private static function appendCookieHoldPromo($notes)
+    {
+        $installer = new CookieHoldInstaller();
+        $promo     = $installer->getPromoState();
+
+        if (!$installer->shouldShowPromo($promo)) {
+            return $notes;
+        }
+
+        return $notes . View::load('components/privacy-audit/cookiehold-promo', [
+            'promo' => $promo,
+        ], true);
     }
 
     /**
