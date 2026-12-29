@@ -14,10 +14,6 @@ use WP_STATISTICS\User;
  */
 class PluginActions
 {
-    /**
-     * Set for a minute after a working key was removed from this site.
-     */
-
     private $apiCommunicator;
     private $pluginHandler;
 

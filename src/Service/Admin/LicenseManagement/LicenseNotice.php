@@ -41,7 +41,7 @@ class LicenseNotice
             $renewal = is_array($license['renewal'] ?? null) ? $license['renewal'] : [];
             $renew   = ($renewal['renew_url'] ?? '') ?: LicenseHelper::legacyRenewUrl($license);
             $reason  = rtrim($problem['reason'] ?? '', '.');
-            $lapsed  = $reason === '' || $reason === 'License has expired';
+            $lapsed  = $reason === '' || $reason === 'License has expired' || ($code !== LicenseHelper::REFUSAL_STOPPED && self::isPast($license['valid_until'] ?? null));
 
             // The server uses one answer for every stopped key. Its own sentence says why, unless it only says the key ran out.
             $title   = $lapsed ? __('Your license has expired', 'wp-statistics') : $reason;
@@ -135,4 +135,10 @@ class LicenseNotice
         return [__('Enter a new key', 'wp-statistics'), admin_url('admin.php?page=wps_plugins_page&tab=add-license'), false];
     }
 
+    private static function isPast($date)
+    {
+        $time = $date ? strtotime($date) : false;
+
+        return $time !== false && $time < time();
+    }
 }

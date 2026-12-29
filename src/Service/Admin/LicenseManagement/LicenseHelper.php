@@ -184,7 +184,7 @@ class LicenseHelper
      */
     public static function legacyRenewUrl($license)
     {
-        if (isset($license['renewal']) || isset($license['problem'])) {
+        if (array_key_exists('renewal', $license) || array_key_exists('problem', $license)) {
             return '';
         }
 
