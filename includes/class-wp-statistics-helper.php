@@ -16,6 +16,11 @@ use WP_Statistics\Service\Integrations\IntegrationHelper;
 class Helper
 {
     /**
+     * Longest decoded page_uri / search_query a hit may carry.
+     */
+    const HIT_PARAM_MAX_LENGTH = 8192;
+
+    /**
      * Returns an array of site id's
      *
      * On a single site, get_sites() is not loaded (it lives in ms-site.php),
@@ -2128,19 +2133,15 @@ class Helper
 
             // XSS patterns
             '/<script\b[^>]*>(.*?)<\/script>/is',               // <script>...</script>
-            '/<[^>]+on[a-z]+\s*=\s*"[^"]*"/i',                  // <tag onEvent="...">
-            '/<[^>]+on[a-z]+\s*=\s*\'[^\']*\'/i',               // <tag onEvent='...'>
+            // The tag part is bounded by the longest hit parameter the tracker accepts, so no handler can sit beyond it.
+            '/<[^>]{0,8192}[\s\/"\']on[a-z]{2,30}\s*=\s*"[^"]*"/i',    // <tag onEvent="...">
+            '/<[^>]{0,8192}[\s\/"\']on[a-z]{2,30}\s*=\s*\'[^\']*\'/i', // <tag onEvent='...'>
 
             // URL-encoded attacks
             '/(?:%27|%22|%28)(?:\s|%20)*UNION(?:\s|%20)*SELECT/i',     // %27 %22 %28 UNION SELECT
             '/(?:%27|%22|%28)(?:\s|%20)*OR(?:\s|%20)*1(?:\s|%20)*=(?:\s|%20)*1/i',  // %27 %22 %28 OR 1 = 1
             '/(?:%27|%22|%28)(?:\s|%20)*XOR(?:\s|%20)*/i',             // %27 %22 %28 XOR
             '/(?:%27|%22|%28)(?:\s|%20)*SLEEP(?:\s|%20)*\(/i',         // %27 %22 %28 SLEEP(
-
-            // XSS patterns
-            '/<script\b[^>]*>(.*?)<\/script>/is',  // <script>...</script>
-            '/<[^>]+on[a-z]+\s*=\s*"[^"]*"/i',     // <tag onEvent="...">
-            '/<[^>]+on[a-z]+\s*=\s*\'[^\']*\'/i',  // <tag onEvent='...'>
         ];
 
         return apply_filters('wp_statistics_injection_patterns', $patterns);
@@ -2160,6 +2161,7 @@ class Helper
                 'nullable'        => true,
                 'type'            => 'string',
                 'encoding'        => 'base64',
+                'maxlength'       => self::HIT_PARAM_MAX_LENGTH,
                 'invalid_pattern' => self::injectionPatterns()
             ],
             'search_query' => [
@@ -2167,6 +2169,7 @@ class Helper
                 'nullable'        => true,
                 'type'            => 'string',
                 'encoding'        => 'base64',
+                'maxlength'       => self::HIT_PARAM_MAX_LENGTH,
                 'invalid_pattern' => self::injectionPatterns()
             ],
             'source_id'    => [

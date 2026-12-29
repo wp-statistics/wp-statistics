@@ -155,10 +155,15 @@ class PluginActions
                 throw new Exception(esc_html__('This license was not found on this site.', 'wp-statistics'));
             }
 
+            $license  = LicenseHelper::getLicenseInfo($licenseKey);
+            $heldSeat = ($license['status'] ?? '') === 'valid' && empty($license['problem']);
+
             LicenseHelper::removeLicense($licenseKey);
 
+            // The result travels with this removal, so another administrator's removal cannot change it.
             wp_send_json_success([
-                'message' => __('License removed from this site.', 'wp-statistics'),
+                'message'   => __('License removed from this site.', 'wp-statistics'),
+                'held_seat' => $heldSeat,
             ]);
         } catch (Exception $e) {
             wp_send_json_error([

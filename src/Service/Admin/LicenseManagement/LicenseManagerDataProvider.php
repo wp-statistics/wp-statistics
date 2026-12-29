@@ -241,6 +241,42 @@ class LicenseManagerDataProvider
     }
 
     /**
+     * Notices for the saved keys the server refused, one per key.
+     *
+     * An expired key is left out while another working key covers one of its add-ons. A key the
+     * server refuses on this site covers nothing, even though it is still saved as valid.
+     *
+     * @return array See {@see LicenseNotice::forLicense()}.
+     */
+    public function getLicenseNotices(): array
+    {
+        $licenses   = LicenseHelper::getLicenses('all');
+        $covered    = [];
+        $hasPremium = false;
+
+        foreach ($licenses as $license) {
+            if (($license['status'] ?? '') === 'valid' && empty($license['problem'])) {
+                $covered    = array_merge($covered, $license['products'] ?? []);
+                $hasPremium = $hasPremium || ($license['sku'] ?? '') === 'premium';
+            }
+        }
+
+        $notices = [];
+
+        foreach ($licenses as $key => $license) {
+            $expired = ($license['status'] ?? '') === 'license_expired';
+
+            if ($expired && ($hasPremium || array_intersect($license['products'] ?? [], $covered))) {
+                continue;
+            }
+
+            $notices[] = LicenseNotice::forLicense($key, $license);
+        }
+
+        return array_values(array_filter($notices));
+    }
+
+    /**
      * Checks if there is at least one license of any type.
      *
      * This method retrieves all available licenses using the LicenseHelper

@@ -53,6 +53,8 @@ class VisitorProvider extends AbstractDebuggerProvider
     {
         $this->visitors = $this->visitorsModel->getVisitorsData([
             'user_info' => true,
+            // The newest visitors, whatever date range is saved for the Visitors report.
+            'ignore_date' => true,
             'order_by' => 'visitor.ID',
             'order' => 'DESC',
             'page' => 1,

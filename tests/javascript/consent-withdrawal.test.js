@@ -101,6 +101,9 @@ function loadTracker(files, integration, options = {}) {
                 hasConsent() { return consentGranted; },
             },
         },
+        cookiehold: {
+            granted(category) { return consentGranted && category === 'statistics'; },
+        },
         WP_Statistics_Tracker_Object: {
             option: {
                 consentIntegration: {name: integration, status: {}},
@@ -160,6 +163,9 @@ const withdrawals = {
     },
     borlabs_cookie(tracker) {
         tracker.dispatchWindow('borlabs-cookie-consent-saved');
+    },
+    cookiehold(tracker) {
+        tracker.dispatchDocument('cookiehold:change', {method: 'reject'});
     },
 };
 

@@ -637,11 +637,11 @@ class ApiCommunicator
 
         if (empty($licenseData->license_details)) {
             // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal exception, message is not rendered to HTML
-            throw new LicenseException(
-                $licenseData->message ?? esc_html__('Unknown error!', 'wp-statistics'),
+            throw (new LicenseException(
+                wp_kses($licenseData->message ?? __('Unknown error!', 'wp-statistics'), ['a' => ['href' => [], 'target' => [], 'rel' => []]], ['https', 'mailto']),
                 $licenseData->status ?? '',
-                intval($licenseData->code)
-            );
+                intval($licenseData->code ?? 0)
+            ))->setRefusal(LicenseHelper::parseRefusal($licenseData));
         }
 
         if (!empty($product)) {

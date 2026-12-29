@@ -249,4 +249,33 @@ class Test_Helper extends WP_UnitTestCase
         $this->assertSame('/wp-login.php', Helper::RemoveQueryStringUrl('/wp-login.php?redirect_to=/a?b=1'), 'Everything after the first ? is the query string.');
         $this->assertSame('', Helper::RemoveQueryStringUrl(''));
     }
+
+    /**
+     * Crafted input must be rejected quickly, never grind through the injection patterns.
+     */
+    public function test_injection_patterns_are_fast_on_hostile_input()
+    {
+        $hostile = '<' . str_repeat('on', 4096) . '"\'';
+        $start   = microtime(true);
+
+        foreach (Helper::injectionPatterns() as $pattern) {
+            preg_match($pattern, $hostile);
+        }
+
+        $this->assertLessThan(1, microtime(true) - $start, 'Injection patterns backtrack too much.');
+    }
+
+    public function test_injection_patterns_still_catch_event_handlers()
+    {
+        foreach (['<img src=x onerror="alert(1)">', "<a href=x onclick='x'>", '<svg/onload="x">'] as $payload) {
+            $hit = false;
+            foreach (Helper::injectionPatterns() as $pattern) {
+                if (preg_match($pattern, $payload)) {
+                    $hit = true;
+                    break;
+                }
+            }
+            $this->assertTrue($hit, $payload);
+        }
+    }
 }

@@ -4,6 +4,7 @@ namespace WP_Statistics\Service\Integrations;
 
 use WP_STATISTICS\Menus;
 use WP_STATISTICS\Option;
+use WP_Statistics\Service\Integrations\Plugins\CookieHold;
 use WP_Statistics\Service\Integrations\Plugins\WpConsentApi;
 use WP_Statistics\Service\Integrations\Plugins\RealCookieBanner;
 use WP_Statistics\Service\Integrations\Plugins\BorlabsCookie;
@@ -18,6 +19,7 @@ class IntegrationHelper
      * @var AbstractIntegration[]
      */
     public static $integrations = [
+        CookieHold::class,
         WpConsentApi::class,
         RealCookieBanner::class,
         BorlabsCookie::class,

@@ -34,7 +34,7 @@ $features  = [
 ?>
 <section class="wps-showcase wps-lock-page--container" id="wps-premium-showcase" aria-label="<?php esc_attr_e('What Premium adds', 'wp-statistics'); ?>">
     <div class="wps-lock-page__head">🚀 <?php esc_html_e('Unlock more with WP Statistics Premium', 'wp-statistics'); ?></div>
-    <div class="wps-lock-page__description"><?php esc_html_e('WP Statistics stays free. Premium adds these, with a 14-day money-back guarantee. Click a feature to see it.', 'wp-statistics'); ?></div>
+    <div class="wps-lock-page__description"><?php esc_html_e('WP Statistics stays free. Premium adds these, with a 30-day money-back guarantee. Click a feature to see it.', 'wp-statistics'); ?></div>
     <div class="wps-lock-page__actions">
         <a target="_blank" rel="noopener" class="wps-lock-page__action wps-lock-page__action--premium" href="<?php echo esc_url($buyUrl); ?>"><?php esc_html_e('Upgrade to Premium', 'wp-statistics'); ?></a>
     </div>
@@ -78,7 +78,7 @@ $features  = [
     <div class="wps-showcase__guarantee">
         <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.6c0 4.6 3.1 8.3 7.5 10 4.4-1.7 7.5-5.4 7.5-10V5.6L12 2.8Z" fill="none" stroke="#2F8A5B" stroke-width="1.6" stroke-linejoin="round"/><path d="m8.6 12.2 2.4 2.4 4.5-4.8" fill="none" stroke="#2F8A5B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div class="wps-showcase__guarantee-text">
-            <strong><?php esc_html_e('14-Day Money Back Guarantee', 'wp-statistics'); ?></strong>
+            <strong><?php esc_html_e('30-Day Money Back Guarantee', 'wp-statistics'); ?></strong>
             <span><?php esc_html_e('No questions asked. Full refund if not satisfied.', 'wp-statistics'); ?></span>
         </div>
         <div class="wps-lock-page__actions">

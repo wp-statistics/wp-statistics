@@ -15,6 +15,7 @@ class AdminManager
         $this->initNoticeHandler();
         $this->initSiteHealthInfo();
         $this->initAjaxOptionUpdater();
+        $this->initCookieHoldAjaxHandler();
         $this->initPageHeader();
         (new AddonPageFallback())->register();
     }
@@ -54,6 +55,12 @@ class AdminManager
     {
         $optionUpdater = new AjaxOptionUpdater();
         $optionUpdater->init();
+    }
+
+    private function initCookieHoldAjaxHandler()
+    {
+        $handler = new CookieHoldAjaxHandler();
+        $handler->init();
     }
 
     /**
