@@ -17,7 +17,6 @@ class PluginActions
     /**
      * Set for a minute after a working key was removed from this site.
      */
-    const REMOVED_KEY_HELD_SEAT = 'wp_statistics_removed_license_held_seat';
 
     private $apiCommunicator;
     private $pluginHandler;
@@ -165,15 +164,10 @@ class PluginActions
 
             LicenseHelper::removeLicense($licenseKey);
 
-            // The page that opens next says the seat is still taken, only when this site had one.
-            if ($heldSeat) {
-                set_transient(self::REMOVED_KEY_HELD_SEAT, 1, MINUTE_IN_SECONDS);
-            } else {
-                delete_transient(self::REMOVED_KEY_HELD_SEAT);
-            }
-
+            // The result travels with this removal, so another administrator's removal cannot change it.
             wp_send_json_success([
-                'message' => __('License removed from this site.', 'wp-statistics'),
+                'message'   => __('License removed from this site.', 'wp-statistics'),
+                'held_seat' => $heldSeat,
             ]);
         } catch (Exception $e) {
             wp_send_json_error([

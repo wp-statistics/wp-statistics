@@ -168,6 +168,7 @@ class NotificationFactory
     {
         $days     = null;
         $renewUrl = '';
+        $offer    = '';
 
         foreach (LicenseHelper::getLicenses('valid') as $license) {
             $left = LicenseHelper::daysUntilExpiry($license);
@@ -175,6 +176,7 @@ class NotificationFactory
             if (LicenseHelper::expiresSoon($license) && ($days === null || $left < $days)) {
                 $days     = $left;
                 $renewUrl = $license['renewal']['renew_url'] ?? '';
+                $offer    = LicenseNotice::offerLine($license['renewal'] ?? null);
             }
         }
 
@@ -189,7 +191,7 @@ class NotificationFactory
             'id'               => 'license-soon',
             'title'            => $title,
             'icon'             => wp_json_encode('⏳'),
-            'description'      => wp_json_encode(__('Renew to keep updates and support.', 'wp-statistics')),
+            'description'      => wp_json_encode(trim(__('Renew to keep updates and support.', 'wp-statistics') . ' ' . $offer)),
             'primary_button'   => $renewUrl
                 ? ['title' => __('Renew license', 'wp-statistics'), 'url' => $renewUrl]
                 : ['title' => __('Manage licenses', 'wp-statistics'), 'url' => admin_url('admin.php?page=wps_plugins_page')],

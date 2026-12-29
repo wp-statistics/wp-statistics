@@ -224,7 +224,7 @@ if (wps_js.isset(wps_js.global, 'request_params', 'page') && wps_js.global.reque
                 timeout: 30000,
                 success: function (data) {
                     if (data.success) {
-                        window.location.href = 'admin.php?page=wps_plugins_page&tab=add-ons&license_removed=1';
+                        window.location.href = 'admin.php?page=wps_plugins_page&tab=add-ons&license_removed=' + (data.data && data.data.held_seat ? 'held' : '1');
                         return;
                     }
                     delete link.dataset.busy;
