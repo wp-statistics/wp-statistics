@@ -1,13 +1,11 @@
-14.17.5 - 2026-12-29
+14.17.4 - 2026-12-29
 - **Enhancement:** Added support for CookieHold, our free consent plugin ([#1325](https://github.com/wp-statistics/wp-statistics/pull/1325)).
 - **Enhancement:** Safer handling of tracking requests.
+- **Enhancement:** When a license stops working on a site, the Add-ons page now says why, with links to upgrade it, manage its sites, renew it or contact support.
+- **Enhancement:** Renewal reminders show your renewal discount when there is one, and are hidden for licenses that renew by themselves.
 - **Fix:** The admin bar no longer runs out of memory on busy sites ([#1317](https://github.com/wp-statistics/wp-statistics/issues/1317)).
 - **Fix:** Monthly email reports use the site's timezone ([#1316](https://github.com/wp-statistics/wp-statistics/pull/1316)).
 - **Fix:** The hourly traffic chart uses the site's timezone ([#1323](https://github.com/wp-statistics/wp-statistics/pull/1323)).
-
-14.17.4 - 2026-12-23
-- **Enhancement:** When a license stops working on a site, the Add-ons page now says why, with links to upgrade it, manage its sites, renew it or contact support.
-- **Enhancement:** Renewal reminders show your renewal discount when there is one, and are hidden for licenses that renew by themselves.
 - **Fix:** One refused license key no longer stops the other keys from being checked.
 - **Fix:** Sites without add-ons no longer load the add-on list on every admin page.
 - **Fix:** Tracker Debugger lists the newest visitors again, whatever date range is saved ([#1312](https://github.com/wp-statistics/wp-statistics/issues/1312)).
