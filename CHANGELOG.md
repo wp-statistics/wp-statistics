@@ -1,9 +1,9 @@
 14.17.5 - 2026-12-29
-- **Enhancement:** Hardened input handling on tracking requests.
 - **Enhancement:** Added CookieHold support ([#1325](https://github.com/wp-statistics/wp-statistics/pull/1325)).
-- **Fix:** The admin bar counts daily visitors without loading every visitor row, preventing memory exhaustion on busy sites ([#1317](https://github.com/wp-statistics/wp-statistics/issues/1317)).
-- **Fix:** Monthly email reports and their comparison periods follow the site's timezone, so the report covers the right month on the first day of the month ([#1316](https://github.com/wp-statistics/wp-statistics/pull/1316)).
-- **Fix:** The hourly traffic chart uses the site's time zone to mark the current hour and hide future values, even when the browser is in a different time zone ([#1323](https://github.com/wp-statistics/wp-statistics/pull/1323)).
+- **Enhancement:** Safer handling of tracking requests.
+- **Fix:** The admin bar no longer runs out of memory on busy sites ([#1317](https://github.com/wp-statistics/wp-statistics/issues/1317)).
+- **Fix:** Monthly email reports use the site's timezone ([#1316](https://github.com/wp-statistics/wp-statistics/pull/1316)).
+- **Fix:** The hourly traffic chart uses the site's timezone ([#1323](https://github.com/wp-statistics/wp-statistics/pull/1323)).
 
 14.17.4 - 2026-12-23
 - **Enhancement:** When a license stops working on a site, the Add-ons page now says why, with links to upgrade it, manage its sites, renew it or contact support.
