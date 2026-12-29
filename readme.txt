@@ -146,7 +146,7 @@ WP Statistics supports WordPress Multi-Site/Network installations. In the networ
 
 == Changelog ==
 = 14.17.5 - 2026-12-29 =
-- **Enhancement:** Added CookieHold support ([#1325](https://github.com/wp-statistics/wp-statistics/pull/1325)).
+- **Enhancement:** Added support for CookieHold, our free consent plugin ([#1325](https://github.com/wp-statistics/wp-statistics/pull/1325)).
 - **Enhancement:** Safer handling of tracking requests.
 - **Fix:** The admin bar no longer runs out of memory on busy sites ([#1317](https://github.com/wp-statistics/wp-statistics/issues/1317)).
 - **Fix:** Monthly email reports use the site's timezone ([#1316](https://github.com/wp-statistics/wp-statistics/pull/1316)).
