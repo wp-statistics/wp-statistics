@@ -121,7 +121,7 @@ class Test_WpConsentApiIntegration extends WP_UnitTestCase
         $this->assertSame('wp_consent_api', Option::get('consent_integration'));
         // WP Consent API is still active, so the tracker keeps asking it for consent.
         $this->assertSame('wp_consent_api', IntegrationHelper::getActiveIntegration()->getKey());
-        $this->assertStringContainsString('no compatible cookie plugin is active', IntegrationHelper::getConfigurationWarning());
+        $this->assertStringContainsString('No compatible cookie plugin is active', IntegrationHelper::getConfigurationWarning());
     }
 
     public function test_option_is_kept_and_visits_are_anonymous_when_wp_consent_api_is_deactivated()
@@ -179,7 +179,7 @@ class Test_WpConsentApiIntegration extends WP_UnitTestCase
         Notice::displayNotices();
         $output = ob_get_clean();
 
-        $this->assertStringContainsString('Consent integration is set to WP Consent API, but no compatible cookie plugin is active', $output);
+        $this->assertStringContainsString('No compatible cookie plugin is active for WP Consent API', $output);
     }
 
     public function test_notice_is_not_shown_when_a_cookie_plugin_is_active()

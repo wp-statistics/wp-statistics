@@ -20,6 +20,21 @@ $showCookieHoldFinish    = $consentIntegration === 'cookiehold'
     && !empty($cookieHoldPromo['setup_url']);
 ?>
 
+    <?php if ($showCookieHoldPromo) : ?>
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function () {
+            ['anonymize_ips', 'hash_ips'].forEach(function (id) {
+                var box = document.getElementById(id);
+                var hint = document.querySelector('.wps-cookiehold-ip-hint[data-for="' + id + '"]');
+                if (!box || !hint) return;
+                box.addEventListener('change', function () {
+                    hint.classList.toggle('wps-hide', box.checked);
+                });
+            });
+        });
+    </script>
+    <?php endif; ?>
+
     <script type="text/javascript">
         const toggleConsentIntegration = () => {
             const selectElement = document.getElementById('consent_integration');
@@ -70,6 +85,9 @@ $showCookieHoldFinish    = $consentIntegration === 'cookiehold'
                     <input id="anonymize_ips" type="checkbox" value="1" name="wps_anonymize_ips" <?php echo WP_STATISTICS\Option::get('anonymize_ips') == true ? "checked='checked'" : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
                     <label for="anonymize_ips"><?php esc_html_e('Enable', 'wp-statistics'); ?></label>
                     <p class="description"><?php echo __('Masks the last segment of a user\'s IP address for privacy, which helps with GDPR by never storing the full IP. More details can be found at <a href="https://wp-statistics.com/resources/avoiding-pii-data-collection/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings" target="_blank">Avoiding PII Data Collection.</a>', 'wp-statistics');  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped		 ?></p>
+                    <?php if ($showCookieHoldPromo) : ?>
+                    <p class="description wps-cookiehold-ip-hint wps-hide" data-for="anonymize_ips" style="color:#b86e00;font-weight:600"><?php esc_html_e('You may now need consent. Get CookieHold.', 'wp-statistics'); ?> <a href="#wps-cookiehold-anchor"><?php esc_html_e('See how', 'wp-statistics'); ?></a></p>
+                    <?php endif; ?>
                 </td>
             </tr>
 
@@ -88,6 +106,9 @@ $showCookieHoldFinish    = $consentIntegration === 'cookiehold'
                     <input id="hash_ips" type="checkbox" value="1" name="wps_hash_ips" <?php echo WP_STATISTICS\Option::get('hash_ips') == true ? "checked='checked'" : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
                     <label for="hash_ips"><?php esc_html_e('Enable', 'wp-statistics'); ?></label>
                     <p class="description"><?php echo __('Transforms IP addresses into a unique, non-reversible string using a secure algorithm, which helps with data privacy rules. For an in-depth explanation, refer to <a href="https://wp-statistics.com/resources/counting-unique-visitors-without-cookies/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings" target="_blank">Counting Unique Visitors Without Cookies</a>.', 'wp-statistics');  // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped		 ?></p>
+                    <?php if ($showCookieHoldPromo) : ?>
+                    <p class="description wps-cookiehold-ip-hint wps-hide" data-for="hash_ips" style="color:#b86e00;font-weight:600"><?php esc_html_e('You may now need consent. Get CookieHold.', 'wp-statistics'); ?> <a href="#wps-cookiehold-anchor"><?php esc_html_e('See how', 'wp-statistics'); ?></a></p>
+                    <?php endif; ?>
                 </td>
             </tr>
             </tbody>
@@ -146,19 +167,22 @@ $showCookieHoldFinish    = $consentIntegration === 'cookiehold'
                             <option <?php disabled(!$isSelectable && $key !== $consentIntegration) ?> value="<?php echo esc_attr($key); ?>" <?php selected($consentIntegration, $key); ?>><?php echo esc_html($name); ?></option>
                         <?php endforeach; ?>
                     </select>
-                    <p class="description"><?php esc_html_e("Enable integration with supported consent management plugins, such as CookieHold, WP Consent API and Real Cookie Banner, to ensure WP Statistics respects user privacy preferences. When enabled, WP Statistics will only track data based on the consent settings provided by your active consent management plugin.", 'wp-statistics'); ?></p>
+                    <p class="description"><?php esc_html_e("Connect a consent plugin such as CookieHold, WP Consent API or Real Cookie Banner. WP Statistics then tracks only visitors who give consent, following your banner's settings.", 'wp-statistics'); ?></p>
 
-                    <?php if (!empty($consentWarning)) : ?>
+                    <?php if ($showCookieHoldPromo) : ?>
+                        <?php // The CookieHold card below already explains the next step, so no extra warning or help lines here. ?>
+                    <?php elseif (!empty($consentWarning)) : ?>
                         <p class="description"><b><?php echo '⚠️ ' . esc_html($consentWarning); ?></b> <a target="_blank" href="https://wp-statistics.com/resources/integrating-wp-statistics-with-consent-management-plugins/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings"><?php esc_html_e('See compatible plugins', 'wp-statistics'); ?></a></p>
                     <?php elseif ($isWpConsentApiActive && empty($compatiblePlugins)) : ?>
                         <p class="description">
                             <b><?php echo wp_kses_post(__("⚠️ WP Consent API is active, but no compatible consent plugin is installed. WP Statistics won’t use consent until you add one. <a target='_blank' href='https://wp-statistics.com/resources/integrating-wp-statistics-with-consent-management-plugins/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings'>See compatible plugins</a>.", 'wp-statistics')); ?></b>
                         </p>
                     <?php else : ?>
-                        <p class="description"><?php esc_html_e("Note: To use this feature, you must install and activate one of the supported consent management plugins.", 'wp-statistics'); ?></p>
-                        <p class="description"><?php echo wp_kses_post(__("For step-by-step setup, refer to our <a target='_blank' href='https://wp-statistics.com/resources/integrating-wp-statistics-with-consent-management-plugins/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings'>detailed guide</a>.", 'wp-statistics')); ?></p>
+                        <p class="description"><?php esc_html_e("To use this, install and activate a supported consent plugin.", 'wp-statistics'); ?></p>
+                        <p class="description"><?php echo wp_kses_post(__("Need help? Read our <a target='_blank' href='https://wp-statistics.com/resources/integrating-wp-statistics-with-consent-management-plugins/?utm_source=wp-statistics&utm_medium=link&utm_campaign=settings'>setup guide</a>.", 'wp-statistics')); ?></p>
                     <?php endif; ?>
 
+                    <span id="wps-cookiehold-anchor"></span>
                     <?php if ($showCookieHoldFinish) : ?>
                         <div class="wps-cookiehold-connected" data-slot="cookiehold-finish-setup">
                             <div class="wps-cookiehold-connected__icon" aria-hidden="true">

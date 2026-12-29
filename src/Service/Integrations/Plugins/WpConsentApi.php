@@ -103,7 +103,7 @@ class WpConsentApi extends AbstractIntegration
             return '';
         }
 
-        return esc_html__('Consent integration is set to WP Consent API, but no compatible cookie plugin is active. Visitors are tracked as WP Consent API allows until you activate one.', 'wp-statistics');
+        return esc_html__('No compatible cookie plugin is active for WP Consent API. Visitors are tracked as it allows until you add one.', 'wp-statistics');
     }
 
     /**

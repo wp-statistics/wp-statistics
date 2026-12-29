@@ -180,19 +180,11 @@ $externalSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" v
             </div>
             <div class="wps-cookiehold-promo__body">
                 <div class="wps-cookiehold-promo__title-row">
-                    <span class="wps-cookiehold-promo__title"><?php echo esc_html($title); ?></span>
+                    <span class="wps-cookiehold-promo__title"><?php echo esc_html($title); ?><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="<?php esc_attr_e('Verified: official WP Statistics integration', 'wp-statistics'); ?>" style="vertical-align:-4px;margin-left:6px"><path fill="#1a6fe0" d="M23 12l-2.44-2.79.34-3.69-3.61-.82-1.89-3.2L12 2.96 8.6 1.5 6.71 4.69 3.1 5.5l.34 3.7L1 12l2.44 2.79-.34 3.7 3.61.82L8.6 22.5l3.4-1.47 3.4 1.46 1.89-3.19 3.61-.82-.34-3.69L23 12zm-12.91 4.72l-3.8-3.81 1.48-1.48 2.32 2.33 5.85-5.87 1.48 1.48-7.33 7.35z"/></svg></span>
                     <span class="wps-cookiehold-promo__badge"><?php esc_html_e('Free on WordPress.org', 'wp-statistics'); ?></span>
                 </div>
                 <p class="wps-cookiehold-promo__desc"><?php echo esc_html($description); ?></p>
             </div>
-            <button
-                type="button"
-                class="wps-cookiehold-promo__dismiss js-wps-cookiehold-dismiss"
-                aria-label="<?php esc_attr_e('Dismiss CookieHold suggestion', 'wp-statistics'); ?>"
-                title="<?php esc_attr_e('Dismiss', 'wp-statistics'); ?>"
-            >
-                <span aria-hidden="true">&times;</span>
-            </button>
         </div>
 
         <ul class="wps-cookiehold-promo__highlights">
