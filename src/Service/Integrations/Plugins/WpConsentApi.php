@@ -103,7 +103,7 @@ class WpConsentApi extends AbstractIntegration
             return '';
         }
 
-        return esc_html__('Consent integration is set to WP Consent API, but no compatible cookie plugin is active. Visitors are tracked as WP Consent API allows until you activate one.', 'wp-statistics');
+        return esc_html__('No compatible cookie plugin is active for WP Consent API. Visitors are tracked as it allows until you add one.', 'wp-statistics');
     }
 
     /**
@@ -215,12 +215,19 @@ class WpConsentApi extends AbstractIntegration
             $activePlugins = array_merge($activePlugins, array_keys((array)get_site_option('active_sitewide_plugins', [])));
         }
 
-        $ownPlugin   = plugin_basename(WP_STATISTICS_MAIN_FILE);
-        $allPlugins  = function_exists('get_plugins') ? get_plugins() : [];
-        $plugins     = [];
+        $ownPlugin         = plugin_basename(WP_STATISTICS_MAIN_FILE);
+        $allPlugins        = function_exists('get_plugins') ? get_plugins() : [];
+        $cookieHoldPaused  = (new CookieHold())->isHeldForSetup();
+        $plugins           = [];
 
         foreach (array_unique($activePlugins) as $plugin) {
             if (!is_string($plugin) || $plugin === $ownPlugin || $plugin === $this->getPath()) {
+                continue;
+            }
+
+            // While CookieHold is held for migration beside another banner, it stays silent on
+            // visitor pages even though it hooks `wp_get_consent_type` on admin requests.
+            if ($cookieHoldPaused && $plugin === CookieHold::PLUGIN_FILE) {
                 continue;
             }
 

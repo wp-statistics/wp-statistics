@@ -14,6 +14,11 @@ function wpStatisticsBootTracker() {
         wpStatisticsStartTracking();
     }
 
+    // If CookieHold integration is enabled
+    if (consentIntegration === 'cookiehold') {
+        handleCookieHoldIntegration();
+    }
+
     // If Borlabs Cookie integration is enabled
     if (consentIntegration === 'borlabs_cookie') {
         handleBorlabsCookieIntegration();
@@ -51,6 +56,74 @@ function wpStatisticsStartTracking(options) {
 function wpStatisticsStopTracking() {
     WpStatisticsUserTracker.stop();
     WpStatisticsEventTracker.stop();
+}
+
+function handleCookieHoldIntegration() {
+    const getApi = () => {
+        const api = window.cookiehold;
+        return api && typeof api.granted === 'function' ? api : null;
+    };
+
+    const hasStatisticsConsent = () => {
+        const api = getApi();
+        if (!api) {
+            return false;
+        }
+        try {
+            return api.granted('statistics') === true;
+        } catch (e) {
+            return false;
+        }
+    };
+
+    let lastConsent = false;
+    let pollTimer = null;
+
+    const clearPoll = () => {
+        if (pollTimer !== null) {
+            clearTimeout(pollTimer);
+            pollTimer = null;
+        }
+    };
+
+    const updateTracking = () => {
+        const allowed = hasStatisticsConsent();
+        if (getApi()) {
+            clearPoll();
+        }
+        if (allowed === lastConsent) {
+            return;
+        }
+        lastConsent = allowed;
+
+        if (allowed) {
+            wpStatisticsStartTracking();
+        } else {
+            wpStatisticsStopTracking();
+        }
+    };
+
+    updateTracking();
+
+    ['cookiehold:change', 'cookiehold:signal', 'cookiehold:region'].forEach(function (eventName) {
+        document.addEventListener(eventName, updateTracking);
+    });
+
+    // Fallback when a speed/optimization plugin delays window.cookiehold past DOMContentLoaded.
+    if (!getApi()) {
+        let attempts = 0;
+        const poll = () => {
+            pollTimer = null;
+            if (getApi()) {
+                updateTracking();
+                return;
+            }
+            if (++attempts < 20) {
+                pollTimer = setTimeout(poll, 250);
+            }
+        };
+        pollTimer = setTimeout(poll, 250);
+    }
 }
 
 function handleWpConsentApiIntegration() {

@@ -47,7 +47,7 @@
 
   .wp-statistics-notice {
     display: flex;
-    align-items: center !important;
+    align-items: flex-start !important;
     gap: 8px;
 
     .rtl & {
