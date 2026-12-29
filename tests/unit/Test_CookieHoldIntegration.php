@@ -30,6 +30,8 @@ class Test_CookieHoldInstallerDouble extends CookieHoldInstaller
     public $providerOverride  = null;
     public $activeFiles       = [];
     public $bootedAfterActive = true;
+    public $installedVersion  = '1.1.0';
+    public $downloadedVersion = '1.1.0';
 
     protected function meetsRequirements()
     {
@@ -77,17 +79,25 @@ class Test_CookieHoldInstallerDouble extends CookieHoldInstaller
             return $this->providerOverride;
         }
 
-        $activeFiles = $this->activeFiles;
-        $booted      = $this->bootedAfterActive;
+        $activeFiles      = $this->activeFiles;
+        $booted           = $this->bootedAfterActive;
+        $installedVersion = $this->installed ? $this->installedVersion : null;
 
-        return new class($activeFiles, $booted) extends CookieHold {
+        return new class($activeFiles, $booted, $installedVersion) extends CookieHold {
             private $files;
             private $booted;
+            private $version;
 
-            public function __construct($files, $booted)
+            public function __construct($files, $booted, $version)
             {
-                $this->files  = $files;
-                $this->booted = $booted;
+                $this->files   = $files;
+                $this->booted  = $booted;
+                $this->version = $version;
+            }
+
+            public function getInstalledVersion()
+            {
+                return $this->version;
             }
 
             public function isActive()
@@ -148,7 +158,8 @@ class Test_CookieHoldInstallerDouble extends CookieHoldInstaller
     protected function installFromWordPressOrg()
     {
         $this->installCalls++;
-        $this->installed = true;
+        $this->installed        = true;
+        $this->installedVersion = $this->downloadedVersion;
     }
 
     protected function activatePlugin()
@@ -539,5 +550,82 @@ class Test_CookieHoldIntegration extends WP_UnitTestCase
         $this->assertSame('ready_to_import', $result['outcome']);
         $this->assertSame(0, $installer->connectCalls);
         $this->assertSame('', Option::get('consent_integration'));
+    }
+
+    public function test_cookiehold_100_is_not_treated_as_held_for_setup()
+    {
+        update_option('active_plugins', [self::COOKIEHOLD, self::COMPLIANZ]);
+
+        $v100 = new class extends CookieHold {
+            public function getInstalledVersion()
+            {
+                return '1.0.0';
+            }
+        };
+
+        $this->assertFalse($v100->supportsMigrationPause());
+        $this->assertFalse($v100->isHeldForSetup());
+        $this->assertTrue($v100->isAvailable());
+
+        $v110 = new class extends CookieHold {
+            public function getInstalledVersion()
+            {
+                return '1.1.0';
+            }
+        };
+
+        $this->assertTrue($v110->supportsMigrationPause());
+        $this->assertTrue($v110->isHeldForSetup());
+        $this->assertFalse($v110->isAvailable());
+    }
+
+    public function test_installer_does_not_activate_existing_cookiehold_100_beside_importable_banner()
+    {
+        $installer                   = new Test_CookieHoldInstallerDouble();
+        $installer->installed        = true;
+        $installer->installedVersion = '1.0.0';
+        $installer->activeFiles      = [self::COMPLIANZ];
+
+        $promo = $installer->getPromoState();
+        $this->assertSame('inactive', $promo['status']);
+        $this->assertFalse($promo['can_activate_beside_banner']);
+
+        $result = $installer->installAndConnect();
+        $this->assertSame('installed_only', $result['outcome']);
+        $this->assertSame(0, $installer->installCalls);
+        $this->assertSame(0, $installer->activateCalls);
+        $this->assertSame(0, $installer->connectCalls);
+    }
+
+    public function test_installer_activates_existing_cookiehold_110_beside_importable_banner()
+    {
+        $installer                   = new Test_CookieHoldInstallerDouble();
+        $installer->installed        = true;
+        $installer->installedVersion = '1.1.0';
+        $installer->activeFiles      = [self::COMPLIANZ];
+
+        $promo = $installer->getPromoState();
+        $this->assertSame('inactive', $promo['status']);
+        $this->assertTrue($promo['can_activate_beside_banner']);
+
+        $result = $installer->installAndConnect();
+        $this->assertSame('ready_to_import', $result['outcome']);
+        $this->assertSame(0, $installer->installCalls);
+        $this->assertSame(1, $installer->activateCalls);
+        $this->assertSame(0, $installer->connectCalls);
+    }
+
+    public function test_installer_skips_activation_when_downloaded_package_lacks_pause_support()
+    {
+        $installer                    = new Test_CookieHoldInstallerDouble();
+        $installer->installed         = false;
+        $installer->downloadedVersion = '1.0.0';
+        $installer->activeFiles       = [self::COMPLIANZ];
+
+        $result = $installer->installAndConnect();
+        $this->assertSame('installed_only', $result['outcome']);
+        $this->assertSame(1, $installer->installCalls);
+        $this->assertSame(0, $installer->activateCalls);
+        $this->assertSame(0, $installer->connectCalls);
     }
 }

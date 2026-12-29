@@ -6,10 +6,11 @@ if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 class CookieHold extends AbstractIntegration
 {
-    const PLUGIN_SLUG = 'cookiehold';
-    const PLUGIN_FILE = 'cookiehold/cookiehold.php';
-    const MIN_WP      = '6.9';
-    const MIN_PHP     = '8.1';
+    const PLUGIN_SLUG       = 'cookiehold';
+    const PLUGIN_FILE       = 'cookiehold/cookiehold.php';
+    const MIN_WP            = '6.9';
+    const MIN_PHP           = '8.1';
+    const MIN_PAUSE_VERSION = '1.1.0';
 
     /**
      * CookieHold's built-in importer sources keyed by plugin file, matching
@@ -115,7 +116,54 @@ class CookieHold extends AbstractIntegration
             return $paused;
         }
 
+        $version = $this->getInstalledVersion();
+        if ($version !== null && version_compare($version, self::MIN_PAUSE_VERSION, '<')) {
+            return false;
+        }
+
         return !$this->isSetupDone() && self::activeImportableBanner() !== null;
+    }
+
+    /**
+     * Returns the installed CookieHold plugin version when readable (from the
+     * runtime constant or plugin header), or null when unavailable.
+     *
+     * @return string|null
+     */
+    public function getInstalledVersion()
+    {
+        if (defined('COOKIEHOLD_VERSION') && is_string(COOKIEHOLD_VERSION) && COOKIEHOLD_VERSION !== '') {
+            return COOKIEHOLD_VERSION;
+        }
+
+        if (defined('WP_PLUGIN_DIR') && function_exists('get_file_data')) {
+            $pluginFile = WP_PLUGIN_DIR . '/' . self::PLUGIN_FILE;
+            if (is_file($pluginFile)) {
+                $data = get_file_data($pluginFile, ['Version' => 'Version']);
+                if (!empty($data['Version']) && is_string($data['Version'])) {
+                    return trim($data['Version']);
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * Whether the installed CookieHold version supports migration pausing
+     * (`cookiehold_is_paused()` or CookieHold 1.1.0+ `OtherBanners::heldForSetup()`).
+     *
+     * @return bool
+     */
+    public function supportsMigrationPause()
+    {
+        if (function_exists('cookiehold_is_paused')) {
+            return true;
+        }
+
+        $version = $this->getInstalledVersion();
+
+        return $version !== null && version_compare($version, self::MIN_PAUSE_VERSION, '>=');
     }
 
     /**

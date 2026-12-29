@@ -191,6 +191,13 @@ class CookieHoldInstaller
             }
 
             $this->installFromWordPressOrg();
+
+            // Re-verify the downloaded package supports migration pausing before
+            // activating it beside another active consent banner.
+            if ($hasOtherBanner && $canPauseForImport && !$this->createProvider()->supportsMigrationPause()) {
+                $canPauseForImport = false;
+                $shouldActivate    = false;
+            }
         }
 
         if ($shouldActivate && !$provider->isActive()) {
@@ -330,6 +337,12 @@ class CookieHoldInstaller
     private function canSafelyPauseForImport(CookieHold $provider, $importable, array $otherBanners)
     {
         if ($importable === null || $provider->isSetupDone() || $provider->willAdoptSetupOnActivation()) {
+            return false;
+        }
+
+        // An already-installed CookieHold copy is reused without upgrading; only
+        // CookieHold 1.1.0+ implements migration pausing (OtherBanners::heldForSetup()).
+        if ($this->isInstalled() && !$provider->supportsMigrationPause()) {
             return false;
         }
 
