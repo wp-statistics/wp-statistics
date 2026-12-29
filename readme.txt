@@ -4,7 +4,7 @@ Donate link: https://wp-statistics.com/donate/
 Tags: analytics, google analytics, gdpr, stats, cookieless
 Requires at least: 6.6
 Tested up to: 7.2
-Stable tag: 14.17.5
+Stable tag: 14.17.4
 Requires PHP: 7.4
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -145,7 +145,7 @@ WP Statistics supports WordPress Multi-Site/Network installations. In the networ
 25. Optimization: Clean old data and keep your database small.
 
 == Changelog ==
-= 14.17.5 - 2026-12-29 =
+= 14.17.4 - 2026-12-29 =
 - **Enhancement:** Added support for CookieHold, our free consent plugin ([#1325](https://github.com/wp-statistics/wp-statistics/pull/1325)).
 - **Enhancement:** Safer handling of tracking requests.
 - **Enhancement:** When a license stops working on a site, the Add-ons page now says why, with links to upgrade it, manage its sites, renew it or contact support.
