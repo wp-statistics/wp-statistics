@@ -43,7 +43,7 @@ You can find more information in "[What we collect](https://wp-statistics.com/re
 * **Email reports:** Daily, weekly or monthly reports that look good on phones.
 * **Geographic and Devices reports:** Countries, regions and cities on a map, plus browsers, systems, device types and models.
 * **Multisite:** One sortable, searchable table of all your sites in Network Admin.
-* **Consent plugins:** Works with CookieYes, Real Cookie Banner and Borlabs Cookie, and with any cookie plugin that supports WP Consent API, such as Complianz and Cookiebot.
+* **Consent plugins:** Works with CookieHold, CookieYes, Real Cookie Banner and Borlabs Cookie, and with any cookie plugin that supports WP Consent API, such as Complianz and Cookiebot.
 * **Bypass ad blockers:** Load the tracking script under a unique name and address so ad blockers do not stop it.
 * **Access and filters:** Choose which roles see reports and change settings. Exclude visits by role, IP, country, URL and more.
 * **Easy to set up:** No coding or external account needed. Built for small blogs and high-traffic sites alike.
@@ -147,7 +147,7 @@ WP Statistics supports WordPress Multi-Site/Network installations. In the networ
 == Changelog ==
 = 14.17.5 - 2026-12-29 =
 - **Enhancement:** Hardened input handling on tracking requests.
-- **Enhancement:** The Privacy settings and Privacy Audit pages now suggest CookieHold, our free consent plugin, with one-click install and connect, and a prompt when Hash IP or Anonymize IP is turned off ([#1325](https://github.com/wp-statistics/wp-statistics/pull/1325)).
+- **Enhancement:** New compatibility with CookieHold, our free consent plugin ([#1325](https://github.com/wp-statistics/wp-statistics/pull/1325)).
 - **Fix:** The admin bar counts daily visitors without loading every visitor row, preventing memory exhaustion on busy sites ([#1317](https://github.com/wp-statistics/wp-statistics/issues/1317)).
 - **Fix:** Monthly email reports and their comparison periods follow the site's timezone, so the report covers the right month on the first day of the month ([#1316](https://github.com/wp-statistics/wp-statistics/pull/1316)).
 - **Fix:** The hourly traffic chart uses the site's time zone to mark the current hour and hide future values, even when the browser is in a different time zone ([#1323](https://github.com/wp-statistics/wp-statistics/pull/1323)).
