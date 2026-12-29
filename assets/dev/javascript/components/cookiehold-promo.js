@@ -6,6 +6,10 @@
         if (!modal) {
             return;
         }
+        // Portal to document.body so #poststuff / .form-table CSS never leaks into modal typography.
+        if (modal.parentNode !== document.body) {
+            document.body.appendChild(modal);
+        }
         activeModal = modal;
         var errorBox = modal.querySelector('.js-wps-cookiehold-error');
         if (errorBox) {

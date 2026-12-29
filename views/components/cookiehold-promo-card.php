@@ -158,6 +158,8 @@ $logoSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" class=
     . '</g></svg>';
 
 $checkSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="wps-cookiehold-check" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+$externalSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="wps-cookiehold-ext" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>';
 ?>
 
 <section
@@ -275,31 +277,36 @@ $checkSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" view
             ></button>
 
             <div class="wps-cookiehold-modal__head">
-                <div class="wps-cookiehold-modal__icon">
-                    <?php echo $logoSvg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG ?>
-                </div>
-                <div>
-                    <h2 id="wps-cookiehold-modal-title" class="wps-modal__title">
+                <div class="wps-cookiehold-modal__title-row">
+                    <div class="wps-cookiehold-modal__icon">
+                        <?php echo $logoSvg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG ?>
+                    </div>
+                    <h2 id="wps-cookiehold-modal-title" class="wps-cookiehold-modal__title">
                         <?php echo esc_html($confirmDialogTitle); ?>
                     </h2>
-                    <p class="wps-modal__description">
-                        <?php esc_html_e('CookieHold is an optional free WordPress plugin by VeronaLabs, hosted on WordPress.org.', 'wp-statistics'); ?>
-                    </p>
                 </div>
+                <p class="wps-cookiehold-modal__subtitle">
+                    <?php esc_html_e('CookieHold is an optional free WordPress plugin by VeronaLabs, hosted on WordPress.org.', 'wp-statistics'); ?>
+                </p>
             </div>
 
             <ul class="wps-cookiehold-modal__steps">
                 <?php foreach ($confirmDialogSteps as $step) : ?>
                     <li class="wps-cookiehold-modal__step">
-                        <?php echo $checkSvg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG ?>
-                        <span><?php echo esc_html($step); ?></span>
+                        <span class="wps-cookiehold-modal__step-icon" aria-hidden="true">
+                            <?php echo $checkSvg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG ?>
+                        </span>
+                        <span class="wps-cookiehold-modal__step-text"><?php echo esc_html($step); ?></span>
                     </li>
                 <?php endforeach; ?>
             </ul>
 
             <p class="wps-cookiehold-modal__meta">
-                <?php esc_html_e('Plugin directory page:', 'wp-statistics'); ?>
-                <a href="<?php echo esc_url($wpOrgUrl); ?>" target="_blank" rel="noopener noreferrer">wordpress.org/plugins/cookiehold</a>
+                <span><?php esc_html_e('Plugin directory page:', 'wp-statistics'); ?></span>
+                <a href="<?php echo esc_url($wpOrgUrl); ?>" target="_blank" rel="noopener noreferrer">
+                    <span>wordpress.org/plugins/cookiehold</span>
+                    <?php echo $externalSvg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- static inline SVG ?>
+                </a>
             </p>
 
             <div class="wps-alert wps-alert__danger wps-cookiehold-modal__error js-wps-cookiehold-error" role="alert" hidden>
@@ -309,16 +316,16 @@ $checkSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" view
                 </a>
             </div>
 
-            <div class="wps-modal__footer">
+            <div class="wps-modal__footer wps-cookiehold-modal__footer">
                 <button
                     type="button"
-                    class="wps-modal__button wps-modal__button--secondary wps-modal__button--cancel js-wps-cookiehold-close-modal"
+                    class="wps-modal__button wps-modal__button--secondary wps-modal__button--cancel wps-cookiehold-modal__btn js-wps-cookiehold-close-modal"
                 >
                     <?php esc_html_e('Cancel', 'wp-statistics'); ?>
                 </button>
                 <button
                     type="button"
-                    class="wps-modal__button wps-modal__button--primary wps-cookiehold-modal__confirm js-wps-cookiehold-confirm"
+                    class="wps-modal__button wps-modal__button--primary wps-cookiehold-modal__confirm wps-cookiehold-modal__btn js-wps-cookiehold-confirm"
                 >
                     <?php echo esc_html($confirmButtonLabel); ?>
                 </button>

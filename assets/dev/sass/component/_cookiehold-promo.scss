@@ -86,6 +86,7 @@
   &__desc {
     margin: 0 !important;
     font-size: 13px;
+    font-weight: 400;
     line-height: 1.55;
     color: $wps-text-muted;
   }
@@ -138,6 +139,7 @@
     gap: 6px;
     margin: 0;
     font-size: 12px;
+    font-weight: 400;
     line-height: 18px;
     color: $wps-text-muted;
 
@@ -265,25 +267,59 @@
 }
 
 .wps-cookiehold-modal {
+  background: rgba(15, 23, 42, 0.52);
+  backdrop-filter: blur(2px);
+
   .wps-modal__content {
-    gap: 18px;
-    width: 540px;
+    width: 520px;
+    max-width: calc(100vw - 32px);
+    padding: 24px 28px;
+    border-radius: 12px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow: 0 20px 48px rgba(15, 23, 42, 0.2), 0 4px 12px rgba(15, 23, 42, 0.08);
+    gap: 16px;
+  }
+
+  .wps-modal__close {
+    top: 16px;
+    right: 16px;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 20px 20px;
+
+    &:hover {
+      background-color: #F3F4F6;
+    }
+
+    .rtl & {
+      right: unset;
+      left: 16px;
+    }
   }
 
   &__head {
     display: flex;
-    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding-inline-end: 28px;
+  }
+
+  &__title-row {
+    display: flex;
+    align-items: center;
     gap: 12px;
-    padding-inline-end: 24px;
   }
 
   &__icon {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     flex: none;
     border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 1px 2px rgba(12, 12, 13, 0.06);
+    box-shadow: 0 1px 2px rgba(12, 12, 13, 0.08);
 
     svg {
       display: block;
@@ -292,45 +328,106 @@
     }
   }
 
+  &__title {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.01em;
+    color: #0C0C0D !important;
+  }
+
+  &__subtitle {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #56585A;
+  }
+
   &__steps {
     margin: 0;
     padding: 14px 16px;
     list-style: none;
-    border: 1px solid $wps-card-border;
-    border-radius: 6px;
-    background: #F8F9FA;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    background: #F8F9FB;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
   }
 
   &__step {
     display: flex;
     align-items: flex-start;
-    gap: 8px;
+    gap: 10px;
     margin: 0;
+    padding: 0;
     font-size: 13px;
-    line-height: 1.5;
-    color: $wps-text-strong;
+    font-weight: 400;
+    line-height: 1.55;
+    color: #1F2937;
+  }
+
+  &__step-icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    border-radius: 50%;
+    background: #E7F7EE;
+    color: #16803C;
 
     .wps-cookiehold-check {
-      flex: none;
-      margin-top: 3px;
-      color: $wps-good;
+      width: 12px;
+      height: 12px;
+      color: currentColor;
     }
   }
 
+  &__step-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   &__meta {
-    margin: 0;
-    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 6px;
+    margin: 0 !important;
+    padding: 0;
+    font-size: 12.5px;
+    font-weight: 400;
     line-height: 1.5;
-    color: $wps-text-muted;
+    color: #6B7280;
 
     a {
-      color: $wps-text-strong;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12.5px;
       font-weight: 500;
+      color: #1F2937 !important;
       text-decoration: underline;
+      text-decoration-style: dotted;
       text-underline-offset: 3px;
+
+      &:hover,
+      &:focus {
+        color: $wps-brand !important;
+        text-decoration-style: solid;
+      }
+    }
+
+    .wps-cookiehold-ext {
+      flex: none;
+      opacity: 0.7;
     }
   }
 
@@ -341,6 +438,7 @@
     gap: 6px 10px;
     font-size: 13px;
     line-height: 1.45;
+    border-radius: 6px;
 
     &[hidden] {
       display: none !important;
@@ -352,13 +450,34 @@
     }
   }
 
+  &__footer {
+    margin-top: 4px;
+    padding-top: 16px;
+    border-top: 1px solid #ECEEF2;
+    gap: 10px !important;
+  }
+
+  &__btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 38px;
+    padding: 0 18px !important;
+    border-radius: 6px !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+  }
+
   &__confirm {
     border: 1px solid $wps-brand;
     background: $wps-brand;
     color: #fff !important;
 
     &:hover {
-      opacity: 0.92;
+      background: #333EE0;
+      border-color: #333EE0;
     }
   }
 }
