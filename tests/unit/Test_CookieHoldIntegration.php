@@ -485,4 +485,59 @@ class Test_CookieHoldIntegration extends WP_UnitTestCase
         $this->assertTrue($installer->isDismissed());
         $this->assertFalse($installer->shouldShowPromo());
     }
+
+    public function test_paused_for_setup_via_helper_renders_finish_setup_and_never_reinstalls()
+    {
+        $promo = [
+            'eligible'                   => true,
+            'status'                     => 'paused_for_setup',
+            'setup_done'                 => false,
+            'can_install'                => true,
+            'can_activate'               => true,
+            'has_other_banner'           => true,
+            'can_activate_beside_banner' => false,
+            'import_source'              => null,
+            'active_banner_name'         => 'Cookiebot',
+            'dismissed'                  => false,
+            'setup_url'                  => admin_url('admin.php?page=cookiehold#setup'),
+            'plugins_url'                => admin_url('plugins.php'),
+            'learn_more_url'             => CookieHoldInstaller::LEARN_MORE_URL,
+            'wp_org_url'                 => CookieHoldInstaller::WP_ORG_URL,
+        ];
+
+        ob_start();
+        include WP_STATISTICS_DIR . 'views/components/cookiehold-promo-card.php';
+        $html = ob_get_clean();
+
+        $this->assertStringContainsString('Finish CookieHold setup', $html);
+        $this->assertStringNotContainsString('View CookieHold on WordPress.org', $html);
+        $this->assertStringNotContainsString('wps-cookiehold-install-modal', $html);
+    }
+
+    public function test_installer_returns_ready_to_import_when_cookiehold_pauses_itself_on_activation()
+    {
+        $installer = new Test_CookieHoldInstallerDouble();
+        $installer->providerOverride = new class extends CookieHold {
+            public function isActive()
+            {
+                return true;
+            }
+
+            public function isBooted()
+            {
+                return true;
+            }
+
+            public function isHeldForSetup()
+            {
+                return true;
+            }
+        };
+
+        $result = $installer->installAndConnect();
+
+        $this->assertSame('ready_to_import', $result['outcome']);
+        $this->assertSame(0, $installer->connectCalls);
+        $this->assertSame('', Option::get('consent_integration'));
+    }
 }

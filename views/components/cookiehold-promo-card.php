@@ -17,20 +17,19 @@ $hasOtherBanner   = !empty($promo['has_other_banner']);
 $canImportSafely  = !empty($promo['import_source']) && !empty($promo['can_activate_beside_banner']);
 $status           = isset($promo['status']) ? (string) $promo['status'] : 'not_installed';
 $isActivatingOnly = $status === 'inactive';
+$isPausedForSetup = $status === 'paused_for_setup';
 $canInstall       = !empty($promo['can_install']);
 $canActivate      = !empty($promo['can_activate']);
 $bannerName       = !empty($promo['active_banner_name'])
     ? (string) $promo['active_banner_name']
     : __('your current consent plugin', 'wp-statistics');
 
-if (!$hasOtherBanner) {
+if ($isPausedForSetup) {
+    $canOneClick = false;
+} elseif (!$hasOtherBanner) {
     $canOneClick = $isActivatingOnly ? $canActivate : ($canInstall && $canActivate);
 } elseif ($canImportSafely) {
-    if ($status === 'paused_for_setup') {
-        $canOneClick = false;
-    } else {
-        $canOneClick = $isActivatingOnly ? $canActivate : ($canInstall && $canActivate);
-    }
+    $canOneClick = $isActivatingOnly ? $canActivate : ($canInstall && $canActivate);
 } else {
     // Non-importable banner, or CookieHold with previously completed setup:
     // only offer download when not yet installed (never activate live beside another banner).
@@ -146,7 +145,8 @@ $workingButtonLabel = $isActivatingOnly
     : __('Installing CookieHold...', 'wp-statistics');
 
 $showInstalledNextStep = $hasOtherBanner && !$canImportSafely && $status === 'inactive';
-$showImportLink        = $hasOtherBanner && $canImportSafely && $status === 'paused_for_setup';
+$showImportLink        = $isPausedForSetup && $canImportSafely;
+$showFinishSetupLink   = $isPausedForSetup && !$canImportSafely;
 $nonce                 = wp_create_nonce(CookieHoldAjaxHandler::NONCE_ACTION);
 $ajaxUrl               = admin_url('admin-ajax.php');
 $modalId               = 'wps-cookiehold-install-modal';
@@ -230,6 +230,10 @@ $externalSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" v
                 <a class="wps-button wps-button--primary wps-cookiehold-promo__btn js-wps-cookiehold-primary" href="<?php echo esc_url($promo['setup_url']); ?>">
                     <?php esc_html_e('Open CookieHold import', 'wp-statistics'); ?>
                 </a>
+            <?php elseif ($showFinishSetupLink) : ?>
+                <a class="wps-button wps-button--primary wps-cookiehold-promo__btn js-wps-cookiehold-primary" href="<?php echo esc_url($promo['setup_url']); ?>">
+                    <?php esc_html_e('Finish CookieHold setup', 'wp-statistics'); ?>
+                </a>
             <?php elseif ($showInstalledNextStep) : ?>
                 <a class="wps-button wps-button--default wps-cookiehold-promo__btn js-wps-cookiehold-primary" href="<?php echo esc_url($promo['plugins_url']); ?>">
                     <?php esc_html_e('Open Plugins', 'wp-statistics'); ?>
@@ -248,7 +252,7 @@ $externalSvg = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" v
                 </a>
             <?php endif; ?>
 
-            <?php if ($canOneClick || $showImportLink || $showInstalledNextStep) : ?>
+            <?php if ($canOneClick || $showImportLink || $showFinishSetupLink || $showInstalledNextStep) : ?>
                 <a class="wps-button wps-button--default wps-cookiehold-promo__btn" href="<?php echo esc_url($learnMoreUrl); ?>" target="_blank" rel="noopener noreferrer">
                     <?php esc_html_e('Learn more', 'wp-statistics'); ?>
                 </a>

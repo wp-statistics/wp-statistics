@@ -204,7 +204,16 @@ class CookieHoldInstaller
         }
 
         if ($shouldAutoConnect) {
-            if (!$this->createProvider()->isAvailable()) {
+            $activatedProvider = $this->createProvider();
+            if ($activatedProvider->isHeldForSetup()) {
+                return [
+                    'outcome'   => 'ready_to_import',
+                    'message'   => __('CookieHold is ready. Open CookieHold to finish importing your consent banner setup.', 'wp-statistics'),
+                    'setup_url' => admin_url('admin.php?page=cookiehold#setup'),
+                ];
+            }
+
+            if (!$activatedProvider->isAvailable()) {
                 throw new Exception(
                     __('CookieHold was activated, but could not start on this site. Check the Plugins page for notices.', 'wp-statistics')
                 );
